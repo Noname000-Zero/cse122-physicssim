@@ -1,0 +1,22 @@
+{
+  "name": "physicssim-prototype",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && node scripts/server.mjs",
+    "start": "node scripts/server.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.mjs",
+    "test:browser:v03": "node tests/browser-v03.mjs",
+    "test:browser:v04": "node tests/browser-v04.mjs",
+    "test:browser:studio": "node tests/browser-studio.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}

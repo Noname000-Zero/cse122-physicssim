@@ -1,0 +1,1748 @@
+{
+  "schemaVersion": 1,
+  "fixtureNotice": "Toàn bộ tài khoản, điểm, lịch sử là mẫu hư cấu; không phải minh chứng thực hiện của nhóm.",
+  "users": [
+    {
+      "id": "u-admin",
+      "name": "Quản trị Demo",
+      "email": "admin@example.invalid",
+      "role": "admin",
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "u-t1",
+      "name": "Giảng viên Demo 1",
+      "email": "teacher1@example.invalid",
+      "role": "teacher",
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "u-t2",
+      "name": "Giảng viên Demo 2",
+      "email": "teacher2@example.invalid",
+      "role": "teacher",
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "u-s1",
+      "name": "Sinh viên Demo 1",
+      "email": "student1@example.invalid",
+      "role": "student",
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "u-s2",
+      "name": "Sinh viên Demo 2",
+      "email": "student2@example.invalid",
+      "role": "student",
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "u-s3",
+      "name": "Sinh viên Demo 3",
+      "email": "student3@example.invalid",
+      "role": "student",
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "u-s4",
+      "name": "Sinh viên Demo 4",
+      "email": "student4@example.invalid",
+      "role": "student",
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "u-s5",
+      "name": "Sinh viên Demo 5",
+      "email": "student5@example.invalid",
+      "role": "student",
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "u-s6",
+      "name": "Sinh viên Demo 6",
+      "email": "student6@example.invalid",
+      "role": "student",
+      "status": "pending",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "courses": [
+    {
+      "id": "c-physics",
+      "title": "Vật lý đại cương — học liệu thực hành",
+      "semester": "HKI",
+      "status": "active",
+      "teacherIds": [
+        "u-t1",
+        "u-t2"
+      ],
+      "description": "Dữ liệu hư cấu cho nguyên mẫu CSE122",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-1",
+      "courseId": "c-physics",
+      "title": "Cơ học",
+      "order": 1,
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "ch-2",
+      "courseId": "c-physics",
+      "title": "Nhiệt học",
+      "order": 2,
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "ch-3",
+      "courseId": "c-physics",
+      "title": "Điện học",
+      "order": 3,
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "ch-4",
+      "courseId": "c-physics",
+      "title": "Quang học",
+      "order": 4,
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "chapterId": "ch-1",
+      "title": "Ném xiên không lực cản",
+      "status": "published",
+      "publicSample": true,
+      "objectives": [
+        "Phân tích hai trục chuyển động và kiểm tra quỹ đạo."
+      ],
+      "prediction": "Dự đoán hai góc bổ sung có cùng tầm xa khi cùng độ cao.",
+      "sourceRefs": [
+        "PHY01"
+      ],
+      "simulationIds": [
+        "sim-projectile"
+      ],
+      "content": {
+        "overview": "Phân tích hai trục chuyển động và kiểm tra quỹ đạo.",
+        "readingFile": "04_KienThuc/KIEN_THUC_VA_MO_PHONG.md",
+        "sectionHint": "Ném xiên không lực cản",
+        "note": "Học liệu ngắn tự biên soạn; UI phải hiện nội dung giải thích trong gói, không chỉ render đường dẫn file."
+      },
+      "authorId": "u-t1",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "l2",
+      "chapterId": "ch-1",
+      "title": "Vẽ lực và định luật Newton",
+      "status": "published",
+      "publicSample": false,
+      "objectives": [
+        "Phân biệt lực tác dụng lên vật và kết quả gia tốc."
+      ],
+      "prediction": "Vật đi sang phải có bắt buộc tổng lực sang phải không?",
+      "sourceRefs": [
+        "PHY02"
+      ],
+      "simulationIds": [
+        "sim-forces"
+      ],
+      "content": {
+        "overview": "Phân biệt lực tác dụng lên vật và kết quả gia tốc.",
+        "readingFile": "04_KienThuc/KIEN_THUC_VA_MO_PHONG.md",
+        "sectionHint": "Vẽ lực và định luật Newton",
+        "note": "Học liệu ngắn tự biên soạn; UI phải hiện nội dung giải thích trong gói, không chỉ render đường dẫn file."
+      },
+      "authorId": "u-t1",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "l3",
+      "chapterId": "ch-1",
+      "title": "Ma sát trượt trên mặt phẳng ngang",
+      "status": "published",
+      "publicSample": false,
+      "objectives": [
+        "Phân biệt ma sát nghỉ và trượt, xác định đúng hướng."
+      ],
+      "prediction": "Khi vật trượt phải, lực ma sát trượt hướng nào?",
+      "sourceRefs": [
+        "PHY02"
+      ],
+      "simulationIds": [
+        "sim-forces"
+      ],
+      "content": {
+        "overview": "Phân biệt ma sát nghỉ và trượt, xác định đúng hướng.",
+        "readingFile": "04_KienThuc/KIEN_THUC_VA_MO_PHONG.md",
+        "sectionHint": "Ma sát trượt trên mặt phẳng ngang",
+        "note": "Học liệu ngắn tự biên soạn; UI phải hiện nội dung giải thích trong gói, không chỉ render đường dẫn file."
+      },
+      "authorId": "u-t1",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "l4",
+      "chapterId": "ch-2",
+      "title": "Nhiệt lượng và nhiệt dung riêng",
+      "status": "published",
+      "publicSample": false,
+      "objectives": [
+        "Đổi đơn vị và phân biệt Q với nhiệt độ."
+      ],
+      "prediction": "Gấp đôi khối lượng thì cùng Q làm tăng nhiệt độ thế nào?",
+      "sourceRefs": [
+        "PHY06"
+      ],
+      "simulationIds": [
+        "sim-heat"
+      ],
+      "content": {
+        "overview": "Đổi đơn vị và phân biệt Q với nhiệt độ.",
+        "readingFile": "04_KienThuc/KIEN_THUC_VA_MO_PHONG.md",
+        "sectionHint": "Nhiệt lượng và nhiệt dung riêng",
+        "note": "Học liệu ngắn tự biên soạn; UI phải hiện nội dung giải thích trong gói, không chỉ render đường dẫn file."
+      },
+      "authorId": "u-t1",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "l5",
+      "chapterId": "ch-3",
+      "title": "Điện trở Ohm và đồ thị I–U",
+      "status": "published",
+      "publicSample": true,
+      "objectives": [
+        "Tính I và giải thích phạm vi áp dụng Ohm."
+      ],
+      "prediction": "Tăng R gấp đôi ở U cố định làm I thay đổi thế nào?",
+      "sourceRefs": [
+        "PHY03"
+      ],
+      "simulationIds": [
+        "sim-ohm"
+      ],
+      "content": {
+        "overview": "Tính I và giải thích phạm vi áp dụng Ohm.",
+        "readingFile": "04_KienThuc/KIEN_THUC_VA_MO_PHONG.md",
+        "sectionHint": "Điện trở Ohm và đồ thị I–U",
+        "note": "Học liệu ngắn tự biên soạn; UI phải hiện nội dung giải thích trong gói, không chỉ render đường dẫn file."
+      },
+      "authorId": "u-t2",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "l6",
+      "chapterId": "ch-3",
+      "title": "Công suất trên điện trở",
+      "status": "published",
+      "publicSample": false,
+      "objectives": [
+        "Đọc và đối chiếu P=UI trong mạch lý tưởng."
+      ],
+      "prediction": "Giữ U cố định, tăng R làm P thay đổi thế nào?",
+      "sourceRefs": [
+        "PHY03"
+      ],
+      "simulationIds": [
+        "sim-ohm"
+      ],
+      "content": {
+        "overview": "Đọc và đối chiếu P=UI trong mạch lý tưởng.",
+        "readingFile": "04_KienThuc/KIEN_THUC_VA_MO_PHONG.md",
+        "sectionHint": "Công suất trên điện trở",
+        "note": "Học liệu ngắn tự biên soạn; UI phải hiện nội dung giải thích trong gói, không chỉ render đường dẫn file."
+      },
+      "authorId": "u-t2",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "l7",
+      "chapterId": "ch-4",
+      "title": "Khúc xạ và pháp tuyến",
+      "status": "published",
+      "publicSample": false,
+      "objectives": [
+        "Đo góc đúng và dùng định luật Snell."
+      ],
+      "prediction": "Sang môi trường chiết suất lớn hơn thì tia lệch phía nào?",
+      "sourceRefs": [
+        "PHY04"
+      ],
+      "simulationIds": [
+        "sim-refraction"
+      ],
+      "content": {
+        "overview": "Đo góc đúng và dùng định luật Snell.",
+        "readingFile": "04_KienThuc/KIEN_THUC_VA_MO_PHONG.md",
+        "sectionHint": "Khúc xạ và pháp tuyến",
+        "note": "Học liệu ngắn tự biên soạn; UI phải hiện nội dung giải thích trong gói, không chỉ render đường dẫn file."
+      },
+      "authorId": "u-t2",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "l8",
+      "chapterId": "ch-4",
+      "title": "Góc giới hạn và phản xạ toàn phần",
+      "status": "published",
+      "publicSample": false,
+      "objectives": [
+        "Xác định điều kiện để có phản xạ toàn phần."
+      ],
+      "prediction": "Có thể có phản xạ toàn phần khi n1 nhỏ hơn n2 không?",
+      "sourceRefs": [
+        "PHY05"
+      ],
+      "simulationIds": [
+        "sim-refraction"
+      ],
+      "content": {
+        "overview": "Xác định điều kiện để có phản xạ toàn phần.",
+        "readingFile": "04_KienThuc/KIEN_THUC_VA_MO_PHONG.md",
+        "sectionHint": "Góc giới hạn và phản xạ toàn phần",
+        "note": "Học liệu ngắn tự biên soạn; UI phải hiện nội dung giải thích trong gói, không chỉ render đường dẫn file."
+      },
+      "authorId": "u-t2",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "simulations": [
+    {
+      "id": "sim-projectile",
+      "lessonId": "l1",
+      "title": "Ném xiên",
+      "engine": "projectile-v1",
+      "params": {
+        "speed": 20,
+        "angleDeg": 45,
+        "initialHeight": 0,
+        "g": 9.8
+      },
+      "units": {
+        "speed": "m/s",
+        "angleDeg": "deg",
+        "initialHeight": "m",
+        "g": "m/s^2"
+      },
+      "status": "active",
+      "publicSample": true,
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "sim-forces",
+      "lessonId": "l2",
+      "title": "Lực trên mặt phẳng ngang",
+      "engine": "forces-horizontal-v1",
+      "params": {
+        "mass": 2,
+        "g": 9.8,
+        "appliedForce": 10,
+        "muK": 0.2,
+        "scenario": "sliding_right"
+      },
+      "units": {
+        "mass": "kg",
+        "g": "m/s^2",
+        "appliedForce": "N",
+        "muK": "1"
+      },
+      "status": "active",
+      "publicSample": false,
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "sim-ohm",
+      "lessonId": "l5",
+      "title": "Mạch Ohm",
+      "engine": "ohm-v1",
+      "params": {
+        "voltage": 12,
+        "resistance": 6
+      },
+      "units": {
+        "voltage": "V",
+        "resistance": "ohm"
+      },
+      "status": "active",
+      "publicSample": true,
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "sim-refraction",
+      "lessonId": "l7",
+      "title": "Khúc xạ từng bước",
+      "engine": "refraction-v1",
+      "params": {
+        "n1": 1,
+        "n2": 1.5,
+        "incidenceDeg": 30
+      },
+      "units": {
+        "n1": "1",
+        "n2": "1",
+        "incidenceDeg": "deg"
+      },
+      "status": "active",
+      "publicSample": false,
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "sim-heat",
+      "lessonId": "l4",
+      "title": "Nhiệt lượng lý tưởng",
+      "engine": "calorimetry-v1",
+      "params": {
+        "mass": 0.5,
+        "specificHeat": 4180,
+        "heat": 20900,
+        "initialTemperature": 20
+      },
+      "units": {
+        "mass": "kg",
+        "specificHeat": "J/(kg.K)",
+        "heat": "J",
+        "initialTemperature": "degC"
+      },
+      "status": "active",
+      "publicSample": false,
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "assignments": [
+    {
+      "id": "a1",
+      "lessonId": "l1",
+      "title": "Luyện tập: ném xiên",
+      "questionIds": [
+        "q1",
+        "q2",
+        "q11"
+      ],
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "status": "published",
+      "dueAt": null,
+      "maxScore": 10,
+      "authorId": "u-t1",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "a2",
+      "lessonId": "l2",
+      "title": "Luyện tập: biểu đồ lực",
+      "questionIds": [
+        "q3",
+        "q10",
+        "q12"
+      ],
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "status": "published",
+      "dueAt": null,
+      "maxScore": 10,
+      "authorId": "u-t1",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "a3",
+      "lessonId": "l3",
+      "title": "Luyện tập: ma sát",
+      "questionIds": [
+        "q4"
+      ],
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "status": "published",
+      "dueAt": null,
+      "maxScore": 10,
+      "authorId": "u-t1",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "a4",
+      "lessonId": "l4",
+      "title": "Luyện tập: nhiệt lượng",
+      "questionIds": [
+        "q9"
+      ],
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "status": "published",
+      "dueAt": null,
+      "maxScore": 10,
+      "authorId": "u-t1",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "a5",
+      "lessonId": "l5",
+      "title": "Luyện tập: định luật Ohm",
+      "questionIds": [
+        "q5"
+      ],
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "status": "published",
+      "dueAt": null,
+      "maxScore": 10,
+      "authorId": "u-t2",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "a6",
+      "lessonId": "l6",
+      "title": "Luyện tập: công suất",
+      "questionIds": [
+        "q6"
+      ],
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "status": "published",
+      "dueAt": null,
+      "maxScore": 10,
+      "authorId": "u-t2",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "a7",
+      "lessonId": "l7",
+      "title": "Luyện tập: pháp tuyến",
+      "questionIds": [
+        "q7"
+      ],
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "status": "published",
+      "dueAt": null,
+      "maxScore": 10,
+      "authorId": "u-t2",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "a8",
+      "lessonId": "l8",
+      "title": "Luyện tập: toàn phần",
+      "questionIds": [
+        "q8"
+      ],
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "status": "published",
+      "dueAt": null,
+      "maxScore": 10,
+      "authorId": "u-t2",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "lessonId": "l1",
+      "type": "choice",
+      "prompt": "Ở đỉnh quỹ đạo ném xiên không lực cản, gia tốc của vật thế nào?",
+      "explanation": "Vận tốc đứng bằng 0 ở đỉnh nhưng trọng lực vẫn tác dụng.",
+      "sourceRefs": [
+        "PHY01"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "choices": [
+        {
+          "id": "o0",
+          "text": "Bằng 0"
+        },
+        {
+          "id": "o1",
+          "text": "Thẳng đứng xuống, độ lớn g"
+        },
+        {
+          "id": "o2",
+          "text": "Ngang theo vận tốc"
+        }
+      ],
+      "correctChoiceId": "o1"
+    },
+    {
+      "id": "q2",
+      "lessonId": "l1",
+      "type": "numeric",
+      "prompt": "v0=20m/s, góc 45°, y0=0, g=9.8m/s². Tầm xa bằng bao nhiêu m?",
+      "explanation": "Dùng t_hit và vx hoặc v0² sin(2theta)/g trong điều kiện cùng độ cao.",
+      "sourceRefs": [
+        "PHY01"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "expected": 40.8163265306,
+      "tolerance": 0.02,
+      "unit": "m"
+    },
+    {
+      "id": "q3",
+      "lessonId": "l2",
+      "type": "choice",
+      "prompt": "P và N cân bằng trên vật đứng yên có phải cặp Newton III?",
+      "explanation": "Cặp Newton III tác dụng lên hai vật khác nhau.",
+      "sourceRefs": [
+        "PHY02"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "choices": [
+        {
+          "id": "o0",
+          "text": "Có vì ngược chiều"
+        },
+        {
+          "id": "o1",
+          "text": "Không vì cùng tác dụng lên một vật"
+        },
+        {
+          "id": "o2",
+          "text": "Chỉ khi khối lượng lớn"
+        }
+      ],
+      "correctChoiceId": "o1"
+    },
+    {
+      "id": "q4",
+      "lessonId": "l3",
+      "type": "numeric",
+      "prompt": "Vật 2kg trượt phải, F=10N, mu_k=0.2, g=9.8. Gia tốc theo chiều phải (m/s²)?",
+      "explanation": "N=19.6N; fk=3.92N; a=(10−3.92)/2.",
+      "sourceRefs": [
+        "PHY02"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "expected": 3.04,
+      "tolerance": 0.02,
+      "unit": "m/s^2"
+    },
+    {
+      "id": "q5",
+      "lessonId": "l5",
+      "type": "numeric",
+      "prompt": "U=12V, R=6Ω. Cường độ dòng điện (A)?",
+      "explanation": "I=U/R=2A.",
+      "sourceRefs": [
+        "PHY03"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "expected": 2,
+      "tolerance": 0.02,
+      "unit": "A"
+    },
+    {
+      "id": "q6",
+      "lessonId": "l6",
+      "type": "numeric",
+      "prompt": "Mạch U=12V, R=6Ω. Công suất (W)?",
+      "explanation": "I=2A nên P=UI=24W.",
+      "sourceRefs": [
+        "PHY03"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "expected": 24,
+      "tolerance": 0.02,
+      "unit": "W"
+    },
+    {
+      "id": "q7",
+      "lessonId": "l7",
+      "type": "choice",
+      "prompt": "Góc tới và góc khúc xạ đo từ đâu?",
+      "explanation": "Pháp tuyến vuông góc mặt phân cách tại điểm tới.",
+      "sourceRefs": [
+        "PHY04"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "choices": [
+        {
+          "id": "o0",
+          "text": "Mặt phân cách"
+        },
+        {
+          "id": "o1",
+          "text": "Pháp tuyến"
+        },
+        {
+          "id": "o2",
+          "text": "Phương ngang luôn luôn"
+        }
+      ],
+      "correctChoiceId": "o1"
+    },
+    {
+      "id": "q8",
+      "lessonId": "l8",
+      "type": "choice",
+      "prompt": "Điều kiện phản xạ toàn phần là gì?",
+      "explanation": "Cần đi từ chiết suất lớn sang nhỏ và góc tới vượt góc giới hạn.",
+      "sourceRefs": [
+        "PHY05"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "choices": [
+        {
+          "id": "o0",
+          "text": "n1<n2 và góc lớn"
+        },
+        {
+          "id": "o1",
+          "text": "n1>n2 và góc tới lớn hơn góc giới hạn"
+        },
+        {
+          "id": "o2",
+          "text": "Mọi góc khi n1=n2"
+        }
+      ],
+      "correctChoiceId": "o1"
+    },
+    {
+      "id": "q9",
+      "lessonId": "l4",
+      "type": "numeric",
+      "prompt": "m=0.5kg, c=4180J/(kg.K), Q=20900J, T0=20°C. Nhiệt độ cuối (°C)?",
+      "explanation": "Delta T=Q/(mc)=10°C, Tfinal=30°C trong mô hình không chuyển pha.",
+      "sourceRefs": [
+        "PHY06"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "expected": 30,
+      "tolerance": 0.02,
+      "unit": "degC"
+    },
+    {
+      "id": "q10",
+      "lessonId": "l2",
+      "type": "free_response",
+      "prompt": "Giải thích vì sao vật đang đi sang phải có thể có gia tốc sang trái.",
+      "explanation": "Khi tổng lực sang trái, gia tốc sang trái; vật đang đi phải sẽ chậm lại. Chiều vận tốc và gia tốc không nhất thiết trùng.",
+      "sourceRefs": [
+        "PHY02"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "rubric": [
+        {
+          "criterion": "Đúng quan hệ vật lý và điều kiện",
+          "maxScore": 6
+        },
+        {
+          "criterion": "Giải thích bằng lập luận hoặc ví dụ",
+          "maxScore": 4
+        }
+      ],
+      "requiresManualReview": true
+    },
+    {
+      "id": "q11",
+      "lessonId": "l1",
+      "type": "free_response",
+      "prompt": "Vì sao 45° không luôn tối ưu tầm xa trong mọi bài ném?",
+      "explanation": "Kết quả quen thuộc cần cùng độ cao, không lực cản, g không đổi và cùng v0. Đổi giả thiết có thể đổi góc tối ưu.",
+      "sourceRefs": [
+        "PHY01"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "rubric": [
+        {
+          "criterion": "Đúng quan hệ vật lý và điều kiện",
+          "maxScore": 6
+        },
+        {
+          "criterion": "Giải thích bằng lập luận hoặc ví dụ",
+          "maxScore": 4
+        }
+      ],
+      "requiresManualReview": true
+    },
+    {
+      "id": "q12",
+      "lessonId": "l2",
+      "type": "fbd",
+      "prompt": "Vẽ lực lên vật đang trượt phải: m=2kg, g=9.8, F=10N, mu_k=0.2.",
+      "explanation": "P xuống 19.6N; N lên 19.6N; F phải 10N; fk trái 3.92N.",
+      "sourceRefs": [
+        "PHY02"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "expectedForces": [
+        {
+          "type": "weight",
+          "fx": 0,
+          "fy": -19.6
+        },
+        {
+          "type": "normal",
+          "fx": 0,
+          "fy": 19.6
+        },
+        {
+          "type": "applied",
+          "fx": 10,
+          "fy": 0
+        },
+        {
+          "type": "friction",
+          "fx": -3.92,
+          "fy": 0
+        }
+      ],
+      "rubric": {
+        "forceTypes": 4,
+        "directions": 4,
+        "magnitudes": 2,
+        "angleToleranceDeg": 10,
+        "relativeMagnitudeTolerance": 0.05
+      }
+    }
+  ],
+  "exams": [
+    {
+      "id": "e1",
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "title": "Đề mẫu Cơ học",
+      "questionIds": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "durationMinutes": 10,
+      "maxScore": 10,
+      "status": "published",
+      "releasePolicy": "after_grading",
+      "authorId": "u-t1",
+      "availability": {
+        "mode": "relative_demo",
+        "opensAt": null,
+        "closesAt": null
+      },
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "e2",
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "title": "Đề mẫu Nhiệt học",
+      "questionIds": [
+        "q9"
+      ],
+      "durationMinutes": 10,
+      "maxScore": 10,
+      "status": "published",
+      "releasePolicy": "after_grading",
+      "authorId": "u-t1",
+      "availability": {
+        "mode": "relative_demo",
+        "opensAt": null,
+        "closesAt": null
+      },
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "e3",
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "title": "Đề mẫu Điện học",
+      "questionIds": [
+        "q5",
+        "q6"
+      ],
+      "durationMinutes": 10,
+      "maxScore": 10,
+      "status": "published",
+      "releasePolicy": "after_grading",
+      "authorId": "u-t1",
+      "availability": {
+        "mode": "relative_demo",
+        "opensAt": null,
+        "closesAt": null
+      },
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "e4",
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "title": "Đề mẫu Quang học",
+      "questionIds": [
+        "q7",
+        "q8"
+      ],
+      "durationMinutes": 10,
+      "maxScore": 10,
+      "status": "published",
+      "releasePolicy": "after_grading",
+      "authorId": "u-t1",
+      "availability": {
+        "mode": "relative_demo",
+        "opensAt": null,
+        "closesAt": null
+      },
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "e5",
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "title": "Đề mẫu Tổng hợp",
+      "questionIds": [
+        "q1",
+        "q5",
+        "q8",
+        "q10"
+      ],
+      "durationMinutes": 20,
+      "maxScore": 10,
+      "status": "draft",
+      "releasePolicy": "after_grading",
+      "authorId": "u-t1",
+      "availability": {
+        "mode": "relative_demo",
+        "opensAt": null,
+        "closesAt": null
+      },
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub-1",
+      "studentId": "u-s1",
+      "assignmentId": "a1",
+      "examId": null,
+      "answers": {
+        "q1": {
+          "choiceId": "o1"
+        },
+        "q2": {
+          "value": 40.8163265306,
+          "unit": "m"
+        },
+        "q11": {
+          "text": "Bài tự luận giả lập cần giảng viên đánh giá."
+        }
+      },
+      "questionSnapshot": [
+        {
+          "id": "q1",
+          "lessonId": "l1",
+          "type": "choice",
+          "prompt": "Ở đỉnh quỹ đạo ném xiên không lực cản, gia tốc của vật thế nào?",
+          "explanation": "Vận tốc đứng bằng 0 ở đỉnh nhưng trọng lực vẫn tác dụng.",
+          "sourceRefs": [
+            "PHY01"
+          ],
+          "status": "published",
+          "difficulty": "medium",
+          "createdAt": "2026-11-24T00:00:00Z",
+          "updatedAt": "2026-11-24T00:00:00Z",
+          "choices": [
+            {
+              "id": "o0",
+              "text": "Bằng 0"
+            },
+            {
+              "id": "o1",
+              "text": "Thẳng đứng xuống, độ lớn g"
+            },
+            {
+              "id": "o2",
+              "text": "Ngang theo vận tốc"
+            }
+          ],
+          "correctChoiceId": "o1"
+        },
+        {
+          "id": "q2",
+          "lessonId": "l1",
+          "type": "numeric",
+          "prompt": "v0=20m/s, góc 45°, y0=0, g=9.8m/s². Tầm xa bằng bao nhiêu m?",
+          "explanation": "Dùng t_hit và vx hoặc v0² sin(2theta)/g trong điều kiện cùng độ cao.",
+          "sourceRefs": [
+            "PHY01"
+          ],
+          "status": "published",
+          "difficulty": "medium",
+          "createdAt": "2026-11-24T00:00:00Z",
+          "updatedAt": "2026-11-24T00:00:00Z",
+          "expected": 40.8163265306,
+          "tolerance": 0.02,
+          "unit": "m"
+        },
+        {
+          "id": "q11",
+          "lessonId": "l1",
+          "type": "free_response",
+          "prompt": "Vì sao 45° không luôn tối ưu tầm xa trong mọi bài ném?",
+          "explanation": "Kết quả quen thuộc cần cùng độ cao, không lực cản, g không đổi và cùng v0. Đổi giả thiết có thể đổi góc tối ưu.",
+          "sourceRefs": [
+            "PHY01"
+          ],
+          "status": "published",
+          "difficulty": "medium",
+          "createdAt": "2026-11-24T00:00:00Z",
+          "updatedAt": "2026-11-24T00:00:00Z",
+          "rubric": [
+            {
+              "criterion": "Đúng quan hệ vật lý và điều kiện",
+              "maxScore": 6
+            },
+            {
+              "criterion": "Giải thích bằng lập luận hoặc ví dụ",
+              "maxScore": 4
+            }
+          ],
+          "requiresManualReview": true
+        }
+      ],
+      "score": 8,
+      "maxScore": 10,
+      "status": "released",
+      "feedback": "Nhận xét giả lập: kiểm tra lại điều kiện áp dụng.",
+      "startedAt": "2026-11-24T00:00:00Z",
+      "submittedAt": "2026-11-24T00:00:00Z",
+      "gradedBy": "u-t1",
+      "scoreOrigin": "fixture_manual_example",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "sub-2",
+      "studentId": "u-s2",
+      "assignmentId": "a2",
+      "examId": null,
+      "answers": {
+        "q3": {
+          "choiceId": "o1"
+        },
+        "q10": {
+          "text": "Bài tự luận giả lập cần giảng viên đánh giá."
+        },
+        "q12": {
+          "forces": [
+            {
+              "type": "weight",
+              "fx": 0,
+              "fy": -19.6
+            },
+            {
+              "type": "normal",
+              "fx": 0,
+              "fy": 19.6
+            },
+            {
+              "type": "applied",
+              "fx": 10,
+              "fy": 0
+            },
+            {
+              "type": "friction",
+              "fx": -3.92,
+              "fy": 0
+            }
+          ]
+        }
+      },
+      "questionSnapshot": [
+        {
+          "id": "q3",
+          "lessonId": "l2",
+          "type": "choice",
+          "prompt": "P và N cân bằng trên vật đứng yên có phải cặp Newton III?",
+          "explanation": "Cặp Newton III tác dụng lên hai vật khác nhau.",
+          "sourceRefs": [
+            "PHY02"
+          ],
+          "status": "published",
+          "difficulty": "medium",
+          "createdAt": "2026-11-24T00:00:00Z",
+          "updatedAt": "2026-11-24T00:00:00Z",
+          "choices": [
+            {
+              "id": "o0",
+              "text": "Có vì ngược chiều"
+            },
+            {
+              "id": "o1",
+              "text": "Không vì cùng tác dụng lên một vật"
+            },
+            {
+              "id": "o2",
+              "text": "Chỉ khi khối lượng lớn"
+            }
+          ],
+          "correctChoiceId": "o1"
+        },
+        {
+          "id": "q10",
+          "lessonId": "l2",
+          "type": "free_response",
+          "prompt": "Giải thích vì sao vật đang đi sang phải có thể có gia tốc sang trái.",
+          "explanation": "Khi tổng lực sang trái, gia tốc sang trái; vật đang đi phải sẽ chậm lại. Chiều vận tốc và gia tốc không nhất thiết trùng.",
+          "sourceRefs": [
+            "PHY02"
+          ],
+          "status": "published",
+          "difficulty": "medium",
+          "createdAt": "2026-11-24T00:00:00Z",
+          "updatedAt": "2026-11-24T00:00:00Z",
+          "rubric": [
+            {
+              "criterion": "Đúng quan hệ vật lý và điều kiện",
+              "maxScore": 6
+            },
+            {
+              "criterion": "Giải thích bằng lập luận hoặc ví dụ",
+              "maxScore": 4
+            }
+          ],
+          "requiresManualReview": true
+        },
+        {
+          "id": "q12",
+          "lessonId": "l2",
+          "type": "fbd",
+          "prompt": "Vẽ lực lên vật đang trượt phải: m=2kg, g=9.8, F=10N, mu_k=0.2.",
+          "explanation": "P xuống 19.6N; N lên 19.6N; F phải 10N; fk trái 3.92N.",
+          "sourceRefs": [
+            "PHY02"
+          ],
+          "status": "published",
+          "difficulty": "medium",
+          "createdAt": "2026-11-24T00:00:00Z",
+          "updatedAt": "2026-11-24T00:00:00Z",
+          "expectedForces": [
+            {
+              "type": "weight",
+              "fx": 0,
+              "fy": -19.6
+            },
+            {
+              "type": "normal",
+              "fx": 0,
+              "fy": 19.6
+            },
+            {
+              "type": "applied",
+              "fx": 10,
+              "fy": 0
+            },
+            {
+              "type": "friction",
+              "fx": -3.92,
+              "fy": 0
+            }
+          ],
+          "rubric": {
+            "forceTypes": 4,
+            "directions": 4,
+            "magnitudes": 2,
+            "angleToleranceDeg": 10,
+            "relativeMagnitudeTolerance": 0.05
+          }
+        }
+      ],
+      "score": null,
+      "maxScore": 10,
+      "status": "pending_review",
+      "feedback": "",
+      "startedAt": "2026-11-24T00:00:00Z",
+      "submittedAt": "2026-11-24T00:00:00Z",
+      "gradedBy": null,
+      "scoreOrigin": null,
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "sub-3",
+      "studentId": "u-s3",
+      "assignmentId": "a3",
+      "examId": null,
+      "answers": {
+        "q4": {
+          "value": 3.04,
+          "unit": "m/s^2"
+        }
+      },
+      "questionSnapshot": [
+        {
+          "id": "q4",
+          "lessonId": "l3",
+          "type": "numeric",
+          "prompt": "Vật 2kg trượt phải, F=10N, mu_k=0.2, g=9.8. Gia tốc theo chiều phải (m/s²)?",
+          "explanation": "N=19.6N; fk=3.92N; a=(10−3.92)/2.",
+          "sourceRefs": [
+            "PHY02"
+          ],
+          "status": "published",
+          "difficulty": "medium",
+          "createdAt": "2026-11-24T00:00:00Z",
+          "updatedAt": "2026-11-24T00:00:00Z",
+          "expected": 3.04,
+          "tolerance": 0.02,
+          "unit": "m/s^2"
+        }
+      ],
+      "score": null,
+      "maxScore": 10,
+      "status": "submitted",
+      "feedback": "",
+      "startedAt": "2026-11-24T00:00:00Z",
+      "submittedAt": "2026-11-24T00:00:00Z",
+      "gradedBy": null,
+      "scoreOrigin": null,
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "sub-4",
+      "studentId": "u-s4",
+      "assignmentId": "a4",
+      "examId": null,
+      "answers": {
+        "q9": {
+          "value": 30,
+          "unit": "degC"
+        }
+      },
+      "questionSnapshot": [
+        {
+          "id": "q9",
+          "lessonId": "l4",
+          "type": "numeric",
+          "prompt": "m=0.5kg, c=4180J/(kg.K), Q=20900J, T0=20°C. Nhiệt độ cuối (°C)?",
+          "explanation": "Delta T=Q/(mc)=10°C, Tfinal=30°C trong mô hình không chuyển pha.",
+          "sourceRefs": [
+            "PHY06"
+          ],
+          "status": "published",
+          "difficulty": "medium",
+          "createdAt": "2026-11-24T00:00:00Z",
+          "updatedAt": "2026-11-24T00:00:00Z",
+          "expected": 30,
+          "tolerance": 0.02,
+          "unit": "degC"
+        }
+      ],
+      "score": null,
+      "maxScore": 10,
+      "status": "in_progress",
+      "feedback": "",
+      "startedAt": "2026-11-24T00:00:00Z",
+      "submittedAt": null,
+      "gradedBy": null,
+      "scoreOrigin": null,
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "sub-5",
+      "studentId": "u-s5",
+      "assignmentId": "a5",
+      "examId": null,
+      "answers": {
+        "q5": {
+          "value": 2,
+          "unit": "A"
+        }
+      },
+      "questionSnapshot": [
+        {
+          "id": "q5",
+          "lessonId": "l5",
+          "type": "numeric",
+          "prompt": "U=12V, R=6Ω. Cường độ dòng điện (A)?",
+          "explanation": "I=U/R=2A.",
+          "sourceRefs": [
+            "PHY03"
+          ],
+          "status": "published",
+          "difficulty": "medium",
+          "createdAt": "2026-11-24T00:00:00Z",
+          "updatedAt": "2026-11-24T00:00:00Z",
+          "expected": 2,
+          "tolerance": 0.02,
+          "unit": "A"
+        }
+      ],
+      "score": 8,
+      "maxScore": 10,
+      "status": "released",
+      "feedback": "Nhận xét giả lập: kiểm tra lại điều kiện áp dụng.",
+      "startedAt": "2026-11-24T00:00:00Z",
+      "submittedAt": "2026-11-24T00:00:00Z",
+      "gradedBy": "u-t1",
+      "scoreOrigin": "fixture_manual_example",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "sub-6",
+      "studentId": "u-s1",
+      "assignmentId": "a6",
+      "examId": null,
+      "answers": {
+        "q6": {
+          "value": 24,
+          "unit": "W"
+        }
+      },
+      "questionSnapshot": [
+        {
+          "id": "q6",
+          "lessonId": "l6",
+          "type": "numeric",
+          "prompt": "Mạch U=12V, R=6Ω. Công suất (W)?",
+          "explanation": "I=2A nên P=UI=24W.",
+          "sourceRefs": [
+            "PHY03"
+          ],
+          "status": "published",
+          "difficulty": "medium",
+          "createdAt": "2026-11-24T00:00:00Z",
+          "updatedAt": "2026-11-24T00:00:00Z",
+          "expected": 24,
+          "tolerance": 0.02,
+          "unit": "W"
+        }
+      ],
+      "score": 8,
+      "maxScore": 10,
+      "status": "graded",
+      "feedback": "Nhận xét giả lập: kiểm tra lại điều kiện áp dụng.",
+      "startedAt": "2026-11-24T00:00:00Z",
+      "submittedAt": "2026-11-24T00:00:00Z",
+      "gradedBy": "u-t1",
+      "scoreOrigin": "fixture_manual_example",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "sub-7",
+      "studentId": "u-s2",
+      "assignmentId": "a7",
+      "examId": null,
+      "answers": {
+        "q7": {
+          "choiceId": "o1"
+        }
+      },
+      "questionSnapshot": [
+        {
+          "id": "q7",
+          "lessonId": "l7",
+          "type": "choice",
+          "prompt": "Góc tới và góc khúc xạ đo từ đâu?",
+          "explanation": "Pháp tuyến vuông góc mặt phân cách tại điểm tới.",
+          "sourceRefs": [
+            "PHY04"
+          ],
+          "status": "published",
+          "difficulty": "medium",
+          "createdAt": "2026-11-24T00:00:00Z",
+          "updatedAt": "2026-11-24T00:00:00Z",
+          "choices": [
+            {
+              "id": "o0",
+              "text": "Mặt phân cách"
+            },
+            {
+              "id": "o1",
+              "text": "Pháp tuyến"
+            },
+            {
+              "id": "o2",
+              "text": "Phương ngang luôn luôn"
+            }
+          ],
+          "correctChoiceId": "o1"
+        }
+      ],
+      "score": 8,
+      "maxScore": 10,
+      "status": "released",
+      "feedback": "Nhận xét giả lập: kiểm tra lại điều kiện áp dụng.",
+      "startedAt": "2026-11-24T00:00:00Z",
+      "submittedAt": "2026-11-24T00:00:00Z",
+      "gradedBy": "u-t1",
+      "scoreOrigin": "fixture_manual_example",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "sub-8",
+      "studentId": "u-s3",
+      "assignmentId": "a8",
+      "examId": null,
+      "answers": {
+        "q8": {
+          "choiceId": "o1"
+        }
+      },
+      "questionSnapshot": [
+        {
+          "id": "q8",
+          "lessonId": "l8",
+          "type": "choice",
+          "prompt": "Điều kiện phản xạ toàn phần là gì?",
+          "explanation": "Cần đi từ chiết suất lớn sang nhỏ và góc tới vượt góc giới hạn.",
+          "sourceRefs": [
+            "PHY05"
+          ],
+          "status": "published",
+          "difficulty": "medium",
+          "createdAt": "2026-11-24T00:00:00Z",
+          "updatedAt": "2026-11-24T00:00:00Z",
+          "choices": [
+            {
+              "id": "o0",
+              "text": "n1<n2 và góc lớn"
+            },
+            {
+              "id": "o1",
+              "text": "n1>n2 và góc tới lớn hơn góc giới hạn"
+            },
+            {
+              "id": "o2",
+              "text": "Mọi góc khi n1=n2"
+            }
+          ],
+          "correctChoiceId": "o1"
+        }
+      ],
+      "score": null,
+      "maxScore": 10,
+      "status": "void",
+      "feedback": "",
+      "startedAt": "2026-11-24T00:00:00Z",
+      "submittedAt": "2026-11-24T00:00:00Z",
+      "gradedBy": null,
+      "scoreOrigin": null,
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "classes": [
+    {
+      "id": "class-a",
+      "courseId": "c-physics",
+      "title": "Lớp Demo A",
+      "teacherIds": [
+        "u-t1",
+        "u-t2"
+      ],
+      "studentIds": [
+        "u-s1",
+        "u-s2",
+        "u-s3",
+        "u-s4",
+        "u-s5"
+      ],
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "enrollments": [
+    {
+      "id": "en-1",
+      "studentId": "u-s1",
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "en-2",
+      "studentId": "u-s2",
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "en-3",
+      "studentId": "u-s3",
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "en-4",
+      "studentId": "u-s4",
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "en-5",
+      "studentId": "u-s5",
+      "courseId": "c-physics",
+      "classId": "class-a",
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "simulationRuns": [
+    {
+      "id": "run-1",
+      "studentId": "u-s1",
+      "simulationId": "sim-projectile",
+      "engineVersion": "projectile-v1",
+      "paramsSnapshot": {
+        "speed": 20,
+        "angleDeg": 45,
+        "initialHeight": 0,
+        "g": 9.8
+      },
+      "result": {
+        "range": 40.8163265306,
+        "maxHeight": 10.2040816327,
+        "timeOfFlight": 2.8861501273
+      },
+      "units": {
+        "range": "m",
+        "maxHeight": "m",
+        "timeOfFlight": "s"
+      },
+      "status": "completed",
+      "isFixture": true,
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "progress": [
+    {
+      "id": "prog-1",
+      "studentId": "u-s1",
+      "lessonId": "l1",
+      "status": "completed",
+      "isFixture": true,
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "lessonId": "l1",
+      "front": "Ở đỉnh quỹ đạo ném xiên không lực cản, gia tốc của vật thế nào?",
+      "back": "Vận tốc đứng bằng 0 ở đỉnh nhưng trọng lực vẫn tác dụng.",
+      "sourceRefs": [
+        "PHY01"
+      ],
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "fc-2",
+      "lessonId": "l1",
+      "front": "v0=20m/s, góc 45°, y0=0, g=9.8m/s². Tầm xa bằng bao nhiêu m?",
+      "back": "Dùng t_hit và vx hoặc v0² sin(2theta)/g trong điều kiện cùng độ cao.",
+      "sourceRefs": [
+        "PHY01"
+      ],
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "fc-3",
+      "lessonId": "l2",
+      "front": "P và N cân bằng trên vật đứng yên có phải cặp Newton III?",
+      "back": "Cặp Newton III tác dụng lên hai vật khác nhau.",
+      "sourceRefs": [
+        "PHY02"
+      ],
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "fc-4",
+      "lessonId": "l3",
+      "front": "Vật 2kg trượt phải, F=10N, mu_k=0.2, g=9.8. Gia tốc theo chiều phải (m/s²)?",
+      "back": "N=19.6N; fk=3.92N; a=(10−3.92)/2.",
+      "sourceRefs": [
+        "PHY02"
+      ],
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "fc-5",
+      "lessonId": "l5",
+      "front": "U=12V, R=6Ω. Cường độ dòng điện (A)?",
+      "back": "I=U/R=2A.",
+      "sourceRefs": [
+        "PHY03"
+      ],
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "fc-6",
+      "lessonId": "l6",
+      "front": "Mạch U=12V, R=6Ω. Công suất (W)?",
+      "back": "I=2A nên P=UI=24W.",
+      "sourceRefs": [
+        "PHY03"
+      ],
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "fc-7",
+      "lessonId": "l7",
+      "front": "Góc tới và góc khúc xạ đo từ đâu?",
+      "back": "Pháp tuyến vuông góc mặt phân cách tại điểm tới.",
+      "sourceRefs": [
+        "PHY04"
+      ],
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "fc-8",
+      "lessonId": "l8",
+      "front": "Điều kiện phản xạ toàn phần là gì?",
+      "back": "Cần đi từ chiết suất lớn sang nhỏ và góc tới vượt góc giới hạn.",
+      "sourceRefs": [
+        "PHY05"
+      ],
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "fc-9",
+      "lessonId": "l4",
+      "front": "m=0.5kg, c=4180J/(kg.K), Q=20900J, T0=20°C. Nhiệt độ cuối (°C)?",
+      "back": "Delta T=Q/(mc)=10°C, Tfinal=30°C trong mô hình không chuyển pha.",
+      "sourceRefs": [
+        "PHY06"
+      ],
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "n-1",
+      "userId": "u-s1",
+      "message": "Bài luyện ném xiên đã có phản hồi mẫu.",
+      "read": false,
+      "target": "my-progress.html",
+      "relatedSubmissionId": "sub-1",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "settings": {
+    "demoMode": true,
+    "mockDelayMs": 400,
+    "mockMode": "normal",
+    "theme": "system",
+    "autoEnroll": true,
+    "defaultGravity": 9.8,
+    "scoreScale": 10
+  }
+}

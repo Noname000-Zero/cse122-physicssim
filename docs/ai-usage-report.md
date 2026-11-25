@@ -1,0 +1,32 @@
+# Khai báo hỗ trợ AI · v0.1 · 24/11/2026
+
+- Công cụ: Codex trong phiên chuẩn bị này; nguồn của bộ tài liệu đầu vào được mô tả trong README của gói, chưa đối chiếu lịch sử prompt bên ngoài.
+- Yêu cầu chính: đọc README_BAT_DAU và thực hiện giai đoạn chuẩn bị trong PROMPT_CODEX, giữ đề gốc, chưa duyệt.
+- Phần Codex hỗ trợ: tổng hợp đề và luồng, lập bảng theo dõi 23 màn, phác thảo, phân công, truy vết, kế hoạch kiểm thử và kiểm tra seed/ca tham chiếu.
+- Phần SV tự thực hiện: chưa có ghi nhận cho đợt này. Khi làm, từng SV điền task, prompt dùng, phần sửa, lỗi và cách kiểm, điều tự giải thích được, commit/PR và OBS thật.
+- Kiểm chứng: đối chiếu nguồn theo [báo cáo](source-audit.md). Làm tròn số vật lý chỉ để minh họa; test engine chính thức sẽ chạy sau duyệt.
+- Hạng mục mock: dữ liệu hư cấu, vai trò/CRUD dự kiến client; SVG là bản phác để thảo luận; trạng thái sản phẩm NOT_RUN.
+
+## Đợt v0.2 · 24/11/2026
+
+- Codex triển khai nguyên mẫu nhiều trang, engine/clock/SVG, store mock, lát cắt ném xiên và FBD chọn hướng. Cập nhật phân công theo quyết định của Hà. Soạn interface, fixture và hướng dẫn; chưa có triển khai của thành viên phụ 1/2.
+- Kiểm chứng: build, Node test với engine ứng dụng, Chrome dùng bài và lượt chạy mới. Đã sửa nhãn bộ chọn hướng lực rồi chạy lại. Xem acceptance-prototype.md.
+- Phần người học tự làm, giải thích tại chỗ, commit/PR và OBS: chưa có chứng cứ trong đợt này. Khi thực hiện, đề nghị ghi tên công việc thật, phần mình sửa, lỗi, cách kiểm và điều rút ra.
+- Phiên bản này là nguyên mẫu local cho nhóm rà soát. Dữ liệu và tài khoản hư cấu, quyền demo client. Mọi màn chưa có bằng chứng giữ CHUA_DUYET.
+
+## Đợt v0.3 · 24/11/2026
+
+- Codex triển khai mô phỏng 3D từ engine cũ, timeline, A/B và phát lại. Three.js được khóa phiên bản; không dùng tài nguyên mô hình ngoài.
+- Đã kiểm bộ ca engine, dữ liệu lưu cũ/mới, hồi quy xuất bản và trình duyệt. Đo hiệu năng trên Chrome headless, xem acceptance-v03.md và log chạy.
+- Kết quả là nguyên mẫu local chưa duyệt. Hai module phụ và luồng đề vẫn theo phân công và backlog. Chưa ghi nhận đóng góp, PR hoặc OBS của thành viên ở đợt này.
+
+## Đợt v0.4 · 24/11/2026
+
+- Codex đọc đề gốc, mã v0.3 và hồ sơ hiện hành, triển khai luồng đề kiểm tra, tự lưu theo lượt, đồng hồ, chấm theo rubric, công bố, thống kê và kiểm thử. Câu hỏi dùng hợp đồng và dữ liệu hư cấu có sẵn. Tự luận do giảng viên demo nhập điểm từng tiêu chí.
+- Codex viết ca kiểm Node và Chrome, chạy với đề và bài nộp mới trong browser context riêng. Xem kết quả từng phép kiểm tại [nghiệm thu v0.4](acceptance-v04.md).
+- Quyền demo, thời gian và dữ liệu vẫn do client quản lý. Các phần việc ngân hàng câu hỏi/flashcard và quản lý chương thuộc thành viên phụ. Chưa có minh chứng người học tự làm, PR, OBS hoặc duyệt giảng viên trong đợt này.
+
+## Đợt Physics Studio · 24/11/2026
+
+- Codex khảo sát và chụp bản đang chạy, thiết kế lại S01/S05 và bố cục S04, đồng bộ shell, rồi chụp đối chiếu và chạy kiểm thử Chrome/Node. Bản thử dùng engine, dữ liệu và renderer hiện có.
+- [Báo cáo](acceptance-studio.md) và [trang ảnh/bản phác](../design/review/studio/index.html) ghi phạm vi đã xem. Minh chứng ảnh là kết quả từ trình duyệt trong phiên, không thay cho Figma/Canva, OBS hoặc xác nhận giảng viên.

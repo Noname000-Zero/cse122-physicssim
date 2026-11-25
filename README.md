@@ -1,0 +1,76 @@
+# PhysicsSim · CSE122
+
+Nguyên mẫu v0.4 với Physics Studio, phục vụ rà soát bài tập lớn. Các màn giữ trạng thái **CHƯA DUYỆT**. [Bản công khai và dữ liệu demo](docs/publication.md) · [Hồ sơ dự án](docs/README.md) · [Khai báo AI](docs/ai-usage-report.md)
+
+## Chạy và kiểm tra
+
+Từ thư mục repo, dùng Node.js 20 trở lên.
+
+~~~text
+npm ci
+npm test
+npm run dev
+~~~
+
+Mở http://127.0.0.1:5180/. Lệnh npm run build tạo 23 HTML và các tài nguyên trong dist. GitHub Pages chạy bản build tĩnh. Tài khoản hư cấu, bài làm và lượt mô phỏng dùng kho LocalStorage của riêng origin/trình duyệt.
+
+
+## Physics Studio
+
+Trên trang chủ, thử phím mũi tên ở thanh **Góc ném**, đọc dự báo rồi bấm **Chạy lại**. Nút **Vào phòng thí nghiệm** mang góc sang màn ném xiên. Ba liên kết phía dưới mở thẳng 3D, timeline hoặc A/B. Khách có thể chạy bản thử công khai và đổi chế độ. Hãy vào thí nghiệm qua bài học của sinh viên để lưu và phát lại theo tài khoản.
+
+Nút **Toàn màn hình** giữ mô hình và timeline trong cùng khung. Dùng nút thoát hoặc Esc tùy trình duyệt. Khi bật chế độ giảm chuyển động, nút **Chạy lại** ở trang chủ cho xem ngay vị trí chạm đất.
+
+[Ảnh trước/sau và bản phác](design/review/studio/index.html) · [Nghiệm thu giao diện](docs/acceptance-studio.md)
+
+## Thử luồng kiểm tra v0.4
+
+1. Mở trang trên cùng trình duyệt. Chọn **Đổi vai trò → Giảng viên Demo 1 → Giao bài và chấm**. Đặt tên đề, **Lớp Demo A**, thời lượng và thang điểm. Để thử cả ba kiểu chấm, chọn câu về gia tốc ở đỉnh, câu tính tầm xa với góc 45° và câu giải thích vì sao 45° không luôn tối ưu. Bấm **Xem trước → Lưu nháp → Giao đề**.
+2. Chọn **Sinh viên Demo 1 → Làm đề**, mở đề vừa giao rồi bấm **Bắt đầu làm bài**. Thử trả lời, đợi **Đã lưu nháp**, tải lại để kiểm tra câu đã nhập và thời gian còn lại. Bấm **Nộp bài** và xác nhận. Với đề 1 phút, có thể đợi hết giờ để thử tự nộp bản nháp đã lưu.
+3. Đổi lại giảng viên, vào **Giao bài và chấm → Mở bài nộp và chấm** của đề. Điền điểm từng tiêu chí tự luận và nhận xét, bấm **Lưu chấm**. Nếu dùng chính sách sau khi đóng đề, quay lại danh sách và **Đóng đề** trước. Bấm **Công bố điểm**.
+4. Vào **Kết quả lớp** hoặc đổi sang **Quản trị viên → Tổng quan** để xem số bài và trung bình chính thức. Đổi lại sinh viên và mở **Kết quả của tôi** để đọc điểm với phản hồi. Nếu dùng nhiều tab, tải lại trang thống kê hoặc kết quả để đọc dữ liệu mới.
+
+Mỗi sinh viên có một lượt cho mỗi đề. Giao đề khóa bộ câu và đáp án. Mỗi câu có trọng số bằng nhau, tự luận tính theo tỷ lệ điểm rubric do giảng viên nhập. Điểm tạm chỉ hiện cho giảng viên. Hai chính sách cùng yêu cầu giảng viên bấm công bố sau khi chấm, và một chính sách yêu cầu đóng đề trước. Đóng đề chốt những lượt đang làm từ bản nháp đã lưu. Trường hợp trình duyệt đóng khi hết giờ sẽ được chốt theo hạn cũ ở lần đọc hoặc ghi tiếp theo. Đề kiểm tra dùng dữ liệu hư cấu và quyền demo cục bộ.
+
+Nếu lưu/gửi lỗi, giữ tab đang làm và chọn **Điều kiện mock → Bình thường**, rồi bấm **Lưu nháp ngay**, **Nộp bài** hoặc **Thử chốt lại** theo trạng thái. Câu chưa được lưu thành công trước hạn có thể không vào bài tự nộp. Dữ liệu cùng origin chia sẻ trong một hồ sơ trình duyệt, còn vai trò và vùng thử lại lưu riêng theo tab.
+
+## Tự rà soát luồng học và mô phỏng
+
+1. Chọn **Đổi vai trò**, vào Giảng viên demo có ID u-t1. Tạo bài ở chương Cơ học, cho nội dung ít nhất 10 ký tự. Bấm **Xuất bản** trên chính bài mới.
+2. Đổi sang Sinh viên demo u-s1. Mở bài vừa tạo, bấm **Mở mô phỏng**, sửa góc/vận tốc rồi thử **Chạy**, **Tạm dừng**, **Bước +0,1 s** và **Đặt lại**. Cho chạy đến hết, xem đồ thị x–y và lưu.
+3. Xem lượt vừa lưu trong **Kết quả của tôi**, tải lại để xác nhận. Đổi vai lại Giảng viên và mở **Kết quả lớp**. Đối chiếu tên bài, góc, vận tốc và số liệu.
+4. Trong **Điều kiện mock**, chọn Rỗng/Lỗi/Chậm rồi bấm **Tải lại dữ liệu** để thử màn đọc. Khi thao tác ghi lỗi, đưa chế độ về Bình thường và bấm lại. Dữ liệu được phục hồi bằng nút **Đặt lại dữ liệu demo** trên trang đổi vai trò sau xác nhận.
+5. **Luyện tập** có một tình huống vẽ FBD bằng phím. Chọn loại/hướng lực, xem SVG rồi kiểm tra vectơ.
+
+Dữ liệu hư cấu được giữ trong localStorage theo origin. Tài khoản demo được lưu theo tab. Chế độ mock hoạt động trong tab. Bản lưu trong trình duyệt không chia sẻ tự động qua máy khác. Sau thay đổi cổng, trình duyệt sẽ dùng kho theo origin mới.
+
+
+## Rà soát 3D, timeline và A/B
+
+Vào **Đổi vai trò** → **Sinh viên Demo 1** → **Học bài** → **Ném xiên không lực cản** → **Mở mô phỏng**.
+
+1. **3D**. Bấm 3D trong khung Mô phỏng. Kéo để xoay hoặc dùng góc nhìn phối cảnh/ngang/từ trên. Dùng cuộn, chụm hoặc nút thu phóng. Thử bật/tắt vận tốc, hai thành phần vận tốc và gia tốc. Nút Đặt lại camera khôi phục góc mặc định. Khi WebGL 2 gặp lỗi, giao diện trở về 2D tại đúng thời điểm.
+2. **Timeline**. Kéo thanh thời gian để dừng và đặt vật, đồ thị y–t và bảng tại cùng mốc. Dùng phím mũi tên khi thanh có focus, hoặc bước ±0,1 s. Chọn 0,25× đến 4×, thử mốc Đỉnh và Chạm đất. Các tỉ lệ này điều chỉnh tốc độ phát, kết quả SI giữ theo engine. Khi lượt chạm đất, vận tốc đang bay được thay bằng dấu gạch ngang trong bảng.
+3. **A/B**. Bấm Preset 30° / 60° hoặc bật So sánh A/B và nhập riêng góc/vận tốc. Preset đặt cả hai ở 20 m/s, độ cao đầu và mặt đất đều 0 m, cùng g, bỏ qua lực cản. Xem tầm xa bằng nhau dù độ cao và thời gian khác nhau. Tua đến khoảng 2,5 s để thấy A giữ tại điểm rơi trong khi B tiếp tục. Ghi dự đoán, nhận xét và lưu phiên.
+4. **Phát lại**. Vào Kết quả của tôi, mở Phát lại lượt hoặc Phát lại A/B. Bản phát lại dùng snapshot và phiên bản engine đã lưu. Ghi chú phiên A/B hiện ở chế độ chỉ đọc. Lượt mẫu v0.2 với snapshot cũ vẫn phát lại được. Nếu dữ liệu không đủ hoặc engine chưa hỗ trợ, màn hình báo rõ và giữ lịch sử.
+
+Chuyển 2D/3D giữ nguyên thời gian, đầu vào và số liệu. Đổi tham số khi tạm dừng tạo một lượt mới ở t = 0. Mô hình là chuyển động phẳng x–y (z = 0), kể cả khi xoay camera 3D. Độ dài mũi tên là biểu diễn trực quan theo từng loại vectơ.
+
+## Hạ tầng và phạm vi
+
+- pages/ có 23 tệp theo inventory, dist/ chứa 23 HTML đầu ra. Màn ngoài lát cắt còn ở dạng khung có ghi trạng thái. Các luồng demo gồm kiểm tra/chấm/công bố, xuất bản học liệu ném xiên và lưu lượt, cùng FBD một tình huống.
+- js/api.js và js/store.js là lớp đọc/ghi chung. Quyền vai trò là mô phỏng phía client. engine thuần js/physics.js, đồng hồ js/clock.js, điều phối trạng thái ở js/simulation.js, dữ liệu theo t trong js/projectile-lab.js, đồ thị SVG ở js/projectile-plot.js và góc nhìn Three.js ở js/projectile-3d.js.
+- TaiLieu/ và design/ là đề/nguồn và bộ phác v0.1. Build sao chép db.json sang dist/data để làm seed; ghi dữ liệu thực hành chỉ vào kho của trình duyệt.
+- Thành viên phụ 1 và 2 triển khai module theo [phân công](docs/team-assignment.md), [câu hỏi và flashcard](docs/modules/questions-flashcards.md), [quản lý chương](docs/modules/chapters.md). Chưa có CRUD thay mặt hai thành viên.
+- js/exam-service.js dùng chung exams/submissions và hợp đồng câu hỏi hiện có. js/exam-model.js giữ quy tắc chấm và thống kê. Màn S07/S08/S11/S12/S15 dùng cùng nguồn. Còn cần các CRUD, bộ lọc và mô hình bổ sung được liệt kê trong bảng 23 màn của báo cáo.
+- Figma/Canva chính thức, quyết định duyệt, PR và OBS của người thật vẫn chờ nhóm. [Bộ phác](design/index.html) và [hướng dẫn nhập](design/README.md) hỗ trợ bước này.
+
+## Kiểm thử
+
+~~~powershell
+npm.cmd run build
+npm.cmd test
+~~~
+
+Để chạy test Chrome, dùng Playwright đã có hoặc cài trong môi trường kiểm thử riêng, đặt PLAYWRIGHT_MODULE trỏ đến module đó và CHROME_PATH đến Chrome nếu dùng Chrome hệ thống. Giữ server local đang chạy rồi dùng npm.cmd run test:browser, npm.cmd run test:browser:v03, npm.cmd run test:browser:v04 và npm.cmd run test:browser:studio. Có thể đặt PHYSICSIM_URL nếu đổi cổng. Mỗi lần chạy mở browser context cô lập và ghi kết quả trong .test-results/. [Báo cáo nghiệm thu](docs/acceptance-v04.md) ghi những gì đã chạy và phần còn thiếu.
+

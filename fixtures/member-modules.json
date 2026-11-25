@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "notice": "Trích fixture hư cấu để thử hợp đồng. Build/runtime dùng TaiLieu/03_DuLieu/db.json.",
+  "courses": [
+    {
+      "id": "c-physics",
+      "title": "Vật lý đại cương — học liệu thực hành",
+      "semester": "HKI",
+      "status": "active",
+      "teacherIds": [
+        "u-t1",
+        "u-t2"
+      ],
+      "description": "Dữ liệu hư cấu cho nguyên mẫu CSE122",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-1",
+      "courseId": "c-physics",
+      "title": "Cơ học",
+      "order": 1,
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "ch-2",
+      "courseId": "c-physics",
+      "title": "Nhiệt học",
+      "order": 2,
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "ch-3",
+      "courseId": "c-physics",
+      "title": "Điện học",
+      "order": 3,
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "ch-4",
+      "courseId": "c-physics",
+      "title": "Quang học",
+      "order": 4,
+      "status": "active",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "lessonId": "l1",
+      "type": "choice",
+      "prompt": "Ở đỉnh quỹ đạo ném xiên không lực cản, gia tốc của vật thế nào?",
+      "explanation": "Vận tốc đứng bằng 0 ở đỉnh nhưng trọng lực vẫn tác dụng.",
+      "sourceRefs": [
+        "PHY01"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "choices": [
+        {
+          "id": "o0",
+          "text": "Bằng 0"
+        },
+        {
+          "id": "o1",
+          "text": "Thẳng đứng xuống, độ lớn g"
+        },
+        {
+          "id": "o2",
+          "text": "Ngang theo vận tốc"
+        }
+      ],
+      "correctChoiceId": "o1"
+    },
+    {
+      "id": "q2",
+      "lessonId": "l1",
+      "type": "numeric",
+      "prompt": "v0=20m/s, góc 45°, y0=0, g=9.8m/s². Tầm xa bằng bao nhiêu m?",
+      "explanation": "Dùng t_hit và vx hoặc v0² sin(2theta)/g trong điều kiện cùng độ cao.",
+      "sourceRefs": [
+        "PHY01"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "expected": 40.8163265306,
+      "tolerance": 0.02,
+      "unit": "m"
+    },
+    {
+      "id": "q11",
+      "lessonId": "l1",
+      "type": "free_response",
+      "prompt": "Vì sao 45° không luôn tối ưu tầm xa trong mọi bài ném?",
+      "explanation": "Kết quả quen thuộc cần cùng độ cao, không lực cản, g không đổi và cùng v0. Đổi giả thiết có thể đổi góc tối ưu.",
+      "sourceRefs": [
+        "PHY01"
+      ],
+      "status": "published",
+      "difficulty": "medium",
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z",
+      "rubric": [
+        {
+          "criterion": "Đúng quan hệ vật lý và điều kiện",
+          "maxScore": 6
+        },
+        {
+          "criterion": "Giải thích bằng lập luận hoặc ví dụ",
+          "maxScore": 4
+        }
+      ],
+      "requiresManualReview": true
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "lessonId": "l1",
+      "front": "Ở đỉnh quỹ đạo ném xiên không lực cản, gia tốc của vật thế nào?",
+      "back": "Vận tốc đứng bằng 0 ở đỉnh nhưng trọng lực vẫn tác dụng.",
+      "sourceRefs": [
+        "PHY01"
+      ],
+      "createdAt": "2026-11-24T00:00:00Z",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  ]
+}

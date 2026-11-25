@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "sourceFile": "../00_DeGoc/DE_BAI_GOC.txt",
+  "requirements": [
+    {
+      "id": "R01",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Bốn vai trò và phân luồng",
+      "source_section": "5–8",
+      "screens": "role-navigation",
+      "acceptance_test": "F01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R02",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "15 màn nền tảng và đủ màn bổ sung cần thiết",
+      "source_section": "Nguyên tắc phạm vi;8",
+      "screens": "all-approved",
+      "acceptance_test": "F01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R03",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Kiểm kê trước code và ghi người phụ trách",
+      "source_section": "Nguyên tắc phạm vi",
+      "screens": "inventory",
+      "acceptance_test": "DOC01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R04",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Tệp HTML đúng tên cho từng màn đã duyệt",
+      "source_section": "9",
+      "screens": "all-approved",
+      "acceptance_test": "BUILD01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R05",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Semantic HTML, CSS, responsive và truy cập cơ bản",
+      "source_section": "9;25",
+      "screens": "all-approved",
+      "acceptance_test": "UI01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R06",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "JavaScript có hành vi ý nghĩa, search/filter/validation",
+      "source_section": "5;9;22",
+      "screens": "all-approved",
+      "acceptance_test": "F02",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R07",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Dữ liệu mock API/JSON và liên kết entity",
+      "source_section": "13;22",
+      "screens": "data-dependent",
+      "acceptance_test": "DATA01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R08",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "CRUD/trạng thái nghiệp vụ có ý nghĩa",
+      "source_section": "5;9;10;22",
+      "screens": "editors-admin",
+      "acceptance_test": "F03",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R09",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Loading/empty/error và phản hồi khi hợp lý",
+      "source_section": "Nguyên tắc phạm vi;9",
+      "screens": "data-dependent",
+      "acceptance_test": "STATE01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R10",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Học bài, chạy và lưu kết quả thí nghiệm",
+      "source_section": "8",
+      "screens": "lesson-view.html;simulation.html",
+      "acceptance_test": "SIM01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R11",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Luyện tập, đề có thời gian, nộp và xem kết quả",
+      "source_section": "8",
+      "screens": "practice.html;exam-taking.html",
+      "acceptance_test": "EXAM01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R12",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Soạn/xuất bản bài giảng và cấu hình thí nghiệm",
+      "source_section": "8",
+      "screens": "lesson-editor.html;sim-editor.html",
+      "acceptance_test": "F03",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R13",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Giao bài, chấm và phản hồi gắn bài nộp",
+      "source_section": "8",
+      "screens": "assignment-manager.html",
+      "acceptance_test": "FLOW01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R14",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Tiến độ và thống kê từ dữ liệu thật của demo",
+      "source_section": "8",
+      "screens": "my-progress.html;class-stats.html;admin-dashboard.html",
+      "acceptance_test": "FLOW01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R15",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Admin quản lý tài khoản, vai trò, chương, cấu hình",
+      "source_section": "8",
+      "screens": "admin-users.html;admin-topics.html;admin-dashboard.html",
+      "acceptance_test": "ADMIN01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R16",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Mô phỏng động đổi tham số và số liệu",
+      "source_section": "11;22",
+      "screens": "simulation.html",
+      "acceptance_test": "SIM01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R17",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Free-body diagram tương tác có kiểm tra",
+      "source_section": "11;22",
+      "screens": "practice.html;lesson-view.html",
+      "acceptance_test": "FBD01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R18",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Flashcard và trắc nghiệm nhanh",
+      "source_section": "11;22",
+      "screens": "practice.html",
+      "acceptance_test": "LEARN01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R19",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Thiết kế Figma/Canva trước code và trạng thái UI",
+      "source_section": "19",
+      "screens": "all-approved",
+      "acceptance_test": "DESIGN01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R20",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Mỗi người hoàn thành một luồng dọc, hiểu và làm lại",
+      "source_section": "Nguyên tắc phạm vi;15",
+      "screens": "team",
+      "acceptance_test": "DEFEND01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R21",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Nhánh/commit/PR/review theo quy trình",
+      "source_section": "16",
+      "screens": "repo",
+      "acceptance_test": "GIT01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R22",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Board có owner, deadline, branch, PR và video",
+      "source_section": "17",
+      "screens": "board",
+      "acceptance_test": "BOARD01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R23",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Mỗi màn đã duyệt có video OBS đúng nội dung",
+      "source_section": "18",
+      "screens": "all-approved",
+      "acceptance_test": "OBS01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R24",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Khai báo AI và phần tự sửa/kiểm chứng",
+      "source_section": "14;21",
+      "screens": "docs/ai-usage-report.md",
+      "acceptance_test": "AI01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R25",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "README, inventory và minh chứng cập nhật",
+      "source_section": "Định nghĩa hoàn thành;20",
+      "screens": "docs",
+      "acceptance_test": "DOC01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "R26",
+      "classification": "BAT_BUOC_TU_DE",
+      "description": "Bảo vệ sửa trực tiếp 5–10 phút",
+      "source_section": "Bảo vệ/chỉnh sửa ngẫu nhiên",
+      "screens": "team",
+      "acceptance_test": "DEFEND01",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "O01",
+      "classification": "TUY_CHON_TU_DE",
+      "description": "AI hỗ trợ; nếu làm phải đủ validation/process/result/explain/accept-edit-reject/save và lỗi/fallback",
+      "source_section": "12",
+      "status": "not_selected",
+      "evidence": null
+    },
+    {
+      "id": "S01",
+      "classification": "GOI_Y_TU_DE",
+      "description": "Thang điểm 30/25/30/15, có thể điều chỉnh theo kỳ",
+      "source_section": "24",
+      "status": "reference_only",
+      "evidence": null
+    },
+    {
+      "id": "P01",
+      "classification": "DE_XUAT_CUA_GOI",
+      "description": "Bổ sung mô phỏng điện/quang/nhiệt, bài học gọn và phong cách Physics Studio",
+      "source_section": "Nhóm quyết định sau",
+      "status": "proposed",
+      "evidence": null
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics Studio · Đối chiếu thiết kế</title>
+<style>
+  :root{color-scheme:light;--ink:#142534;--muted:#475d6d;--line:#cbd7df;--cyan:#63e9ee;font:1rem/1.55 "Segoe UI",system-ui,sans-serif;background:#eef3f6;color:var(--ink)}
+  *{box-sizing:border-box}
+  body{max-width:80rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+  h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.05em;line-height:1.05;margin:.3rem 0 1rem}
+  h2,h3{line-height:1.2}
+  a{color:#08626b;text-underline-offset:.2em}
+  a:focus-visible{outline:3px solid #aa3c13;outline-offset:4px}
+  header{padding:clamp(1.15rem,4vw,3rem);border-radius:1.25rem;background:#0b1d2e;color:#f0f8ff}
+  header a{color:var(--cyan)}
+  nav{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem}
+  article{margin:1rem 0 2rem;background:white;padding:1rem;border-radius:1rem;border:1px solid var(--line)}
+  .pair,.sketches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  figure{margin:0;min-width:0}
+  figure a{display:block;border:1px solid var(--line);border-radius:.6rem;overflow:hidden;height:clamp(12rem,48vw,34rem);background:#e7eef4}
+  figure img{width:100%;height:100%;object-fit:cover;object-position:top}
+  figcaption{margin-top:.35rem;color:var(--muted);font-size:.875rem}
+  .frame{min-width:0;background:#eaf2f6;border:1px solid var(--line);border-radius:.65rem;padding:.6rem;display:grid;gap:.45rem}
+  .frame div,.sketch-shell{background:white;border:1px solid var(--line);border-radius:.35rem;padding:.35rem .55rem;font-size:.85rem}
+  .frame .mock-dark{background:#142b3f;color:#f0f8ff;border-color:#30495d}
+  .frame .split{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:.4rem;background:none;border:0;padding:0}
+  @media(max-width:620px){.sketches{grid-template-columns:minmax(0,1fr)}.pair{gap:.5rem}article{padding:.6rem}figure a{height:clamp(9rem,40vw,18rem)}}
+</style>
+<header>
+  <p>PhysicsSim · Nguyên mẫu v0.4 · CHƯA DUYỆT</p>
+  <h1>Physics Studio</h1>
+  <p>Ảnh thực tế từ Chrome ở cùng chiều rộng và cùng dữ liệu. Bấm ảnh để mở bản chụp toàn trang.</p>
+  <nav aria-label="Nội dung"><a href="#layout">Bản phác</a><a href="#w1366">1366 px</a><a href="#w768">768 px</a><a href="#w375">375 px</a><a href="../../../docs/acceptance-studio.md">Báo cáo thiết kế</a></nav>
+</header>
+<main>
+<section id="layout">
+  <h2>Bản phác bố cục hiện hành</h2>
+  <article>
+    <h3>S01 · Trang chủ</h3>
+    <div class="sketches">
+      <div class="frame"><div>Desktop · Điều hướng</div><div class="split"><div class="mock-dark">Câu hỏi dẫn dắt<br>CTA phòng thí nghiệm</div><div class="mock-dark">Đồ thị thử · Số liệu<br>Góc ném · Chạy lại</div></div><div>Góc nhìn 3D / Tua / A/B</div></div>
+      <div class="frame"><div>Mobile · Điều hướng</div><div class="mock-dark">Câu hỏi và CTA</div><div class="mock-dark">Đồ thị, số liệu và điều khiển góc</div><div>Ba liên kết tính năng xếp dọc</div></div>
+    </div>
+  </article>
+  <article>
+    <h3>S04 · Học bài</h3>
+    <div class="sketches">
+      <div class="frame"><div>Desktop · Điều hướng, tên bài</div><div class="split"><div>Nội dung và mục tiêu</div><div class="mock-dark">Dự đoán và mở mô phỏng</div></div></div>
+      <div class="frame"><div>Mobile · Điều hướng, tên bài</div><div>Nội dung và mục tiêu</div><div class="mock-dark">Dự đoán và mở mô phỏng</div></div>
+    </div>
+  </article>
+  <article>
+    <h3>S05 · Mô phỏng</h3>
+    <div class="sketches">
+      <div class="frame"><div>Desktop · Điều hướng, tên thí nghiệm</div><div class="split"><div class="mock-dark">2D / 3D · A/B · Toàn màn hình<br>Quỹ đạo, vị trí x/y<br>Timeline, chạy và mốc</div><div class="mock-dark">Thiết lập vật lý và preset<br>Dự báo toàn lượt · Lưu</div></div><div>Đồ thị y–t và số liệu cùng mốc</div></div>
+      <div class="frame"><div>Mobile · Điều hướng, tên thí nghiệm</div><div class="mock-dark">Chế độ xem, quỹ đạo và timeline</div><div>Thiết lập, kết quả và lưu</div><div>Đồ thị y–t, bảng số liệu</div></div>
+    </div>
+  </article>
+</section>
+<section id="w1366">
+  <h2>1366 px</h2><p>Trạng thái sau chỉnh · <a href="after/simulation-3d-1366.png">Góc nhìn 3D tại t = 1 s</a> · <a href="after/simulation-ab-1366.png">So sánh A/B tại t = 2,5 s</a>.</p>
+  <article><h3>Trang chủ · S01</h3><div class="pair">
+    <figure><a href="before/home-1366.png"><img loading="lazy" src="before/home-1366.png" alt="Trước · Trang chủ · S01 ở 1366 px"></a><figcaption>Trước · mở ảnh đầy đủ</figcaption></figure>
+    <figure><a href="after/home-1366.png"><img loading="lazy" src="after/home-1366.png" alt="Sau · Trang chủ · S01 ở 1366 px"></a><figcaption>Sau · mở ảnh đầy đủ</figcaption></figure>
+  </div></article>
+  <article><h3>Học bài · S04</h3><div class="pair">
+    <figure><a href="before/lesson-1366.png"><img loading="lazy" src="before/lesson-1366.png" alt="Trước · Học bài · S04 ở 1366 px"></a><figcaption>Trước · mở ảnh đầy đủ</figcaption></figure>
+    <figure><a href="after/lesson-1366.png"><img loading="lazy" src="after/lesson-1366.png" alt="Sau · Học bài · S04 ở 1366 px"></a><figcaption>Sau · mở ảnh đầy đủ</figcaption></figure>
+  </div></article>
+  <article><h3>Mô phỏng · S05</h3><div class="pair">
+    <figure><a href="before/simulation-1366.png"><img loading="lazy" src="before/simulation-1366.png" alt="Trước · Mô phỏng · S05 ở 1366 px"></a><figcaption>Trước · mở ảnh đầy đủ</figcaption></figure>
+    <figure><a href="after/simulation-1366.png"><img loading="lazy" src="after/simulation-1366.png" alt="Sau · Mô phỏng · S05 ở 1366 px"></a><figcaption>Sau · mở ảnh đầy đủ</figcaption></figure>
+  </div></article>
+</section>
+<section id="w768">
+  <h2>768 px</h2>
+  <article><h3>Trang chủ · S01</h3><div class="pair">
+    <figure><a href="before/home-768.png"><img loading="lazy" src="before/home-768.png" alt="Trước · Trang chủ · S01 ở 768 px"></a><figcaption>Trước · mở ảnh đầy đủ</figcaption></figure>
+    <figure><a href="after/home-768.png"><img loading="lazy" src="after/home-768.png" alt="Sau · Trang chủ · S01 ở 768 px"></a><figcaption>Sau · mở ảnh đầy đủ</figcaption></figure>
+  </div></article>
+  <article><h3>Học bài · S04</h3><div class="pair">
+    <figure><a href="before/lesson-768.png"><img loading="lazy" src="before/lesson-768.png" alt="Trước · Học bài · S04 ở 768 px"></a><figcaption>Trước · mở ảnh đầy đủ</figcaption></figure>
+    <figure><a href="after/lesson-768.png"><img loading="lazy" src="after/lesson-768.png" alt="Sau · Học bài · S04 ở 768 px"></a><figcaption>Sau · mở ảnh đầy đủ</figcaption></figure>
+  </div></article>
+  <article><h3>Mô phỏng · S05</h3><div class="pair">
+    <figure><a href="before/simulation-768.png"><img loading="lazy" src="before/simulation-768.png" alt="Trước · Mô phỏng · S05 ở 768 px"></a><figcaption>Trước · mở ảnh đầy đủ</figcaption></figure>
+    <figure><a href="after/simulation-768.png"><img loading="lazy" src="after/simulation-768.png" alt="Sau · Mô phỏng · S05 ở 768 px"></a><figcaption>Sau · mở ảnh đầy đủ</figcaption></figure>
+  </div></article>
+</section>
+<section id="w375">
+  <h2>375 px</h2>
+  <article><h3>Trang chủ · S01</h3><div class="pair">
+    <figure><a href="before/home-375.png"><img loading="lazy" src="before/home-375.png" alt="Trước · Trang chủ · S01 ở 375 px"></a><figcaption>Trước · mở ảnh đầy đủ</figcaption></figure>
+    <figure><a href="after/home-375.png"><img loading="lazy" src="after/home-375.png" alt="Sau · Trang chủ · S01 ở 375 px"></a><figcaption>Sau · mở ảnh đầy đủ</figcaption></figure>
+  </div></article>
+  <article><h3>Học bài · S04</h3><div class="pair">
+    <figure><a href="before/lesson-375.png"><img loading="lazy" src="before/lesson-375.png" alt="Trước · Học bài · S04 ở 375 px"></a><figcaption>Trước · mở ảnh đầy đủ</figcaption></figure>
+    <figure><a href="after/lesson-375.png"><img loading="lazy" src="after/lesson-375.png" alt="Sau · Học bài · S04 ở 375 px"></a><figcaption>Sau · mở ảnh đầy đủ</figcaption></figure>
+  </div></article>
+  <article><h3>Mô phỏng · S05</h3><div class="pair">
+    <figure><a href="before/simulation-375.png"><img loading="lazy" src="before/simulation-375.png" alt="Trước · Mô phỏng · S05 ở 375 px"></a><figcaption>Trước · mở ảnh đầy đủ</figcaption></figure>
+    <figure><a href="after/simulation-375.png"><img loading="lazy" src="after/simulation-375.png" alt="Sau · Mô phỏng · S05 ở 375 px"></a><figcaption>Sau · mở ảnh đầy đủ</figcaption></figure>
+  </div></article>
+</section>
+</main></html>

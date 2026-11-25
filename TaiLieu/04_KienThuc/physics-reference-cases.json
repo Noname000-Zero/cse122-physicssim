@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "notice": "Kết quả đối chiếu cho mô hình đã nêu; không phải kết quả test website chưa được xây. Test production phải gọi engine của app, không chỉ tính lại công thức trong test.",
+  "cases": [
+    {
+      "id": "PHY-T01",
+      "engine": "projectile-v1",
+      "input": {
+        "speed": 20,
+        "angleDeg": 45,
+        "initialHeight": 0,
+        "g": 9.8
+      },
+      "expected": {
+        "range": 40.8163265306,
+        "maxHeight": 10.2040816327,
+        "timeOfFlight": 2.8861501273
+      },
+      "absTolerance": 1e-06
+    },
+    {
+      "id": "PHY-T02",
+      "engine": "projectile-v1",
+      "input": {
+        "speed": 10,
+        "angleDeg": 0,
+        "initialHeight": 5,
+        "g": 10
+      },
+      "expected": {
+        "range": 10,
+        "timeOfFlight": 1,
+        "maxHeight": 5
+      },
+      "absTolerance": 1e-06
+    },
+    {
+      "id": "PHY-T03",
+      "engine": "projectile-v1",
+      "input": {
+        "speed": 0,
+        "angleDeg": 0,
+        "initialHeight": 0,
+        "g": 9.8
+      },
+      "expected": {
+        "range": 0,
+        "timeOfFlight": 0,
+        "maxHeight": 0
+      },
+      "absTolerance": 1e-06
+    },
+    {
+      "id": "PHY-T04",
+      "engine": "projectile-v1",
+      "input": {
+        "speed": 20,
+        "angleDeg": 90,
+        "initialHeight": 0,
+        "g": 9.8
+      },
+      "expected": {
+        "range": 0,
+        "maxHeight": 20.4081632653
+      },
+      "absTolerance": 1e-06
+    },
+    {
+      "id": "PHY-T05",
+      "engine": "forces-horizontal-v1",
+      "input": {
+        "mass": 2,
+        "g": 9.8,
+        "appliedForce": 10,
+        "muK": 0.2,
+        "scenario": "sliding_right"
+      },
+      "expected": {
+        "normal": 19.6,
+        "frictionMagnitude": 3.92,
+        "ax": 3.04
+      },
+      "absTolerance": 1e-06
+    },
+    {
+      "id": "PHY-T06",
+      "engine": "ohm-v1",
+      "input": {
+        "voltage": 12,
+        "resistance": 6
+      },
+      "expected": {
+        "current": 2,
+        "power": 24
+      },
+      "absTolerance": 1e-06
+    },
+    {
+      "id": "PHY-T07",
+      "engine": "ohm-v1",
+      "input": {
+        "voltage": 0,
+        "resistance": 6
+      },
+      "expected": {
+        "current": 0,
+        "power": 0
+      },
+      "absTolerance": 1e-06
+    },
+    {
+      "id": "PHY-T08",
+      "engine": "refraction-v1",
+      "input": {
+        "n1": 1,
+        "n2": 1.5,
+        "incidenceDeg": 30
+      },
+      "expected": {
+        "refractionDeg": 19.4712206345,
+        "totalInternalReflection": false
+      },
+      "absTolerance": 1e-06
+    },
+    {
+      "id": "PHY-T09",
+      "engine": "refraction-v1",
+      "input": {
+        "n1": 1.5,
+        "n2": 1,
+        "incidenceDeg": 50
+      },
+      "expected": {
+        "refractionDeg": null,
+        "totalInternalReflection": true,
+        "criticalDeg": 41.8103148958
+      },
+      "absTolerance": 1e-06
+    },
+    {
+      "id": "PHY-T10",
+      "engine": "refraction-v1",
+      "input": {
+        "n1": 1.5,
+        "n2": 1.5,
+        "incidenceDeg": 30
+      },
+      "expected": {
+        "refractionDeg": 30,
+        "totalInternalReflection": false
+      },
+      "absTolerance": 1e-06
+    },
+    {
+      "id": "PHY-T11",
+      "engine": "calorimetry-v1",
+      "input": {
+        "mass": 0.5,
+        "specificHeat": 4180,
+        "heat": 20900,
+        "initialTemperature": 20
+      },
+      "expected": {
+        "deltaTemperature": 10,
+        "finalTemperature": 30
+      },
+      "absTolerance": 1e-06
+    },
+    {
+      "id": "PHY-T12",
+      "engine": "ohm-v1",
+      "input": {
+        "voltage": 12,
+        "resistance": 0
+      },
+      "expectedError": "VALIDATION_RESISTANCE_POSITIVE"
+    },
+    {
+      "id": "PHY-T13",
+      "engine": "projectile-v1",
+      "input": {
+        "speed": 20,
+        "angleDeg": 45,
+        "initialHeight": 0,
+        "g": 0
+      },
+      "expectedError": "VALIDATION_GRAVITY_POSITIVE"
+    },
+    {
+      "id": "PHY-T14",
+      "engine": "calorimetry-v1",
+      "input": {
+        "mass": 0,
+        "specificHeat": 4180,
+        "heat": 100,
+        "initialTemperature": 20
+      },
+      "expectedError": "VALIDATION_MASS_POSITIVE"
+    },
+    {
+      "id": "PHY-T15",
+      "engine": "refraction-v1",
+      "input": {
+        "n1": 0,
+        "n2": 1.5,
+        "incidenceDeg": 30
+      },
+      "expectedError": "VALIDATION_REFRACTIVE_INDEX"
+    }
+  ]
+}
