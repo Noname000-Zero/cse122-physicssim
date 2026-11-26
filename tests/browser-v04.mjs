@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const origin=process.env.PHYSICSIM_URL || 'http://127.0.0.1:5180/';
@@ -65,7 +65,7 @@ async function assertFit(page,width){
 }
 try{
   const version=await (await teacher.request.get(new URL('build-info.json',origin).href)).json();
-  assert.equal(version.version,'0.4.0');
+  assert.equal(version.version,JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version);
   assert.equal(version.pages.length,23);
   for (const file of version.pages) assert.equal((await teacher.request.get(new URL(file,origin).href)).status(),200,file);
   await visit(other,'assignment-manager.html');

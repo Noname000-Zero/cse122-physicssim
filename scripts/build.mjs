@@ -16,6 +16,7 @@ await mkdir(to('data/'), { recursive: true });
 await cp(from('pages/'), output, { recursive: true });
 await cp(from('js/'), to('js/'), { recursive: true });
 await cp(from('css/'), to('css/'), { recursive: true });
+await cp(from('assets/'), to('assets/'), { recursive: true });
 await mkdir(to('vendor/'), { recursive: true });
 for (const name of ['three.module.js','three.core.js']) await cp(from('node_modules/three/build/'+name),to('vendor/'+name));
 await cp(from('node_modules/three/examples/jsm/controls/OrbitControls.js'),to('vendor/OrbitControls.js'));

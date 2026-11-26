@@ -1,6 +1,6 @@
 # PhysicsSim · CSE122
 
-Nguyên mẫu v0.4 với Physics Studio, phục vụ rà soát bài tập lớn. Các màn giữ trạng thái **CHƯA DUYỆT**. [Bản công khai và dữ liệu demo](docs/publication.md) · [Hồ sơ dự án](docs/README.md) · [Khai báo AI](docs/ai-usage-report.md)
+Nguyên mẫu v0.5 với Physics Studio, phục vụ rà soát bài tập lớn. Các màn giữ trạng thái **CHƯA DUYỆT**. [Bản công khai và dữ liệu demo](docs/publication.md) · [Hồ sơ dự án](docs/README.md) · [Khai báo AI](docs/ai-usage-report.md)
 
 ## Chạy và kiểm tra
 
@@ -22,6 +22,13 @@ Trên trang chủ, thử phím mũi tên ở thanh **Góc ném**, đọc dự b�
 Nút **Toàn màn hình** giữ mô hình và timeline trong cùng khung. Dùng nút thoát hoặc Esc tùy trình duyệt. Khi bật chế độ giảm chuyển động, nút **Chạy lại** ở trang chủ cho xem ngay vị trí chạm đất.
 
 [Ảnh trước/sau và bản phác](design/review/studio/index.html) · [Nghiệm thu giao diện](docs/acceptance-studio.md)
+
+
+### Thử cảnh người ném và sổ tay
+
+- [Mở cảnh người ném 3D](https://noname000-zero.github.io/cse122-physicssim/simulation.html?demo=1&view=thrower) hoặc vào S05 và chọn **Người ném · 1,65 m**. Bấm **Chạy**, thử 0,25×, **Đến lúc thả · 0 s**, chọn **Cận cảnh** để theo dõi tay hoặc trở về toàn cảnh để xem điểm rơi.
+- Mở bài **Ném xiên** trong vai sinh viên để ghi dự đoán, chạy, ghi nhận xét và lưu ở mốc **Chạm đất**. Vào **Kết quả của tôi** để phát lại. Các thẻ lịch sử trong bài đọc có đường dẫn đến hoạt động và nguồn.
+- Xem [nghiệm thu v0.5](docs/acceptance-v05.md). Mã bản chạy xuất hiện ở chân trang. Bản dùng thường ngày ưu tiên bản build của trình quản lý web; sau khi sửa mã dùng **Cập nhật bản chạy** trong trình quản lý.
 
 ## Thử luồng kiểm tra v0.4
 

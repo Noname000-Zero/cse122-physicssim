@@ -9,3 +9,9 @@ Mở index.html và chọn màn. Có 46 SVG (23 desktop và 23 mobile) cùng b�
 ## Đưa vào Figma/Canva
 
 Tạo tài liệu thiết kế của nhóm. Nhập SVG local từ mockups, dựng frame cùng chiều rộng, đặt tên Sxx-tên-tệp-state-1366 hoặc 375. Dùng states.svg làm tham chiếu để nhân bản biến thể theo cột states trong inventory. Chỉnh lại text/component và nối prototype theo docs/user-flows.md trong công cụ. Cập nhật mockup_url sau khi mở kiểm tra quyền xem. Đây là bản phác offline; chưa có frame Figma/Canva, URL hoặc phê duyệt thật.
+
+## Bổ sung v0.5 · Từ câu hỏi đến khám phá
+
+- S01 mời thử thay góc rồi dẫn vào một thí nghiệm cụ thể. S04 giữ nền sáng và nhịp đọc, bổ sung thẻ nguồn lịch sử, chân dung nhỏ và hoạt động bên cạnh. S05 dùng xanh đen cho khung mô hình, trục cyan, vạch mét và điểm rơi cam, cùng sổ tay nền sáng.
+- Trong cảnh 3D, cận cảnh ưu tiên tay và bóng trước/sau mốc thả; góc nhìn toàn cảnh giữ vùng đo và điểm rơi. Trước t = 0, dưới cảnh có tên pha và giải thích vì sao chưa có số liệu. Mốc 0 s là nút dùng được bằng bàn phím.
+- Xem [rà soát v0.5](../docs/acceptance-v05.md). S01, S04 và S05 giữ **CHƯA DUYỆT**. Các bản phác v0.1 và review giao diện trước được giữ để đối chiếu.

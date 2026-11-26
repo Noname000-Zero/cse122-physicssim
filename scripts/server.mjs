@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = await realpath(fileURLToPath(new URL('../dist/', import.meta.url)));
 const port = Number(process.env.PHYSICSIM_PORT || 5180);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw Error('Invalid PHYSICSIM_PORT');
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg' };
 const server = createServer(async (req, res) => {
   if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }
   let file;

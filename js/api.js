@@ -1,3 +1,4 @@
+import { hasThrower } from './thrower.js';
 import { AppError, createStore, modes, MODE_KEY, SESSION_KEY } from './store.js';
 import { engineVersion, snapshot } from './projectile-lab.js';
 
@@ -109,7 +110,7 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
         throw new AppError('NOT_FOUND','Bài này chưa có mô phỏng ném xiên trong bản nguyên mẫu.');
       return sim;
     }),
-    saveRun: (lessonId, runId, input) => store.write(db => {
+    saveRun: (lessonId, runId, input, {prediction="",reflection="",scene=null}={}) => store.write(db => {
       const user = requireRole(db,'student');
       const lesson = getStudentLesson(db,lessonId);
       const sim = db.simulations.find(row => row.id === projectilePreset && row.status === 'active');
@@ -119,8 +120,11 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
         if (previous.studentId === user.id && previous.lessonId === lessonId) return previous;
         throw new AppError('CONFLICT','Mã lượt chạy đã được sử dụng.');
       }
+      if(![prediction,reflection].every(text=>typeof text==='string'&&text.length<=1000)
+        || (scene!==null && !hasThrower(scene,input)))
+        throw new AppError('VALIDATION','Ghi chú tối đa 1.000 ký tự và cảnh phải khớp độ cao thả.');
       const generated = snapshot(input,sim.engine);
-      const row = {id:runId, studentId:user.id, lessonId, simulationId:sim.id, ...generated,
+      const row = {id:runId, studentId:user.id, lessonId, simulationId:sim.id, ...generated, prediction, reflection, scene,
         units:{range:'m',maxHeight:'m',timeOfFlight:'s'}, status:'completed', createdAt:new Date().toISOString()};
       db.simulationRuns.push(row);
       return row;

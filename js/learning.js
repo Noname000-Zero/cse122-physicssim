@@ -1,3 +1,4 @@
+import { historyNote, lessonTrial } from './history.js';
 import { api, projectilePreset } from './api.js';
 import { element, button, link, field, block, status, notice, action, table, number } from './ui.js';
 
@@ -54,14 +55,21 @@ export async function lessons(root, params) {
       element('p',lesson.content.overview,{class:'preserve'}),element('h3','Mục tiêu'),objectives);
     article.classList.add('lesson-prose');
     const body=element('div','',{class:'lesson-body'});
+    const history=historyNote(id), trial=lessonTrial(lesson);
+    const forceLesson=lesson.simulationIds.includes('sim-forces');
+    if(history)article.append(history);
     body.append(article);
-    if(lesson.simulationIds.includes(projectilePreset) || lesson.prediction){
+    if(lesson.simulationIds.includes(projectilePreset) || lesson.prediction || trial || forceLesson){
       const experiment=element('aside','',{class:'lesson-experiment','aria-labelledby':'lesson-experiment-title'});
       experiment.append(element('h2',lesson.prediction?'Dự đoán trước khi chạy':'Thử trong phòng thí nghiệm',{id:'lesson-experiment-title'}));
       if(lesson.prediction)experiment.append(element('p',lesson.prediction));
-      if(lesson.simulationIds.includes(projectilePreset))
-        experiment.append(link('Mở mô phỏng','./simulation.html?lesson='+encodeURIComponent(id),true));
-      else experiment.append(element('p','Mô phỏng trực quan của bài này nằm ngoài phạm vi bản nguyên mẫu.'));
+      if(lesson.simulationIds.includes(projectilePreset)){
+        const href='./simulation.html?lesson='+encodeURIComponent(id);
+        experiment.append(link('Mở mô phỏng',href,true),element('br'),link('Thử cảnh người ném',href+'&view=thrower'));
+      }
+      else if(forceLesson)experiment.append(link('Thực hành vẽ lực','./practice.html',true));
+      else if(trial)experiment.append(trial);
+      else experiment.append(element('p','Bài này chưa có hoạt động tương tác.'));
       body.append(experiment);
     }
     root.append(body,link('Về danh sách bài','./lesson-view.html'));

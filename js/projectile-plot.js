@@ -42,10 +42,11 @@ export function plot(lab, byTime = false) {
     markers.push(marker);chart.append(marker);
   }
   return {chart,update(points,time) {
-    if(byTime){const x=58+450*time/horizontal;timeLine.setAttribute('x1',x);timeLine.setAttribute('x2',x);}
+    if(byTime){timeLine.style.visibility=time<0?'hidden':'';const x=58+450*time/horizontal;timeLine.setAttribute('x1',x);timeLine.setAttribute('x2',x);}
     points.forEach((point,index)=>{
       const [x,y]=project(byTime?{...point,t:time}:point);
       const marker=markers[index];
+      marker.style.visibility=time<0?'hidden':'';
       marker.setAttribute('cx',x);marker.setAttribute('cy',y);
       marker.dataset.x=String(point.x);marker.dataset.y=String(point.y);
     });

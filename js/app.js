@@ -30,6 +30,10 @@ for (const [label,name] of menus[identity.role] ?? []) {
 }
 document.querySelector('#identity').textContent=identity.name;
 if(['index','simulation'].includes(page))document.querySelector('footer').append(document.querySelector('.mock'));
+void fetch('./build-info.json',{cache:'no-cache'}).then(response=>response.ok?response.json():null).then(build=>{
+  if(build?.project==='PhysicsSim' && typeof build.version==='string')
+    document.querySelector('footer').prepend(element('strong','PhysicsSim v'+build.version+' · ',{class:'build-stamp'}));
+}).catch(()=>{ /* Offline without a cached manifest. */ });
 const mode = document.querySelector('#mock-mode');
 mode.value=api.getMode();
 mode.addEventListener('change',()=>{

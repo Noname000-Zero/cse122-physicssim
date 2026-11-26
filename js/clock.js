@@ -1,12 +1,12 @@
 // The only requestAnimationFrame owner. Playback speed maps wall time to physical time.
 export function createClock({ now, request, cancel, onUpdate }) {
   let frame = null, elapsed = 0, anchor = 0, anchorTime = 0;
-  let duration = 0, speed = 1, phase = 'idle';
+  let duration = 0, start = 0, speed = 1, phase = 'idle';
   function stopFrame() { if (frame !== null) cancel(frame); frame = null; }
   function emit() { onUpdate(elapsed, phase); }
   function rebase(timestamp) { anchor = elapsed; anchorTime = timestamp; }
   function advance(timestamp) {
-    elapsed = Math.min(duration, Math.max(0, anchor + (timestamp - anchorTime) * speed / 1000));
+    elapsed = Math.min(duration, Math.max(start, anchor + (timestamp - anchorTime) * speed / 1000));
     if (elapsed >= duration) phase = 'completed';
   }
   function tick(timestamp) {
@@ -18,14 +18,14 @@ export function createClock({ now, request, cancel, onUpdate }) {
   function seek(seconds) {
     if (!Number.isFinite(seconds)) return;
     stopFrame();
-    elapsed = Math.max(0, Math.min(seconds, duration));
+    elapsed = Math.max(start, Math.min(seconds, duration));
     phase = elapsed === duration ? 'completed' : 'paused';
     emit();
   }
   return {
     get phase() { return phase; },
     get time() { return elapsed; },
-    reset(seconds) { stopFrame(); duration = seconds; elapsed = 0; phase = 'idle'; emit(); },
+    reset(seconds, from = 0) { stopFrame(); duration = seconds; start = from; elapsed = start; phase = 'idle'; emit(); },
     seek,
     setSpeed(multiplier) {
       if (!Number.isFinite(multiplier) || multiplier <= 0) return;
@@ -38,7 +38,7 @@ export function createClock({ now, request, cancel, onUpdate }) {
     },
     run() {
       if (phase === 'running' || phase === 'completed') return;
-      if (duration === 0) { phase = 'completed'; emit(); return; }
+      if (duration === start) { phase = 'completed'; emit(); return; }
       phase = 'running'; rebase(now());
       emit();
       if (phase === 'running' && frame === null) frame = request(tick);

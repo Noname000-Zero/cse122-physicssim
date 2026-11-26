@@ -30,3 +30,8 @@
 
 - Codex khảo sát và chụp bản đang chạy, thiết kế lại S01/S05 và bố cục S04, đồng bộ shell, rồi chụp đối chiếu và chạy kiểm thử Chrome/Node. Bản thử dùng engine, dữ liệu và renderer hiện có.
 - [Báo cáo](acceptance-studio.md) và [trang ảnh/bản phác](../design/review/studio/index.html) ghi phạm vi đã xem. Minh chứng ảnh là kết quả từ trình duyệt trong phiên, không thay cho Figma/Canva, OBS hoặc xác nhận giảng viên.
+
+## Đợt v0.5 · 26/11/2026
+
+- Codex đối chiếu checkout, bản chạy nền và cấu hình Pages, triển khai rig khớp Three.js, điều phối mốc thả và timeline, mở rộng sổ tay, thêm thẻ lịch sử có nguồn và các phép thử dùng engine cũ.
+- Codex chạy kiểm thử Node và Chrome với dữ liệu mới, đo cadence với renderer phần mềm, chụp ảnh và ghi video thao tác chạy thật. Xem [phạm vi và kết quả](acceptance-v05.md). Phần người học tự dựa trên mã để giải thích, Figma/Canva, OBS và xác nhận giảng viên còn cần minh chứng thực tế.

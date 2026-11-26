@@ -34,8 +34,11 @@ export async function studioHome(root,role) {
   const open=link('Vào phòng thí nghiệm',studioUrl(role),true);
   open.classList.add('studio-launch');
   open.append(element('span',' ↗',{'aria-hidden':'true'}));
-  copy.append(element('p','Physics Studio / Cơ học',{class:'studio-kicker'}),heading,
+  copy.append(element('p','Physics Studio / Từ câu hỏi đến khám phá',{class:'studio-kicker'}),heading,
     element('p','Nếu giữ nguyên vận tốc, góc ném nào đưa vật đi xa nhất?',{class:'studio-question'}),open);
+  const athlete=link('Thử cảnh người ném 3D',studioUrl(role,null,'thrower'));
+  athlete.classList.add('studio-try-thrower');
+  copy.append(element('br'),athlete);
 
   const bench=element('section','',{class:'studio-bench','aria-labelledby':'demo-title'});
   const readouts=element('dl','',{class:'studio-readouts'});
@@ -103,6 +106,7 @@ export async function studioHome(root,role) {
     angleLabel.textContent=angle.value+'°';
     angle.setAttribute('aria-valuetext',angle.value+' độ');
     open.href=studioUrl(role,angle.value,null,preset.lessonId);
+    athlete.href=studioUrl(role,null,'thrower',preset.lessonId);
     shortcuts.forEach((anchor,i)=>{anchor.href=studioUrl(role,angle.value,features[i].id,preset.lessonId);});
     const {params,result}=lab.runs[0];
     [params.speed,result.range,result.maxHeight].forEach((value,i)=>{

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from '../vendor/OrbitControls.js';
+import { makeThrower } from './thrower-mesh.js';
 
 function disposeTree(object) {
   const geometries=new Set(), materials=new Set();
@@ -11,7 +12,7 @@ function disposeTree(object) {
   materials.forEach(resource=>resource.dispose());
 }
 
-export function mountScene(host, lab, onFallback) {
+export function mountScene(host, lab, onFallback, withThrower = false) {
   const canvas=document.createElement('canvas');
   const context=canvas.getContext('webgl2',{alpha:false,antialias:true});
   if(!context)throw Error('Trình duyệt không có WebGL 2.');
@@ -24,13 +25,16 @@ export function mountScene(host, lab, onFallback) {
   host.replaceChildren(canvas);
   const scene=new THREE.Scene();
   scene.background=new THREE.Color('#0b1d2e');
+  scene.add(new THREE.HemisphereLight(0xe1f1ff,0x485972,2.1));
+  const key=new THREE.DirectionalLight(0xffe5cc,2.4);
+  key.position.set(2,4,3);scene.add(key);
   const camera=new THREE.OrthographicCamera(-2,2,2,-2,.01,50);
   const controls=new OrbitControls(camera,canvas);
   controls.enableDamping=false;
   controls.enablePan=false;
   controls.minZoom=.5;
   controls.maxZoom=4;
-  const scale=Math.max(lab.extent.x,lab.extent.y)/3;
+  const scale=Math.max(lab.extent.x,lab.extent.y,withThrower?5:1)/3;
   const x=lab.extent.x/scale,y=lab.extent.y/scale;
   const target=new THREE.Vector3(x/2,y/2,0);
   const xyz=p=>new THREE.Vector3(p.x/scale,p.y/scale,0);
@@ -42,6 +46,16 @@ export function mountScene(host, lab, onFallback) {
   };
   axis(new THREE.Vector3(),new THREE.Vector3(Math.max(.45,x*1.07),0,0),0xffb375);
   axis(new THREE.Vector3(),new THREE.Vector3(0,Math.max(.45,y*1.12),0),0x73b4ff);
+  const extent=lab.extent.x;
+  const step=Math.pow(10,Math.floor(Math.log10(extent/5)));
+  const ratio=extent/(5*step);
+  const tick=step*(ratio<=1?1:ratio<=2?2:ratio<=5?5:10);
+  const ticks=[];
+  for(let metre=0;metre<=extent+1e-9;metre+=tick)
+    ticks.push(new THREE.Vector3(metre/scale,.005,-.065),new THREE.Vector3(metre/scale,.005,.065));
+  scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(ticks),new THREE.LineBasicMaterial({color:0xffb375})));
+  const rig=withThrower?makeThrower(scale):null;
+  if(rig)scene.add(rig.group);
   const palette=getComputedStyle(host);
   const tracks=lab.runs.map(run=>{
     const color=palette.getPropertyValue('--trajectory-'+run.label.toLowerCase()).trim()||run.color;
@@ -51,7 +65,12 @@ export function mountScene(host, lab, onFallback) {
     else material=new THREE.LineBasicMaterial({color});
     const trace=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),material);
     if(run.label==='B')trace.computeLineDistances();
-    const ball=new THREE.Mesh(new THREE.SphereGeometry(run.label==='B'?.062:.081,14,10),new THREE.MeshBasicMaterial({color}));
+    const radius=withThrower ? .075/scale : (run.label==='B' ? .062 : .081);
+    const ball=new THREE.Mesh(new THREE.SphereGeometry(radius,16,12),new THREE.MeshStandardMaterial({color,roughness:.35}));
+    const landing=new THREE.Mesh(new THREE.RingGeometry(.055,.073,24),new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide}));
+    landing.rotation.x=-Math.PI/2;
+    landing.position.set(run.result.range/scale,.007,0);
+    scene.add(landing);
     scene.add(trace,ball);
     const vectors=[0xdb9efa,0x73b4ff,0x73b4ff,0xff8a71].map(color=>{
       const arrow=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(),.2,color);
@@ -61,12 +80,14 @@ export function mountScene(host, lab, onFallback) {
   });
   let disposed=false;
   const render=()=>{if(!disposed)renderer.render(scene,camera);};
-  const views={diagonal:[3,2.5,5],side:[0,0,6],top:[0,6,.001]};
+  const views={diagonal:[3,2.5,5],side:[0,0,6],top:[0,6,.001],close:[.75,.35,6]};
   function view(preset){
     const offset=views[preset]||views.diagonal;
-    controls.target.copy(target);
-    camera.position.copy(target).add(new THREE.Vector3(...offset));
-    camera.zoom=1;
+    const close=preset==='close' && withThrower;
+    controls.target.copy(close?new THREE.Vector3(-.15/scale,.97/scale,0):target);
+    camera.position.copy(controls.target).add(new THREE.Vector3(...offset));
+    camera.zoom=close?Math.min(8,scale*1.45):1;
+    controls.maxZoom=close?Math.max(4,camera.zoom):4;
     camera.updateProjectionMatrix();
     controls.update();render();
   }
@@ -91,16 +112,20 @@ export function mountScene(host, lab, onFallback) {
       camera.zoom=THREE.MathUtils.clamp(camera.zoom*multiplier,controls.minZoom,controls.maxZoom);
       camera.updateProjectionMatrix();render();
     },
-    draw(points,toggles){
+    draw(points,toggles,pose,showThrower){
+      if(rig && pose){
+        rig.group.visible=showThrower;
+        if(showThrower)rig.draw(pose);
+      }
       points.forEach((point,i)=>{
         const {ball,vectors}=tracks[i];
         const origin=xyz(point);
-        ball.position.copy(origin);
+        ball.position.copy(pose?.held?xyz({x:pose.held[0],y:pose.held[1]}):origin);
         const data=[[point.vx,point.vy,toggles.velocity,.012],[point.vx,0,toggles.components,.012],
           [0,point.vy,toggles.components,.012],[0,point.acceleration.y,toggles.acceleration,.036]];
         data.forEach(([dx,dy,visible,factor],index)=>{
           const arrow=vectors[index], length=Math.hypot(dx,dy);
-          arrow.visible=visible && !point.landed && length>1e-9;
+          arrow.visible=visible && !pose?.held && !point.landed && length>1e-9;
           if(arrow.visible){
             arrow.position.copy(origin);
             arrow.setDirection(new THREE.Vector3(dx/length,dy/length,0));
@@ -109,7 +134,11 @@ export function mountScene(host, lab, onFallback) {
           }
         });
       });
-      canvas.dataset.positions=JSON.stringify(points.map(point=>[point.x,point.y,point.z]));
+      canvas.dataset.positions=JSON.stringify(pose?.held?[pose.held]:points.map(point=>[point.x,point.y,point.z]));
+      if(pose){
+        canvas.dataset.throwPhase=pose.phase;
+        canvas.dataset.throwerVisible=String(rig.group.visible);
+      }
       render();
     },
     dispose(){

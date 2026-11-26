@@ -2,6 +2,7 @@ import { api } from './api.js';
 import { laboratory, engineVersion } from './projectile-lab.js';
 import { plot } from './projectile-plot.js';
 import { createClock } from './clock.js';
+import { hasThrower, throwPose, throwerPreset } from './thrower.js';
 import { studioDemo, publicProjectile, fullscreenControl } from './studio.js';
 import { element, button, field, block, status, notice, action, number, table } from './ui.js';
 
@@ -33,15 +34,15 @@ function liveTable(runs){
     runs.map(run=>[run.label,...valueFields.map(()=>''),'']));
   const rows=[...grid.querySelectorAll('tbody tr')];
   rows.forEach((row,i)=>row.dataset.series=runs[i].label);
-  return {grid,update(points){
+  return {grid,update(points,held){
     points.forEach((p,i)=>{
       const row=rows[i];
       valueFields.forEach(([key],j)=>{
-        const value=p.landed && (key==='vx'||key==='vy')?'—':number(p[key]);
+        const value=held || p.landed && (key==='vx'||key==='vy')?'—':number(p[key]);
         if(row.cells[j+1].textContent!==value)row.cells[j+1].textContent=value;
         row.dataset[key]=String(p[key]);
       });
-      const phase=p.landed?'Đã chạm đất':'Đang bay';
+      const phase=held?'Chưa thả':p.landed?'Đã chạm đất':'Đang bay';
       if(row.cells[6].textContent!==phase)row.cells[6].textContent=phase;
     });
   }};
@@ -49,7 +50,7 @@ function liveTable(runs){
 function legend(runs){
   const items=element('ul','',{class:'lab-key'});
   for (const r of runs){
-    const item=element('li',r.label+' · '+number(r.params.angleDeg)+'° · '+number(r.params.speed)+' m/s');
+    const item=element('li',r.label+' · '+number(r.params.angleDeg)+'° · '+number(r.params.speed)+' m/s · y₀ '+number(r.params.initialHeight)+' m');
     item.style.setProperty('--series-color','var(--trajectory-'+r.label.toLowerCase()+', '+r.color+')');
     item.dataset.series=r.label;
     items.append(item);
@@ -92,14 +93,25 @@ export async function simulation(root,params) {
   const comparison=element('input','',{type:'checkbox'});
   comparison.checked=compare;
   const template=button('Preset 30° / 60°');
+  const thrower=button('Người ném · 1,65 m'), standard=button('Preset chuẩn');
+  const displayThrower=element('input','',{type:'checkbox'});
+  displayThrower.checked=true;
+  const throwerOption=field('Hiện nhân vật',displayThrower);
+  const presets=element('div','',{class:'actions lab-presets'});
+  presets.append(thrower,standard,template);
+  let scenePreset=hasThrower(record?.scene,baseA)?throwerPreset.id:null;
+  const sceneStart=()=>!compare && hasThrower(scenePreset,baseA)?throwerPreset.lead:0;
+  const phaseNote=notice(), rulerNote=element('p','',{class:'lab-assumption'});
   const prediction=element('textarea','',{rows:2,maxlength:1000});
   const reflection=element('textarea','',{rows:2,maxlength:1000});
   prediction.value=record?.prediction??'';reflection.value=record?.reflection??'';
   const pairNotes=element('div','',{class:'stack lab-notes'});
-  pairNotes.append(element('p','Preset 30°/60° dùng cùng vận tốc 20 m/s, cùng độ cao ban đầu và điểm rơi (0 m), cùng g, bỏ qua lực cản.'),
+  const compareNotice=element('p','Kiểm chứng góc bổ sung khi cùng vận tốc, cùng độ cao xuất phát/điểm rơi và cùng g.');
+  pairNotes.append(element('h3','Sổ tay thí nghiệm'),
+    element('p','Ghi dự đoán, chạy thử, dùng đồ thị và bảng để đối chiếu rồi viết kết luận.'),compareNotice,
     field('Dự đoán',prediction),field('Nhận xét',reflection));
   const controls=element('div','',{class:'stack'});
-  controls.append(template,a.group,b.group);
+  controls.append(presets,a.group,b.group,rulerNote);
   const compareToggle=field('So sánh A/B',comparison);
   compareToggle.classList.add('lab-ab-switch');
 
@@ -126,9 +138,10 @@ export async function simulation(root,params) {
   enable2D.setAttribute('aria-pressed','true');
   enable3D.setAttribute('aria-pressed','false');
   const cameraBox=element('div','',{class:'actions lab-camera',hidden:''});
-  const camera=picker([['diagonal','Phối cảnh'],['side','Nhìn ngang x–y'],['top','Nhìn từ trên']],'Góc nhìn 3D');
+  const camera=picker([['diagonal','Phối cảnh'],['side','Nhìn ngang x–y'],['top','Nhìn từ trên'],['close','Cận cảnh thả bóng']],'Góc nhìn 3D');
   const resetCamera=button('Đặt lại camera'), closer=button('Thu phóng +'), farther=button('Thu phóng −');
-  cameraBox.append(field('Góc nhìn 3D',camera),resetCamera,closer,farther);
+  const closeOption=camera.querySelector('[value=close]');
+  cameraBox.append(field('Góc nhìn 3D',camera),resetCamera,closer,farther,throwerOption);
   const vectors={...toggles};
   for(const [key,label] of [['velocity','Vectơ vận tốc'],['components','Thành phần vₓ, vᵧ'],['acceleration','Vectơ gia tốc']]){
     const input=element('input','',{type:'checkbox'});
@@ -170,10 +183,11 @@ export async function simulation(root,params) {
   telemetry.append(keyBox,positionBox);
   const stage=element('div','',{class:'lab-stage'});
   stage.append(stage2,stage3);
-  renderBox.append(toolbar,viewMessage,stage,telemetry,timings,cameraBox,vectorKey);
+  renderBox.append(toolbar,viewMessage,stage,telemetry,phaseNote,timings,cameraBox,vectorKey);
   const setup=block('Thiết lập thí nghiệm',controls,invalid,
     element('p','Chất điểm chuyển động trong mặt phẳng x–y, z = 0. Mặt đất phẳng, bỏ qua lực cản.',{class:'lab-assumption'}),
     ...(publicDemo?[element('p','Đang xem bản thử công khai. Mở bài học bằng tài khoản sinh viên để lưu kết quả.',{class:'lab-assumption'})]:[]));
+  setup.append(element('p','x = v₀ cos(θ)·t · y = y₀ + v₀ sin(θ)·t − gt²/2',{class:'lab-formula'}));
   setup.classList.add('lab-inspector');
   const workspace=element('div','',{class:'lab-workspace'});
   const side=element('div','',{class:'lab-side stack'});
@@ -192,21 +206,27 @@ export async function simulation(root,params) {
   root.append(...(replay?[element('p','Phát lại từ snapshot đã lưu · '+(record.engineVersion??engineVersion),{class:'review-label'})]:[]),
     workspace);
 
-  let lab,xy,yt,live,currentPoints=[],scene=null,view='2d',generation=0;
+  let lab,xy,yt,live,currentPoints=[],currentPose=null,scene=null,view=sceneStart()<0?'3d':'2d',generation=0;
   let runId,saved=false,saving=false;
   const clock=createClock({now:()=>performance.now(),request:requestAnimationFrame.bind(window),cancel:cancelAnimationFrame.bind(window),onUpdate:render});
-  function draw3D(){if(scene && currentPoints.length)scene.draw(currentPoints,vectors);}
+  function draw3D(){if(scene && currentPoints.length)scene.draw(currentPoints,vectors,currentPose,displayThrower.checked);}
   function render(time,phase){
     if(!lab)return;
-    currentPoints=lab.frame(time);
+    const held=time<0;
+    currentPoints=lab.frame(Math.max(0,time));
+    currentPose=sceneStart()<0?throwPose(time,currentPoints[0]):null;
     track.value=String(time);
     track.setAttribute('aria-valuetext',number(time)+' giây');
     timeReadout.value=number(time)+' / '+number(lab.extent.time)+' s';
     xy.update(currentPoints,time);
     yt.update(currentPoints,time);
-    live.update(currentPoints);
+    live.update(currentPoints,held);
+    const message=currentPose
+      ? currentPose.phase+(held?' · bóng còn trong tay. Vật lý bắt đầu tại t = 0.':' · t tính từ lúc rời tay.')
+      : '';
+    if(phaseNote.textContent!==message)status(phaseNote,message);
     [currentPoints[0].x,currentPoints[0].y].forEach((value,index)=>{
-      const formatted=number(value);
+      const formatted=held?'—':number(value);
       if(values[index].textContent!==formatted)values[index].textContent=formatted;
     });
     draw3D();
@@ -215,14 +235,18 @@ export async function simulation(root,params) {
   }
   function setControls(){
     const playing=clock.phase==='running', done=clock.phase==='completed';
-    for(const input of [comparison,...a.fields.flat(),...b.fields.flat(),template])input.disabled=replay||playing||saving;
+    for(const input of [comparison,...a.fields.flat(),...b.fields.flat(),template,thrower,standard])input.disabled=replay||playing||saving;
+    if(compare){thrower.disabled=true;standard.disabled=true;}
+    const withRig=sceneStart()<0;
+    throwerOption.hidden=!withRig;
+    closeOption.hidden=closeOption.disabled=!withRig;
     prediction.readOnly=reflection.readOnly=replay||saving;
     run.disabled=!lab||playing||done;
     pause.disabled=!playing;
     step.disabled=!lab||playing||done;
-    back.disabled=!lab||playing||clock.time<=0;
+    back.disabled=!lab||playing||clock.time<=sceneStart();
     reset.disabled=!lab||saving;
-    track.disabled=!lab||lab.extent.time===0;
+    track.disabled=!lab||lab.extent.time===sceneStart();
     enable3D.disabled=!lab;
     save.hidden=replay||publicDemo;
     saveHint.hidden=save.hidden||compare||done||!lab;
@@ -252,12 +276,13 @@ export async function simulation(root,params) {
       const {mountScene}=await import('./projectile-3d.js');
       if(current!==generation)return;
       stage3.hidden=false;
-      scene=mountScene(stage3,lab,fallback);
+      scene=mountScene(stage3,lab,fallback,sceneStart()<0);
       stage2.hidden=true;
       cameraBox.hidden=vectorKey.hidden=false;
       enable3D.setAttribute('aria-pressed','true');
       enable2D.setAttribute('aria-pressed','false');
-      camera.value='diagonal';
+      camera.value=sceneStart()<0?'close':'diagonal';
+      scene.view(camera.value);
       draw3D();
       status(viewMessage,'');
     }catch{fallback();}
@@ -265,7 +290,8 @@ export async function simulation(root,params) {
   function prepare(){
     clock.dispose();saved=false;runId=crypto.randomUUID();
     a.group.querySelector('legend').textContent=compare?'Thí nghiệm A':'Tham số';
-    b.group.hidden=pairNotes.hidden=!compare;
+    b.group.hidden=!compare;
+    compareNotice.hidden=!compare;
     comparison.checked=compare;
     positionSeries.hidden=!compare;
     save.textContent=compare?'Lưu phiên so sánh':'Lưu kết quả';
@@ -292,10 +318,19 @@ export async function simulation(root,params) {
         jump.onclick=()=>clock.seek(mark.time);
         return jump;
       }));
+      if(sceneStart()<0){
+        const release=button('Đến lúc thả · 0 s');
+        release.onclick=()=>clock.seek(0);
+        events.unshift(release);
+      }
       marks.replaceChildren(...events);
+      track.min=String(sceneStart());
+      rulerNote.textContent=sceneStart()<0
+        ? 'y₀ = 1,65 m · 1,1 giây đầu minh họa động tác. Vạch và vòng điểm rơi được chiếu trong cảnh 3D.'
+        : 'Vòng tròn trên mặt đất biểu thị điểm rơi; xem chiều cao ban đầu trong chú giải.';
       track.max=String(lab.extent.time);
       status(invalid,'');
-      clock.reset(lab.extent.time);
+      clock.reset(lab.extent.time,sceneStart());
       void setView(view);
     }catch(error){
       lab=null;currentPoints=[];closeScene();
@@ -308,10 +343,24 @@ export async function simulation(root,params) {
   }
   comparison.onchange=()=>{compare=comparison.checked;prepare();};
   template.onclick=()=>{
-    compare=true;baseA={...baseA,speed:20,angleDeg:30,initialHeight:0};
+    compare=true;scenePreset=null;baseA={...baseA,speed:20,angleDeg:30,initialHeight:0};
     baseB={...baseA,angleDeg:60};
     a.set(baseA);b.set(baseB); prepare();
   };
+  thrower.onclick=()=>{
+    if(compare||replay)return;
+    scenePreset=throwerPreset.id;
+    const {speed,angleDeg,initialHeight}=throwerPreset;
+    baseA={...baseA,speed,angleDeg,initialHeight};
+    a.set(baseA);
+    displayThrower.checked=true;
+    view='3d';prepare();
+  };
+  standard.onclick=()=>{
+    if(compare||replay)return;
+    scenePreset=null;baseA={...preset.params};a.set(baseA);prepare();
+  };
+  displayThrower.onchange=draw3D;
   for(const [numeric,slider] of [...a.fields,...b.fields]){
     numeric.oninput=()=>{if(numeric.value!=='')slider.value=numeric.value;prepare();};
     slider.oninput=()=>{numeric.value=slider.value;prepare();};
@@ -320,7 +369,7 @@ export async function simulation(root,params) {
   speed.onchange=()=>clock.setSpeed(Number(speed.value));
   run.onclick=()=>clock.run();pause.onclick=()=>clock.pause();
   step.onclick=()=>clock.step();back.onclick=()=>clock.step(-0.1);
-  reset.onclick=()=>clock.reset(lab.extent.time);
+  reset.onclick=()=>clock.reset(lab.extent.time,sceneStart());
   enable2D.onclick=()=>{if(view!=='2d')void setView('2d');};
   enable3D.onclick=()=>{if(view!=='3d')void setView('3d');};
   camera.onchange=()=>scene?.view(camera.value);
@@ -331,13 +380,14 @@ export async function simulation(root,params) {
     saving=true;setControls();
     try{
       if(compare)await api.saveComparison(lessonId,runId,lab.runs.map(r=>r.params),prediction.value,reflection.value);
-      else await api.saveRun(lessonId,runId,lab.runs[0].params);
+      else await api.saveRun(lessonId,runId,lab.runs[0].params,{prediction:prediction.value,reflection:reflection.value,scene:scenePreset});
       saved=true;
       status(feedback,compare?'Đã lưu phiên so sánh cùng dự đoán và nhận xét.':'Đã lưu kết quả. Giảng viên của lớp có thể xem lượt này.','success');
     }finally{saving=false;}
   }).finally(setControls);
   window.addEventListener('pagehide',()=>{clock.pause();view='2d';closeScene();});
-  if(entry==='ab' && !replay)template.click();
+  if(entry==='thrower' && !replay)thrower.click();
+  else if(entry==='ab' && !replay)template.click();
   else prepare();
   if(entry==='3d')void setView('3d');
   if(entry==='timeline')requestAnimationFrame(()=>track.focus());

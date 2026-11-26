@@ -257,3 +257,22 @@ body[data-page=index] { background:#091725; color:var(--studio-text); }
   .lab-time label { font-size:.74rem; }
 }
 @media(max-width:360px) { #identity { display:none; } }
+
+.history-note { display:grid; grid-template-columns:80px minmax(0,1fr); gap:1rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
+.history-note .eyebrow { margin:0; }
+.history-note p { font-size:.93rem; }
+.history-portrait { width:80px; height:95px; position:relative; display:grid; place-items:center; border-radius:.6rem; background:#dce8ee; color:#244b5d; font-weight:700; overflow:hidden; }
+.history-portrait img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 28%; }
+.history-monogram { margin-top:.35rem; padding:.25rem; background:#dce8ee; color:#244b5d; border-radius:.4rem; text-align:center; font-weight:650; }
+.lesson-prose .history-sources { padding:0; list-style:none; font-size:.82rem; display:grid; gap:.25rem; }
+.lesson-trial input { background:#fcfeff; color:#142534; }
+.lesson-trial .status:not(.error) { color:#122c37; }
+.lab-presets { align-items:stretch; }
+.lab-console > .status:not(.error,.loading) { background:#142c40; color:#dce9f6; border-inline-start-color:#63e9ee; }
+.lab-formula { color:var(--cyan); border-top:1px solid #314b61; padding-top:.6rem; font-variant-numeric:tabular-nums; }
+.build-stamp { opacity:.82; margin-inline-start:.45rem; white-space:nowrap; }
+[data-page=index] .studio-try-thrower { color:var(--cyan); display:inline-block; margin-top:.65rem; font-size:.92rem; }
+@media(max-width:480px) {
+  .history-note { grid-template-columns:60px minmax(0,1fr); gap:.65rem; }
+  .history-portrait { width:60px; height:73px; }
+}
