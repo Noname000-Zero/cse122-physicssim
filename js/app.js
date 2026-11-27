@@ -1,8 +1,11 @@
-import { api, roleNames, projectilePreset } from './api.js';
+import { api, roleNames } from './api.js';
 import { element, button, link, block, field, notice, status, action, table } from './ui.js';
 import { publisher, lessons, runs } from './learning.js';
 import { simulation } from './simulation.js';
 import { studioHome, studioDemo } from './studio.js';
+import { instituteCatalog } from './institute.js';
+import { mountShell } from './shell.js';
+import { studyShelf } from './study.js';
 import { practice } from './practice.js';
 import { teacherExams, studentResults, assessmentStats } from './exam-ui.js';
 import { takeExam } from './exam-taking.js';
@@ -16,23 +19,10 @@ const roles = {
   'lesson-editor':'teacher','sim-editor':'teacher','assignment-manager':'teacher','class-stats':'teacher',
   'admin-users':'admin','admin-topics':'admin','admin-dashboard':'admin'
 };
-const menus = {
-  guest:[['Khóa học','courses'],['Thí nghiệm mẫu','sim-library']],
-  student:[['Học bài','lesson-view'],['Thí nghiệm','simulation'],['Luyện tập','practice'],['Làm đề','exam-taking'],['Kết quả của tôi','my-progress']],
-  teacher:[['Soạn bài','lesson-editor'],['Thiết kế thí nghiệm','sim-editor'],['Giao bài và chấm','assignment-manager'],['Kết quả lớp','class-stats']],
-  admin:[['Tổng quan','admin-dashboard'],['Tài khoản','admin-users'],['Chương','admin-topics']]
-};
-const nav = document.querySelector('#nav');
-for (const [label,name] of menus[identity.role] ?? []) {
-  const item = link(label,'./'+name+'.html');
-  if (page===name) item.setAttribute('aria-current','page');
-  nav.append(item);
-}
-document.querySelector('#identity').textContent=identity.name;
-if(['index','simulation'].includes(page))document.querySelector('footer').append(document.querySelector('.mock'));
+const footer=mountShell(page,identity);
 void fetch('./build-info.json',{cache:'no-cache'}).then(response=>response.ok?response.json():null).then(build=>{
   if(build?.project==='PhysicsSim' && typeof build.version==='string')
-    document.querySelector('footer').prepend(element('strong','PhysicsSim v'+build.version+' · ',{class:'build-stamp'}));
+    footer.append(element('strong','PhysicsSim · '+(build.buildId??build.version),{class:'build-stamp'}));
 }).catch(()=>{ /* Offline without a cached manifest. */ });
 const mode = document.querySelector('#mock-mode');
 mode.value=api.getMode();
@@ -68,20 +58,13 @@ async function login(target){
 }
 const handlers = {
   index:target=>studioHome(target,identity.role), login,
-  courses:async target=>{
-    const items=await api.publicCourses();if(!items.length)return false;
-    for(const row of items)target.append(block(row.title,element('p',row.semester+' · '+row.description)));
-  },
-  'sim-library':async target=>{
-    const items=await api.sampleSimulations();if(!items.length)return false;
-    const catalog=block('Preset công khai',table(['Thí nghiệm','Engine'],items.map(row=>[row.title,row.engine])));
-    if(items.some(row=>row.id===projectilePreset))
-      catalog.append(link('Thử ném xiên','./simulation.html?demo=1',true));
-    target.append(catalog,link('Chọn vai trò để lưu kết quả','./login.html'));
-  },
+  courses:target=>instituteCatalog(target,identity.role),
+  'sim-library':target=>instituteCatalog(target,identity.role,true),
   'lesson-editor':publisher,'lesson-view':lessons,simulation,practice,
   'exam-taking':(target,query)=>takeExam(target,query,identity.id),
   'my-progress':async target=>{
+    const shelf=await studyShelf(api,{includeEmpty:true});
+    target.append(shelf);
     const history=await runs(target,false), scores=await studentResults(target);
     return history===false && scores===false ? false : undefined;
   },

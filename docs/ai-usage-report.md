@@ -35,3 +35,7 @@
 
 - Codex đối chiếu checkout, bản chạy nền và cấu hình Pages, triển khai rig khớp Three.js, điều phối mốc thả và timeline, mở rộng sổ tay, thêm thẻ lịch sử có nguồn và các phép thử dùng engine cũ.
 - Codex chạy kiểm thử Node và Chrome với dữ liệu mới, đo cadence với renderer phần mềm, chụp ảnh và ghi video thao tác chạy thật. Xem [phạm vi và kết quả](acceptance-v05.md). Phần người học tự dựa trên mã để giải thích, Figma/Canva, OBS và xác nhận giảng viên còn cần minh chứng thực tế.
+
+## Đợt v0.6 · 26/11/2026
+
+Codex khảo sát bản v0.5 bằng Chrome, chụp ảnh cùng kích thước trước và sau, triển khai hệ thiết kế, thư viện bốn lĩnh vực, luồng học tiếp, yêu thích và báo cáo. Thử nghiệm dùng engine trước đó. Nguồn và quyền ảnh được ghi riêng cùng giấy phép phông. Video bàn giao ghi thao tác thật, minh chứng sinh viên và phê duyệt còn đối chiếu riêng. Xem [nghiệm thu v0.6](acceptance-v06.md).

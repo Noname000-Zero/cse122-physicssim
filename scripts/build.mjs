@@ -1,4 +1,5 @@
-import { mkdir, readFile, writeFile, cp } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile, cp, readdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { isAbsolute, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -27,6 +28,24 @@ for (const filename of filenames) {
   assert.match(html, /<main id="main"/, filename);
   assert.match(html, /js\/app\.js/, filename);
 }
-await writeFile(to('build-info.json'), JSON.stringify({ project: 'PhysicsSim', version: JSON.parse(await readFile(from('package.json'),'utf8')).version, pages: filenames }, null, 2));
+const version=JSON.parse(await readFile(from('package.json'),'utf8')).version;
+const digest=createHash('sha256');
+async function hashAsset(path){
+  const bytes=await readFile(to(path));
+  const normalized=/\.(js|json|css|html|txt)$/.test(path)?bytes.toString('utf8').replace(/\r\n/g,'\n'):bytes;
+  digest.update(path+'\0').update(normalized).update('\0');
+}
+async function hashDirectory(path){
+  const entries=await readdir(to(path),{withFileTypes:true});
+  for(const entry of entries.sort((a,b)=>a.name.localeCompare(b.name,'en'))){
+    if(entry.isDirectory())await hashDirectory(path+entry.name+'/');
+    else await hashAsset(path+entry.name);
+  }
+}
+for(const file of [...filenames].sort())await hashAsset(file);
+for(const dir of ['assets/','css/','data/','js/','vendor/'])await hashDirectory(dir);
+const buildId=version+'-'+digest.digest('hex').slice(0,12);
+await writeFile(to('build-info.json'),JSON.stringify({project:'PhysicsSim',version,buildId,pages:filenames},null,2));
+console.log('Build '+buildId);
 console.log('PhysicsSim build: '+filenames.length+' HTML entries validated.');
 

@@ -1,6 +1,6 @@
 {
   "name": "physicssim-prototype",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,7 +14,8 @@
     "test:browser": "node tests/browser.mjs",
     "test:browser:v03": "node tests/browser-v03.mjs",
     "test:browser:v04": "node tests/browser-v04.mjs",
-    "test:browser:studio": "node tests/browser-studio.mjs"
+    "test:browser:studio": "node tests/browser-studio.mjs",
+    "test:browser:institute": "node tests/browser-institute.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

@@ -1,3 +1,5 @@
+import { disclosure, downloadReport, labGuide } from './lab-tools.js';
+import { favoriteControl, visitStudy } from './study.js';
 import { api } from './api.js';
 import { laboratory, engineVersion } from './projectile-lab.js';
 import { plot } from './projectile-plot.js';
@@ -8,7 +10,7 @@ import { element, button, field, block, status, notice, action, number, table } 
 
 const phaseNames={idle:'Sẵn sàng',running:'Đang chạy',paused:'Đã tạm dừng',completed:'Đã hoàn thành'};
 const valueFields=[['t','t của lượt (s)'],['x','x (m)'],['y','y (m)'],['vx','vₓ (m/s)'],['vy','vᵧ (m/s)']];
-const toggles={velocity:true,components:false,acceleration:true};
+const toggles={velocity:true,vx:false,vy:false,acceleration:true};
 
 function numeric(options){return element('input','',{type:'number',step:'any',required:'',...options});}
 function picker(entries,label){
@@ -75,9 +77,10 @@ export async function simulation(root,params) {
     }
   }
   if(!lessonId && !publicDemo){
-    root.append(block('Chọn bài trước',element('p','Mở bài ném xiên để gắn lượt chạy với đúng bài.')));
+    root.append(block('Chọn bài trước',element('p','Mở bài ném xiên để gắn lượt chạy với đúng bài.'),element('a','Đọc bài ném xiên',{href:'./lesson-view.html?lesson=l1'})));
     return;
   }
+  const reading=publicDemo?null:api.studySummary().catch(error=>({error}));
   const preset=replay?null:publicDemo?await publicProjectile():await api.simulationForLesson(lessonId);
   if(!replay && !preset) {
     root.append(block('Thí nghiệm mẫu',element('p','Chưa có thí nghiệm ném xiên mẫu.')));
@@ -97,6 +100,7 @@ export async function simulation(root,params) {
   const displayThrower=element('input','',{type:'checkbox'});
   displayThrower.checked=true;
   const throwerOption=field('Hiện nhân vật',displayThrower);
+  const presetQuestion=element('p','',{class:'lab-preset-question'});
   const presets=element('div','',{class:'actions lab-presets'});
   presets.append(thrower,standard,template);
   let scenePreset=hasThrower(record?.scene,baseA)?throwerPreset.id:null;
@@ -105,13 +109,13 @@ export async function simulation(root,params) {
   const prediction=element('textarea','',{rows:2,maxlength:1000});
   const reflection=element('textarea','',{rows:2,maxlength:1000});
   prediction.value=record?.prediction??'';reflection.value=record?.reflection??'';
-  const pairNotes=element('div','',{class:'stack lab-notes'});
+  const pairNotes=element('div','',{class:'stack lab-notes',id:'so-tay'});
   const compareNotice=element('p','Kiểm chứng góc bổ sung khi cùng vận tốc, cùng độ cao xuất phát/điểm rơi và cùng g.');
   pairNotes.append(element('h3','Sổ tay thí nghiệm'),
     element('p','Ghi dự đoán, chạy thử, dùng đồ thị và bảng để đối chiếu rồi viết kết luận.'),compareNotice,
     field('Dự đoán',prediction),field('Nhận xét',reflection));
   const controls=element('div','',{class:'stack'});
-  controls.append(presets,a.group,b.group,rulerNote);
+  controls.append(presets,presetQuestion,a.group,b.group,rulerNote);
   const compareToggle=field('So sánh A/B',comparison);
   compareToggle.classList.add('lab-ab-switch');
 
@@ -143,7 +147,7 @@ export async function simulation(root,params) {
   const closeOption=camera.querySelector('[value=close]');
   cameraBox.append(field('Góc nhìn 3D',camera),resetCamera,closer,farther,throwerOption);
   const vectors={...toggles};
-  for(const [key,label] of [['velocity','Vectơ vận tốc'],['components','Thành phần vₓ, vᵧ'],['acceleration','Vectơ gia tốc']]){
+  for(const [key,label] of [['velocity','Vectơ vận tốc'],['vx','Vectơ vₓ'],['vy','Vectơ vᵧ'],['acceleration','Vectơ gia tốc']]){
     const input=element('input','',{type:'checkbox'});
     input.checked=vectors[key];
     input.onchange=()=>{vectors[key]=input.checked;draw3D();};
@@ -178,33 +182,47 @@ export async function simulation(root,params) {
     const group=element('div'), value=element('dd');
     group.append(element('dt',axis+' (m)'),value);position.append(group);return value;
   });
-  const positionBox=element('div','',{class:'lab-position-box'});
+  const positionBox=element('div','',{class:'lab-position-box',id:'lab-position-display'});
   positionBox.append(positionSeries,position);
   telemetry.append(keyBox,positionBox);
+  const coordinates=element('input','',{type:'checkbox','aria-controls':positionBox.id});
+  coordinates.checked=true;
+  coordinates.onchange=()=>{positionBox.hidden=!coordinates.checked;};
+  const coordinateOption=field('Hiện tọa độ x–y',coordinates);
+  coordinateOption.className='lab-choice lab-measure';
   const stage=element('div','',{class:'lab-stage'});
   stage.append(stage2,stage3);
-  renderBox.append(toolbar,viewMessage,stage,telemetry,phaseNote,timings,cameraBox,vectorKey);
+  renderBox.append(toolbar,viewMessage,stage,telemetry,phaseNote,timings,cameraBox,vectorKey,coordinateOption);
   const setup=block('Thiết lập thí nghiệm',controls,invalid,
     element('p','Chất điểm chuyển động trong mặt phẳng x–y, z = 0. Mặt đất phẳng, bỏ qua lực cản.',{class:'lab-assumption'}),
     ...(publicDemo?[element('p','Đang xem bản thử công khai. Mở bài học bằng tài khoản sinh viên để lưu kết quả.',{class:'lab-assumption'})]:[]));
-  setup.append(element('p','x = v₀ cos(θ)·t · y = y₀ + v₀ sin(θ)·t − gt²/2',{class:'lab-formula'}));
+  setup.append(element('p','x = v₀ cos(θ)·t · y = y₀ + v₀ sin(θ)·t − gt²/2',{class:'lab-formula'}),
+    disclosure('Vì sao tách theo hai trục?','Bỏ qua lực cản nên lực duy nhất là trọng lực hướng xuống. Vận tốc theo x không đổi; vận tốc theo y giảm một lượng g sau mỗi giây.'));
   setup.classList.add('lab-inspector');
   const workspace=element('div','',{class:'lab-workspace'});
   const side=element('div','',{class:'lab-side stack'});
   workspace.append(renderBox,side);
-  const analysis=element('div','',{class:'lab-analysis'});
+  const analysis=element('div','',{class:'lab-analysis',id:'phan-tich'});
   analysis.append(block('Đồ thị y–t',stageTime,element('p','◆ Đỉnh · ○ Chạm đất · nét đứng chỉ thời gian đang xem.',{class:'lab-caption'})),
     block('Số liệu tại thời điểm đang xem',liveBox,
       element('p','Cuộn ngang để xem các cột còn lại.',{class:'lab-table-hint'})));
   const saveHint=element('p','Đến mốc Chạm đất để lưu lượt.',{class:'lab-caption'});
-  const result=block('Kết quả toàn lượt',summary,metrics,compareBox,pairNotes,save,saveHint,feedback);
+  const report=button('Tải báo cáo');
+  const result=block('Kết quả toàn lượt',summary,metrics,compareBox,
+    disclosure('Vì sao tầm xa thay đổi?','Tầm xa là vận tốc ngang nhân thời gian bay. Khi độ cao thả và độ cao rơi bằng nhau, với cùng vận tốc và không lực cản, 30° và 60° cùng cho một giá trị sin(2θ).'),
+    pairNotes,save,report,saveHint,feedback);
   result.classList.add('lab-results');
   side.append(setup,result);
   workspace.append(analysis);
   const title=root.closest('main').querySelector('h1');
   title.textContent='Ném xiên';
-  root.append(...(replay?[element('p','Phát lại từ snapshot đã lưu · '+(record.engineVersion??engineVersion),{class:'review-label'})]:[]),
-    workspace);
+  const jump=element('nav','',{class:'lab-jump','aria-label':'Trong phòng thí nghiệm'});
+  for(const [label,href] of [['Điều khiển','#lab-timeline'],['Đồ thị và số liệu','#phan-tich'],['Sổ tay','#so-tay']]) {
+    jump.append(element('a',label,{href}));
+  }
+  const studyNotice=notice();
+  root.append(jump,...(replay?[element('p','Phát lại từ snapshot đã lưu · '+(record.engineVersion??engineVersion),{class:'review-label'})]:[]),
+    workspace,studyNotice);
 
   let lab,xy,yt,live,currentPoints=[],currentPose=null,scene=null,view=sceneStart()<0?'3d':'2d',generation=0;
   let runId,saved=false,saving=false;
@@ -248,6 +266,7 @@ export async function simulation(root,params) {
     reset.disabled=!lab||saving;
     track.disabled=!lab||lab.extent.time===sceneStart();
     enable3D.disabled=!lab;
+    report.disabled=!lab;
     save.hidden=replay||publicDemo;
     saveHint.hidden=save.hidden||compare||done||!lab;
     save.disabled=!lab||saving||saved||(!compare&&!done);
@@ -325,6 +344,10 @@ export async function simulation(root,params) {
       }
       marks.replaceChildren(...events);
       track.min=String(sceneStart());
+      presetQuestion.textContent=compare
+        ? 'Hai góc bổ sung có đi xa bằng nhau khi giữ cùng vận tốc và độ cao không?'
+        : sceneStart()<0 ? 'Nếu thả bóng cao 1,65 m, vật có ở trên không lâu hơn cùng một cú ném sát đất không?'
+          : 'Giữ vận tốc. Đổi góc ném. Góc nào cho tầm xa lớn nhất khi độ cao thả và điểm rơi bằng nhau?';
       rulerNote.textContent=sceneStart()<0
         ? 'y₀ = 1,65 m · 1,1 giây đầu minh họa động tác. Vạch và vòng điểm rơi được chiếu trong cảnh 3D.'
         : 'Vòng tròn trên mặt đất biểu thị điểm rơi; xem chiều cao ban đầu trong chú giải.';
@@ -367,6 +390,8 @@ export async function simulation(root,params) {
   }
   track.oninput=()=>clock.seek(track.valueAsNumber);
   speed.onchange=()=>clock.setSpeed(Number(speed.value));
+  report.onclick=()=>downloadReport({lab,chart:xy.chart,points:currentPoints,time:clock.time,
+    prediction:prediction.value,reflection:reflection.value});
   run.onclick=()=>clock.run();pause.onclick=()=>clock.pause();
   step.onclick=()=>clock.step();back.onclick=()=>clock.step(-0.1);
   reset.onclick=()=>clock.reset(lab.extent.time,sceneStart());
@@ -391,5 +416,19 @@ export async function simulation(root,params) {
   else prepare();
   if(entry==='3d')void setView('3d');
   if(entry==='timeline')requestAnimationFrame(()=>track.focus());
+  if(location.hash==='#so-tay')requestAnimationFrame(()=>pairNotes.scrollIntoView());
+  if(publicDemo)setup.append(labGuide(api,null,false));
+  else {
+    try {
+      const profile=await reading;
+      if(profile.error)throw profile.error;
+      setup.append(labGuide(api,profile,true));
+      if(!record?.isFixture) {
+        const target={type:storedRun?'run':storedPair?'comparison':'lab',id:storedRun??storedPair??lessonId};
+        setup.append(favoriteControl(api,target,profile));
+        void visitStudy(api,target,studyNotice);
+      }
+    }catch(error){status(studyNotice,error.message,'error');}
+  }
 }
 

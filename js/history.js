@@ -1,3 +1,4 @@
+import { svg } from './projectile-plot.js';
 import { evaluate } from './physics.js';
 import { element, field, link, button, number, status, notice } from './ui.js';
 
@@ -16,20 +17,35 @@ const entries={
   l7:{name:'Ibn Sahl và Willebrord Snell',tag:'IS',portrait:'snell',copy:'Rashed mô tả quan hệ hình học tương đương định luật sin trong công trình về thấu kính của Ibn Sahl. Định luật thường mang tên Snell trong giáo trình hiện nay. Đổi chiết suất hai phía để thử n₁ sin θ₁ = n₂ sin θ₂.',refs:[['Rashed · Nghiên cứu bản thảo Ibn Sahl','https://doi.org/10.1086/355456'],['Định luật khúc xạ · Nghiên cứu lịch sử','https://doi.org/10.1007/s00407-019-00236-w']]}
 };
 
+export function historyEntry(id) { return entries[id]; }
+
+export function portraitFigure(id) {
+  const entry=historyEntry(id);
+  const name=entry.portrait==='snell'?'Willebrord Snell':entry.name;
+  const frame=element('div','',{class:'history-portrait'});
+  const fallback=element('span',entry.portrait==='snell'?'WS':entry.tag,{'aria-label':name+' · ảnh không khả dụng'});
+  const img=element('img','',{src:'./assets/portraits/'+entry.portrait+'.jpg',alt:'Chân dung '+name,
+    loading:'lazy',decoding:'async',width:160,height:190});
+  img.addEventListener('error',()=>{img.remove();frame.classList.add('portrait-unavailable');},{once:true});
+  frame.append(fallback,img);
+  if(entry.portrait!=='snell')return frame;
+  const pair=element('div','',{class:'refraction-plate'});
+  const diagram=svg('svg',{viewBox:'0 0 80 95',fill:'none','aria-hidden':'true'});
+  diagram.append(svg('path',{d:'M5 46H75M42 7V88',stroke:'#477383','stroke-dasharray':'3 3'}),
+    svg('path',{d:'M16 14L42 46L57 83',stroke:'#08626b','stroke-width':'2.4'}),
+    svg('circle',{cx:42,cy:46,r:'3',fill:'#a64016'}));
+  const optical=element('figure');
+  optical.append(diagram,element('figcaption','Ibn Sahl · sơ đồ khúc xạ'));
+  pair.append(optical,frame);
+  return pair;
+}
+
 export function historyNote(id){
   const entry=entries[id];
   if(!entry)return null;
   const [file,credit]=portraits[entry.portrait];
   const card=element('aside','',{class:'history-note','aria-label':'Hồ sơ lịch sử'});
-  const frame=element('div',entry.portrait==='snell'?'WS':entry.tag,{class:'history-portrait','aria-hidden':'true'});
-  const image=element('img','',{src:'./assets/portraits/'+entry.portrait+'.jpg',alt:entry.portrait==='snell'?'Chân dung Willebrord Snell':'Chân dung '+entry.name,loading:'lazy',width:80,height:95});
-  image.addEventListener('error',()=>image.remove(),{once:true});
-  frame.append(image);
-  if(entry.portrait==='snell'){
-    const pair=element('div');
-    pair.append(frame,element('div','IS',{class:'history-monogram',title:'Ibn Sahl'}));
-    card.append(pair);
-  }else card.append(frame);
+  card.append(portraitFigure(id));
   const detail=element('div');
   detail.append(element('p','Hồ sơ lịch sử',{class:'eyebrow'}),element('h3',entry.name),element('p',entry.copy));
   const refs=element('ul','',{class:'history-sources'});

@@ -121,8 +121,8 @@ export function mountScene(host, lab, onFallback, withThrower = false) {
         const {ball,vectors}=tracks[i];
         const origin=xyz(point);
         ball.position.copy(pose?.held?xyz({x:pose.held[0],y:pose.held[1]}):origin);
-        const data=[[point.vx,point.vy,toggles.velocity,.012],[point.vx,0,toggles.components,.012],
-          [0,point.vy,toggles.components,.012],[0,point.acceleration.y,toggles.acceleration,.036]];
+        const data=[[point.vx,point.vy,toggles.velocity,.012],[point.vx,0,toggles.vx,.012],
+          [0,point.vy,toggles.vy,.012],[0,point.acceleration.y,toggles.acceleration,.036]];
         data.forEach(([dx,dy,visible,factor],index)=>{
           const arrow=vectors[index], length=Math.hypot(dx,dy);
           arrow.visible=visible && !pose?.held && !point.landed && length>1e-9;

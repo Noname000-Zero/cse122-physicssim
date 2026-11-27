@@ -11,7 +11,7 @@ const out=new URL('../.test-results/',import.meta.url);
 await mkdir(out,{recursive:true});
 const checks=[],errors=[];
 const checked=message=>{checks.push(message);console.log('PASS '+message);};
-const launch='Vào phòng thí nghiệm';
+const launch='Thử thí nghiệm';
 const button=(page,name)=>page.getByRole('button',{name,exact:true});
 const navigate=(page,path)=>page.goto(new URL(path,origin).href);
 const slider=page=>page.getByRole('slider',{name:'Thời gian mô phỏng',exact:true});

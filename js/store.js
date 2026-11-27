@@ -9,6 +9,12 @@ const tables = ['users', 'courses', 'chapters', 'lessons', 'simulations', 'assig
 export class AppError extends Error {
   constructor(code, message) { super(message); this.code = code; }
 }
+function validStudyProfiles(rows) {
+  const target=value=>value && ['lesson','lab','run','comparison'].includes(value.type) && typeof value.id==='string';
+  return Array.isArray(rows) && rows.every(row=>typeof row?.id==='string' && Array.isArray(row.favorites)
+    && row.favorites.every(target) && (row.last===undefined || target(row.last))
+    && (row.guideSeen===undefined || typeof row.guideSeen==='boolean'));
+}
 export function validateDb(db) {
   if (db?.schemaVersion !== 1 || !tables.every(table =>
     Array.isArray(db[table]) && db[table].every(row => typeof row?.id === 'string'))) {
@@ -16,6 +22,9 @@ export function validateDb(db) {
   }
   if (db.comparisons !== undefined && (!Array.isArray(db.comparisons) || db.comparisons.some(row=>typeof row?.id !== 'string'))) {
     throw new AppError('STORAGE_ERROR','Danh sách so sánh lưu cục bộ không hợp lệ.');
+  }
+  if(db.studyProfiles!==undefined && !validStudyProfiles(db.studyProfiles)) {
+    throw new AppError('STORAGE_ERROR','Dữ liệu học tiếp và yêu thích không hợp lệ.');
   }
   return db;
 }

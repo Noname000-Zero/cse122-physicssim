@@ -1,4 +1,5 @@
 import { api, projectilePreset } from './api.js';
+import { instituteHome } from './institute.js';
 import { createClock } from './clock.js';
 import { laboratory } from './projectile-lab.js';
 import { plot, svg } from './projectile-plot.js';
@@ -29,21 +30,23 @@ export async function studioHome(root,role) {
   const info=root.closest('main').querySelector('.review-label');
   const hero=element('section','',{class:'hero studio-hero','aria-labelledby':'studio-title'});
   const copy=element('div','',{class:'studio-copy'});
-  const heading=element('h1','Một góc ném.',{id:'studio-title'});
-  heading.append(element('span','Một quỹ đạo.'));
-  const open=link('Vào phòng thí nghiệm',studioUrl(role),true);
+  const heading=element('h1','Viện khám phá',{id:'studio-title'});
+  heading.append(element('span','vật lý.'));
+  const open=link('Thử thí nghiệm',studioUrl(role),true);
   open.classList.add('studio-launch');
-  open.append(element('span',' ↗',{'aria-hidden':'true'}));
-  copy.append(element('p','Physics Studio / Từ câu hỏi đến khám phá',{class:'studio-kicker'}),heading,
-    element('p','Nếu giữ nguyên vận tốc, góc ném nào đưa vật đi xa nhất?',{class:'studio-question'}),open);
+  const study=link('Bắt đầu học',role==='student'?'./lesson-view.html':'./courses.html');
+  study.className='button studio-study';
+  const actions=element('div','',{class:'actions hero-actions'});
+  actions.append(open,study);
   const athlete=link('Thử cảnh người ném 3D',studioUrl(role,null,'thrower'));
   athlete.classList.add('studio-try-thrower');
-  copy.append(element('br'),athlete);
+  copy.append(element('p','Physics Studio',{class:'studio-kicker'}),heading,
+    element('p','Thay một giả thiết. Đo kết quả. Tự giải thích vì sao.',{class:'studio-question'}),actions,athlete);
 
   const bench=element('section','',{class:'studio-bench','aria-labelledby':'demo-title'});
   const readouts=element('dl','',{class:'studio-readouts'});
   const layout=element('div','',{class:'studio-bench-head'});
-  layout.append(element('h2','Thử góc ném',{id:'demo-title'}),element('p','Mặt phẳng x–y',{class:'studio-meta'}));
+  layout.append(element('h2','Bàn thử quỹ đạo',{id:'demo-title'}),element('p','Mô hình x–y · SI',{class:'studio-meta'}));
   const chart=element('div','',{class:'graph studio-graph','data-testid':'studio-demo-plot'});
   const message=notice();
   bench.append(layout,chart,readouts,message);
@@ -56,7 +59,7 @@ export async function studioHome(root,role) {
     const anchor=link('',studioUrl(role,null,feature.id));
     const text=element('span');
     text.append(element('strong',feature.title),element('span',feature.copy));
-    anchor.append(icon,text,element('span','↗',{class:'studio-arrow','aria-hidden':'true'}));
+    anchor.append(icon,text);
     item.append(anchor);links.append(item);
     return anchor;
   });
@@ -64,7 +67,7 @@ export async function studioHome(root,role) {
   rail.append(links);
   hero.append(copy,bench);
   root.append(hero,rail);
-  if(info)root.append(info);
+  const explore=instituteHome(root,role);
 
   const preset=await publicProjectile().catch(error=>{
     status(message,error.message,'error');
@@ -72,6 +75,8 @@ export async function studioHome(root,role) {
   });
   if(!preset) {
     if(!message.textContent)status(message,'Chưa có thí nghiệm ném xiên mẫu.','empty');
+    await explore;
+    if(info)root.append(info);
     return;
   }
 
@@ -123,6 +128,8 @@ export async function studioHome(root,role) {
   };
   window.addEventListener('pagehide',()=>clock.pause());
   prepare();
+  await explore;
+  if(info)root.append(info);
 }
 
 export function fullscreenControl(consolePanel) {

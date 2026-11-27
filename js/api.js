@@ -1,3 +1,4 @@
+import { studyService } from './study.js';
 import { hasThrower } from './thrower.js';
 import { AppError, createStore, modes, MODE_KEY, SESSION_KEY } from './store.js';
 import { engineVersion, snapshot } from './projectile-lab.js';
@@ -47,7 +48,12 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
     const user = requireRole(db,'student');
     return db.simulationRuns.filter(run => run.studentId === user.id);
   }
+  function accessibleLessons(db,user) {
+    const chapters=studentChapters(db,user.id);
+    return db.lessons.filter(row=>isReviewableLesson(row) && chapters.some(ch=>ch.id===row.chapterId));
+  }
   return {
+    ...studyService(store,account,requireRole,accessibleLessons),
     getMode,
     setMode(value) { if (modes.includes(value)) session.setItem(MODE_KEY,value); },
     async currentUser() {
@@ -99,7 +105,7 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
     }),
     studentDirectory: () => store.read(db => {
       const user = requireRole(db,'student'), chapters = studentChapters(db,user.id);
-      const items = db.lessons.filter(row => isReviewableLesson(row) && chapters.some(ch => ch.id === row.chapterId));
+      const items = accessibleLessons(db,user);
       return { chapters, lessons:items };
     }, {empty:{chapters:[], lessons:[]}}),
     studentLesson: id => store.read(db => getStudentLesson(db,id)),

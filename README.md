@@ -1,6 +1,6 @@
 # PhysicsSim · CSE122
 
-Nguyên mẫu v0.5 với Physics Studio, phục vụ rà soát bài tập lớn. Các màn giữ trạng thái **CHƯA DUYỆT**. [Bản công khai và dữ liệu demo](docs/publication.md) · [Hồ sơ dự án](docs/README.md) · [Khai báo AI](docs/ai-usage-report.md)
+Nguyên mẫu v0.6 với Physics Studio — Viện khám phá vật lý, phục vụ rà soát bài tập lớn. Các màn giữ trạng thái **CHƯA DUYỆT**. [Bản công khai và dữ liệu demo](docs/publication.md) · [Hồ sơ dự án](docs/README.md) · [Khai báo AI](docs/ai-usage-report.md)
 
 ## Chạy và kiểm tra
 
@@ -15,9 +15,16 @@ npm run dev
 Mở http://127.0.0.1:5180/. Lệnh npm run build tạo 23 HTML và các tài nguyên trong dist. GitHub Pages chạy bản build tĩnh. Tài khoản hư cấu, bài làm và lượt mô phỏng dùng kho LocalStorage của riêng origin/trình duyệt.
 
 
+## Viện khám phá vật lý
+
+- Trên trang chủ, chỉnh góc trên **Bàn thử quỹ đạo**, thử thách tầm xa và ghé bốn khu Cơ, Nhiệt, Điện, Quang. **Thử thí nghiệm** mang góc đang chọn vào phòng lab. **Tìm kiếm** chấp nhận từ khóa không dấu.
+- Vào vai sinh viên và mở một bài. Bấm **Đánh dấu yêu thích** nếu cần giữ bài hoặc thí nghiệm. **Bàn học của tôi** trên trang chủ và **Tiến độ** có vị trí học gần nhất, dấu yêu thích và đường dẫn phát lại.
+- Trong lab, **Sổ tay** giữ phần dự đoán và nhận xét cho lượt đang mở. **Tải báo cáo** tải một HTML tự chứa gồm đồ thị và số liệu. Hướng dẫn mở ở lần đầu của sinh viên và có thể mở lại trong **Thiết lập thí nghiệm**.
+- Chân trang hiển thị cùng Build ID với build-info.json. [Nghiệm thu v0.6](docs/acceptance-v06.md) · [Nguồn ảnh, font](assets/ATTRIBUTION.txt)
+
 ## Physics Studio
 
-Trên trang chủ, thử phím mũi tên ở thanh **Góc ném**, đọc dự báo rồi bấm **Chạy lại**. Nút **Vào phòng thí nghiệm** mang góc sang màn ném xiên. Ba liên kết phía dưới mở thẳng 3D, timeline hoặc A/B. Khách có thể chạy bản thử công khai và đổi chế độ. Hãy vào thí nghiệm qua bài học của sinh viên để lưu và phát lại theo tài khoản.
+Trên trang chủ, thử phím mũi tên ở thanh **Góc ném**, đọc dự báo rồi bấm **Chạy lại**. Nút **Thử thí nghiệm** mang góc sang màn ném xiên. Ba liên kết phía dưới mở thẳng 3D, timeline hoặc A/B. Khách có thể chạy bản thử công khai và đổi chế độ. Hãy vào thí nghiệm qua bài học của sinh viên để lưu và phát lại theo tài khoản.
 
 Nút **Toàn màn hình** giữ mô hình và timeline trong cùng khung. Dùng nút thoát hoặc Esc tùy trình duyệt. Khi bật chế độ giảm chuyển động, nút **Chạy lại** ở trang chủ cho xem ngay vị trí chạm đất.
 
@@ -27,7 +34,7 @@ Nút **Toàn màn hình** giữ mô hình và timeline trong cùng khung. Dùng 
 ### Thử cảnh người ném và sổ tay
 
 - [Mở cảnh người ném 3D](https://noname000-zero.github.io/cse122-physicssim/simulation.html?demo=1&view=thrower) hoặc vào S05 và chọn **Người ném · 1,65 m**. Bấm **Chạy**, thử 0,25×, **Đến lúc thả · 0 s**, chọn **Cận cảnh** để theo dõi tay hoặc trở về toàn cảnh để xem điểm rơi.
-- Mở bài **Ném xiên** trong vai sinh viên để ghi dự đoán, chạy, ghi nhận xét và lưu ở mốc **Chạm đất**. Vào **Kết quả của tôi** để phát lại. Các thẻ lịch sử trong bài đọc có đường dẫn đến hoạt động và nguồn.
+- Mở bài **Ném xiên** trong vai sinh viên để ghi dự đoán, chạy, ghi nhận xét và lưu ở mốc **Chạm đất**. Vào **Tiến độ** để phát lại. Các thẻ lịch sử trong bài đọc có đường dẫn đến hoạt động và nguồn.
 - Xem [nghiệm thu v0.5](docs/acceptance-v05.md). Mã bản chạy xuất hiện ở chân trang. Bản dùng thường ngày ưu tiên bản build của trình quản lý web; sau khi sửa mã dùng **Cập nhật bản chạy** trong trình quản lý.
 
 ## Thử luồng kiểm tra v0.4

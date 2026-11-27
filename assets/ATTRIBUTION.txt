@@ -1,0 +1,22 @@
+PhysicsSim · Nguồn tài nguyên
+
+Các chân dung dưới đây được đóng gói cục bộ dạng JPG, tối ưu dung lượng. Xem trang gốc để biết thông tin về tác phẩm, bản sao và quyền sử dụng.
+
+- Galileo — Justus Sustermans, Public Domain.
+  https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Galileo_Galilei_-_WGA21972.jpg
+- Newton — Godfrey Kneller, Public Domain.
+  https://commons.wikimedia.org/wiki/File:GodfreyKneller-IsaacNewton-1689.jpg
+- Ohm — ảnh lưu trữ trên Wikimedia Commons, Public Domain.
+  https://commons.wikimedia.org/wiki/File:Georg_Simon_Ohm3.jpg
+- Joule — Alfred Brothers / National Library of Wales, Public Domain.
+  https://commons.wikimedia.org/wiki/File:Portrait_of_James_P._Joule_(4670541).jpg
+- Snell — bản in lưu tại Rijksmuseum, CC0.
+  https://commons.wikimedia.org/wiki/File:Portret_van_Willebrordus_Snellius,_RP-P-OB-15.346.jpg
+
+Sơ đồ Ibn Sahl là minh họa hình học do dự án dựng. Nguồn lịch sử về nghiên cứu thấu kính:
+https://doi.org/10.1086/355456
+
+Lora do Cyreal phát hành theo SIL Open Font License 1.1. Dự án đóng gói các subset WOFF2 Latin, Latin Extended và Vietnamese từ Google Fonts. Xem fonts/OFL-Lora.txt.
+https://github.com/cyrealtype/Lora-Cyrillic
+
+Logo trục tọa độ, sơ đồ Cơ/Nhiệt/Điện/Quang và các hình đồ thị do dự án dựng. Đồ thị ném xiên dùng cùng engine với mô phỏng.

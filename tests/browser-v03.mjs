@@ -113,7 +113,8 @@ try{
   await page.getByLabel('Góc nhìn 3D',{exact:true}).selectOption('side');
   await button(page,'Thu phóng +').click();
   await button(page,'Đặt lại camera').click();
-  await page.getByLabel('Thành phần vₓ, vᵧ').check();
+  await page.getByLabel('Vectơ vₓ').check();
+  await page.getByLabel('Vectơ vᵧ').check();
   await page.getByLabel('Vectơ gia tốc').uncheck();
   assert.equal(await page.locator('.lab-result-metrics').textContent(),oldForecast);
   await page.screenshot({path:fileURLToPath(new URL('v03-3d.png',output)),fullPage:true});

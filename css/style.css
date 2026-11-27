@@ -1,5 +1,7 @@
 @layer base, studio;
+@import './studio-system.css' layer(studio);
 @import './studio.css' layer(studio);
+@import './institute.css' layer(studio);
 
 @layer base {
 :root {

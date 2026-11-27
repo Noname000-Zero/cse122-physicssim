@@ -15,3 +15,7 @@ Tạo tài liệu thiết kế của nhóm. Nhập SVG local từ mockups, dựn
 - S01 mời thử thay góc rồi dẫn vào một thí nghiệm cụ thể. S04 giữ nền sáng và nhịp đọc, bổ sung thẻ nguồn lịch sử, chân dung nhỏ và hoạt động bên cạnh. S05 dùng xanh đen cho khung mô hình, trục cyan, vạch mét và điểm rơi cam, cùng sổ tay nền sáng.
 - Trong cảnh 3D, cận cảnh ưu tiên tay và bóng trước/sau mốc thả; góc nhìn toàn cảnh giữ vùng đo và điểm rơi. Trước t = 0, dưới cảnh có tên pha và giải thích vì sao chưa có số liệu. Mốc 0 s là nút dùng được bằng bàn phím.
 - Xem [rà soát v0.5](../docs/acceptance-v05.md). S01, S04 và S05 giữ **CHƯA DUYỆT**. Các bản phác v0.1 và review giao diện trước được giữ để đối chiếu.
+
+## Bản thiết kế v0.6 · Viện khám phá vật lý
+
+S01 dùng hero ném xiên xanh đen, hai CTA, dải công cụ, bốn khu có sơ đồ, một thử thách, dải chân dung và quy trình học. S04 dùng nền ngà và khung thử xanh đen, ưu tiên đọc và thao tác trước hồ sơ lịch sử trên màn hẹp. S05 giữ sân 3D làm vùng chính, thêm lối tắt theo nhiệm vụ, sổ tay có đường kẻ và giải thích ngay cạnh công thức. Header dùng chung có menu gọn và tìm kiếm thật. Kiểu chữ Lora đóng gói local cho tiêu đề, Segoe UI hoặc hệ thống cho nội dung. Xem [khảo sát và nghiệm thu](../docs/acceptance-v06.md). Các màn giữ CHƯA DUYỆT.

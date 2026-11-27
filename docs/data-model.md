@@ -61,3 +61,7 @@ Các thao tác submit và grade cần khóa lặp phía client và id ổn đị
 - Chọn adapter LocalStorage async, khóa namespaced và schema version 1; lớp js/api.js là điểm truy cập chung. Xem [kiểm kê seed](source-audit.md). Những thay đổi trên nhiều máy cần adapter chung khi nhóm chọn.
 - Course 1–N Chapter 1–N Lesson; Simulation.lessonId là bài chính, Lesson.simulationIds là danh sách sử dụng có thể tái dùng (N–N qua ID); Question có một lessonId; Class N–N User qua enrollment; Assignment/Exam N–N Question; Submission N–1 Student và đúng một target; Run gắn student/simulation; Progress duy nhất user–lesson.
 - Bắt đầu attempt ghi startedAt/dueAt và snapshot câu hỏi, thời lượng, thang điểm. Hợp nhất retry theo attempt ID; bản nộp/điểm đã release đọc snapshot, không đọc lại rubric hiện hành. Seed có sub-4 đang làm bài tập, chưa có đề đang chạy. Tạo attempt đề mới và kiểm thử timestamp thay vì đòi dueAt cho bài tập không định giờ.
+
+## Hồ sơ tự học v0.6
+
+studyProfiles là danh sách tùy chọn trong schemaVersion 1, có ID theo tài khoản sinh viên demo. last chỉ lưu loại mục và ID. favorites chứa các cặp loại mục và ID. guideSeen lưu trạng thái đã bỏ qua phần hướng dẫn. Các lượt gần đây tra từ simulationRuns và comparisons, có kiểm tra người sở hữu. Khi dữ liệu cũ chưa có studyProfiles, thao tác đọc trả danh sách rỗng và lần ghi đầu tiên tạo mục cho tài khoản hiện tại. Kho, khóa đồng bộ giữa các tab và chính sách reset dùng chung với nghiệp vụ hiện có.

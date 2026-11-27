@@ -1,3 +1,5 @@
+import { deviceDiagram, topics } from './institute.js';
+import { favoriteControl, visitStudy } from './study.js';
 import { historyNote, lessonTrial } from './history.js';
 import { api, projectilePreset } from './api.js';
 import { element, button, link, field, block, status, notice, action, table, number } from './ui.js';
@@ -47,6 +49,7 @@ export async function publisher(root, params) {
 export async function lessons(root, params) {
   const id=params.get('lesson');
   if (id) {
+    const reading=api.studySummary().catch(error=>({error}));
     const lesson=await api.studentLesson(id);
     root.closest('main').querySelector('h1').textContent=lesson.title;
     const objectives=element('ul');
@@ -57,7 +60,7 @@ export async function lessons(root, params) {
     const body=element('div','',{class:'lesson-body'});
     const history=historyNote(id), trial=lessonTrial(lesson);
     const forceLesson=lesson.simulationIds.includes('sim-forces');
-    if(history)article.append(history);
+
     body.append(article);
     if(lesson.simulationIds.includes(projectilePreset) || lesson.prediction || trial || forceLesson){
       const experiment=element('aside','',{class:'lesson-experiment','aria-labelledby':'lesson-experiment-title'});
@@ -72,7 +75,18 @@ export async function lessons(root, params) {
       else experiment.append(element('p','Bài này chưa có hoạt động tương tác.'));
       body.append(experiment);
     }
-    root.append(body,link('Về danh sách bài','./lesson-view.html'));
+    const navigation=element('div','',{class:'lesson-tools'});
+    const message=notice();
+    navigation.append(link('Danh sách bài','./lesson-view.html'));
+    root.append(navigation,body,...(history?[history]:[]),message);
+    try {
+      const target={type:'lesson',id};
+      const profile=await reading;
+      if(profile.error)throw profile.error;
+      const bookmark=favoriteControl(api,target,profile);
+      navigation.append(bookmark);
+      void visitStudy(api,target,message);
+    } catch(error) { status(message,error.message,'error'); }
     return;
   }
   const {chapters,lessons}=await api.studentDirectory();
@@ -87,7 +101,12 @@ export async function lessons(root, params) {
       const list=element('ul','',{class:'linked-list'});
       list.append(...cards);
       const catalog=block(chapter.title,list);
+      const topic=topics.find(item=>item.chapter===chapter.id);
       catalog.classList.add('lesson-catalog');
+      if(topic){
+        catalog.classList.add(topic.color);
+        catalog.prepend(deviceDiagram(topic.color));
+      }
       root.append(catalog);
     }
   }
