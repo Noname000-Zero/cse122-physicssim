@@ -1,3 +1,4 @@
+import { labRooms, roomFrame, roomInputs } from './rooms.js';
 import { studyService } from './study.js';
 import { hasThrower } from './thrower.js';
 import { AppError, createStore, modes, MODE_KEY, SESSION_KEY } from './store.js';
@@ -116,6 +117,38 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
         throw new AppError('NOT_FOUND','Bài này chưa có mô phỏng ném xiên trong bản nguyên mẫu.');
       return sim;
     }),
+    labForLesson: (key,id) => store.read(db=>{
+      const lesson=getStudentLesson(db,id);
+      const room=Object.hasOwn(labRooms,key)?labRooms[key]:null;
+      if(!room || !lesson.simulationIds.includes(room.simulationId)
+        || !db.simulations.some(row=>row.id===room.simulationId && row.status==='active'))
+        throw new AppError('NOT_FOUND','Phòng thí nghiệm không thuộc bài học đã chọn.');
+      return room.key;
+    }),
+    saveLabRun: (key,lessonId,input) => store.write(db=>{
+      const user=requireRole(db,'student');
+      const lesson=getStudentLesson(db,lessonId);
+      const room=Object.hasOwn(labRooms,key)?labRooms[key]:null;
+      if(!room || !lesson.simulationIds.includes(room.simulationId)
+        || !db.simulations.some(row=>row.id===room.simulationId && row.status==='active'))
+        throw new AppError('NOT_FOUND','Phòng thí nghiệm không thuộc bài học đang hoạt động.');
+      if(![input?.prediction,input?.reflection].every(text=>typeof text==='string' && text.length<=1000))
+        throw new AppError('VALIDATION','Dự đoán và kết luận tối đa 1.000 ký tự mỗi ô.');
+      const paramsSnapshot=roomInputs(room,input.params);
+      const result=roomFrame(room,paramsSnapshot,input.step);
+      const row={id:crypto.randomUUID(),studentId:user.id,lessonId,simulationId:room.simulationId,
+        labKey:key,engineVersion:room.engineVersion,paramsSnapshot,result,step:input.step,
+        prediction:input.prediction.trim(),reflection:input.reflection.trim(),status:'completed',createdAt:new Date().toISOString()};
+      db.simulationRuns.push(row);
+      return row;
+    }),
+    labRunForReplay: id => store.read(db=>{
+      const row=studentRuns(db).find(record=>record.id===id && record.labKey);
+      if(!row)throw new AppError('NOT_FOUND','Không tìm thấy lượt phòng thí nghiệm của tài khoản này.');
+      if(!Object.hasOwn(labRooms,row.labKey)||labRooms[row.labKey].engineVersion!==row.engineVersion)
+        throw new AppError('REPLAY_UNAVAILABLE','Phiên bản engine của lượt này chưa được hỗ trợ.');
+      return row;
+    }),
     saveRun: (lessonId, runId, input, {prediction="",reflection="",scene=null}={}) => store.write(db => {
       const user = requireRole(db,'student');
       const lesson = getStudentLesson(db,lessonId);
@@ -137,7 +170,7 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
     }),
     myRuns: () => store.read(db => studentRuns(db).map(row => ({...row, lessonTitle:db.lessons.find(l => l.id === row.lessonId)?.title})), {empty:[]}),
     runForReplay: id => store.read(db => {
-      const row = studentRuns(db).find(run => run.id === id);
+      const row = studentRuns(db).find(run => run.id === id && !run.labKey);
       if (!row) throw new AppError('NOT_FOUND','Không tìm thấy lượt của sinh viên này.');
       const sim = db.simulations.find(item => item.id === row.simulationId);
       const version = row.engineVersion ?? (sim?.id === projectilePreset ? engineVersion : null);

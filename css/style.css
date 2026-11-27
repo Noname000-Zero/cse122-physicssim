@@ -2,6 +2,7 @@
 @import './studio-system.css' layer(studio);
 @import './studio.css' layer(studio);
 @import './institute.css' layer(studio);
+@import './rooms.css' layer(studio);
 
 @layer base {
 :root {

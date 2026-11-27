@@ -1,6 +1,7 @@
 import { api, roleNames } from './api.js';
 import { element, button, link, block, field, notice, status, action, table } from './ui.js';
 import { publisher, lessons, runs } from './learning.js';
+import { topicLaboratory } from './rooms-ui.js';
 import { simulation } from './simulation.js';
 import { studioHome, studioDemo } from './studio.js';
 import { instituteCatalog } from './institute.js';
@@ -60,7 +61,8 @@ const handlers = {
   index:target=>studioHome(target,identity.role), login,
   courses:target=>instituteCatalog(target,identity.role),
   'sim-library':target=>instituteCatalog(target,identity.role,true),
-  'lesson-editor':publisher,'lesson-view':lessons,simulation,practice,
+  'lesson-editor':publisher,'lesson-view':lessons,
+  simulation:(target,query)=>query.has('lab')||query.has('labRun')?topicLaboratory(target,query):simulation(target,query),practice,
   'exam-taking':(target,query)=>takeExam(target,query,identity.id),
   'my-progress':async target=>{
     const shelf=await studyShelf(api,{includeEmpty:true});

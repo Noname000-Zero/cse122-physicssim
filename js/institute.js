@@ -1,3 +1,4 @@
+import { labBySimulation, roomUrl } from './rooms.js';
 import { api } from './api.js';
 import { experiment } from './projectile-lab.js';
 import { svg } from './projectile-plot.js';
@@ -55,6 +56,8 @@ function topicLabel(topic, prefix='') {
 }
 
 function topicLink(topic,role, directory=false){
+  const lab=labBySimulation(topic.sim==='sim-projectile'?'sim-forces':topic.sim);
+  if(!directory && lab)return roomUrl(lab.key,role==='student'?lab.sampleLesson:null);
   return directory && role==='student' ? './lesson-view.html?lesson='+topic.lesson :
     './'+(directory?'courses':'sim-library')+'.html#'+topic.key;
 }
@@ -158,7 +161,10 @@ export async function instituteCatalog(root,role, laboratory=false) {
     if(laboratory){
       if(topic.sim==='sim-projectile') {
         if(rows.some(row=>row.id===topic.sim))heading.append(link('Thử ném xiên','./simulation.html?demo=1',true));
+        heading.append(link('Mở phòng Lực và chuyển động',roomUrl('force',role==='student'?'l2':null),true));
       } else {
+        const lab=labBySimulation(topic.sim);
+        if(lab)heading.append(link('Mở phòng '+lab.title,roomUrl(lab.key,role==='student'?topic.lesson:null),true));
         heading.append(lessonTrial({simulationIds:[topic.sim]}));
       }
     } else {

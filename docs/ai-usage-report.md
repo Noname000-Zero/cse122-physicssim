@@ -39,3 +39,7 @@
 ## Đợt v0.6 · 26/11/2026
 
 Codex khảo sát bản v0.5 bằng Chrome, chụp ảnh cùng kích thước trước và sau, triển khai hệ thiết kế, thư viện bốn lĩnh vực, luồng học tiếp, yêu thích và báo cáo. Thử nghiệm dùng engine trước đó. Nguồn và quyền ảnh được ghi riêng cùng giấy phép phông. Video bàn giao ghi thao tác thật, minh chứng sinh viên và phê duyệt còn đối chiếu riêng. Xem [nghiệm thu v0.6](acceptance-v06.md).
+
+## Đợt v0.7 · 27/11/2026
+
+Codex đối chiếu đề, kiểm kê từng phòng, viết mô hình Newton có ma sát nghỉ, bọc engine Ohm, nối engine quang/nhiệt và dựng renderer dùng chung. Codex viết ca kiểm biên và ghi minh chứng Chrome bằng các thao tác thực. Minh chứng sinh viên, OBS và xác nhận giảng viên vẫn cần thực hiện riêng. Xem [nghiệm thu v0.7](acceptance-v07.md).

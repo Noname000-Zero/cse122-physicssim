@@ -1,0 +1,31 @@
+/* Subject laboratories */
+.room-intro { display:grid; gap:.2rem; }
+.room-intro p { margin:0; }
+.room-grid { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(17rem,1fr); align-items:start; gap:var(--space); }
+.room-console { min-width:0; color:var(--studio-text); background:var(--studio-bg); border:1px solid var(--studio-line); border-radius:var(--radius); overflow:hidden; }
+.room-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; padding:.85rem 1rem; border-bottom:1px solid var(--studio-line); }
+.room-bar h2 { margin:0; font-size:1.3rem; }
+.room-controls button,.room-sampling button { min-height:38px; padding:.32rem .58rem; color:var(--studio-text); background:#15313e; border-color:#648592; }
+.room-controls button[aria-pressed=true] { background:var(--cyan); color:#081c25; }
+.room-console :focus-visible { outline-color:var(--cyan); }
+.room-stage { background:repeating-linear-gradient(90deg,#42627033 0 1px,transparent 1px 32px),repeating-linear-gradient(#42627033 0 1px,transparent 1px 32px),#0b202a; }
+.room-stage svg,.room-stage canvas { display:block; width:100%; }
+.room-view-3d { height:auto; min-height:12rem; aspect-ratio:640/340; }
+.room-stage canvas { height:100%; touch-action:none; }
+.room-stage svg text { font:600 16px var(--sans); }
+.room-sampling { border-top:1px solid var(--studio-line); padding:.8rem 1rem; }
+.room-sampling input { accent-color:var(--cyan); }
+.room-sampling output { color:var(--cyan); font-variant-numeric:tabular-nums; font-weight:700; margin:.45rem; }
+.room-console > .status { margin:0 1rem .8rem; color:var(--ink); }
+.room-fields { display:grid; gap:.6rem; }
+.room-fields small { color:var(--muted); }
+.room-fields button { justify-self:start; }
+.room-toggle { display:flex; align-items:center; gap:.6rem; }
+.room-toggle input { width:auto; min-height:1rem; accent-color:var(--accent); }
+.room-chart svg { max-width:32rem; margin-inline:auto; }
+.room-numbers { margin:.65rem 0; }
+.room-grid textarea { margin-bottom:.55rem; }
+.fbd-drag [draggable] { cursor:grab; user-select:none; padding:.35rem .55rem; background:#edf1eb; border:1px solid var(--line); border-radius:.45rem; }
+.fbd-directions { margin:.6rem 0; }
+.fbd-directions span { display:inline-block; border:1px dashed var(--accent); border-radius:.4rem; padding:.38rem .6rem; }
+@media(max-width:790px){ .room-grid { grid-template-columns:minmax(0,1fr); } }

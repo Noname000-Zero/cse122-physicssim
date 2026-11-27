@@ -1,3 +1,4 @@
+import { labBySimulation, labRooms, roomUrl } from './rooms.js';
 import { deviceDiagram, topics } from './institute.js';
 import { favoriteControl, visitStudy } from './study.js';
 import { historyNote, lessonTrial } from './history.js';
@@ -59,10 +60,11 @@ export async function lessons(root, params) {
     article.classList.add('lesson-prose');
     const body=element('div','',{class:'lesson-body'});
     const history=historyNote(id), trial=lessonTrial(lesson);
-    const forceLesson=lesson.simulationIds.includes('sim-forces');
+    const room=lesson.simulationIds.map(labBySimulation).find(Boolean);
+    const forceLesson=room?.key==='force';
 
     body.append(article);
-    if(lesson.simulationIds.includes(projectilePreset) || lesson.prediction || trial || forceLesson){
+    if(lesson.simulationIds.includes(projectilePreset) || lesson.prediction || trial || room){
       const experiment=element('aside','',{class:'lesson-experiment','aria-labelledby':'lesson-experiment-title'});
       experiment.append(element('h2',lesson.prediction?'Dự đoán trước khi chạy':'Thử trong phòng thí nghiệm',{id:'lesson-experiment-title'}));
       if(lesson.prediction)experiment.append(element('p',lesson.prediction));
@@ -70,7 +72,11 @@ export async function lessons(root, params) {
         const href='./simulation.html?lesson='+encodeURIComponent(id);
         experiment.append(link('Mở mô phỏng',href,true),element('br'),link('Thử cảnh người ném',href+'&view=thrower'));
       }
-      else if(forceLesson)experiment.append(link('Thực hành vẽ lực','./practice.html',true));
+      else if(room){
+        experiment.append(link('Mở phòng '+room.title,roomUrl(room.key,id),true));
+        if(forceLesson)experiment.append(element('br'),link('Thực hành vẽ lực','./practice.html'));
+        if(trial)experiment.append(trial);
+      }
       else if(trial)experiment.append(trial);
       else experiment.append(element('p','Bài này chưa có hoạt động tương tác.'));
       body.append(experiment);
@@ -112,8 +118,22 @@ export async function lessons(root, params) {
   }
 }
 export async function runs(root, teacher) {
-  const [records,comparisons]=await Promise.all([teacher?api.classRuns():api.myRuns(),teacher?[]:api.myComparisons()]);
-  if (!records.length && !comparisons.length) return false;
+  const [allRuns,comparisons]=await Promise.all([teacher?api.classRuns():api.myRuns(),teacher?[]:api.myComparisons()]);
+  if (!allRuns.length && !comparisons.length) return false;
+  const records=allRuns.filter(row=>!row.labKey);
+  const rooms=allRuns.filter(row=>row.labKey);
+  if(rooms.length){
+    const list=element('ul','',{class:'linked-list'});
+    for(const row of [...rooms].reverse()){
+      const item=element('li');
+      const title=labRooms[row.labKey]?.title??'Thí nghiệm đã lưu';
+      if(teacher)item.append(element('strong',title+' · '+row.studentName));
+      else item.append(link('Phát lại · '+title,'./simulation.html?labRun='+encodeURIComponent(row.id)));
+      if(row.reflection)item.append(element('p',row.reflection));
+      list.append(item);
+    }
+    root.append(block('Lượt phòng thí nghiệm',list));
+  }
   if (records.length) {
     const data=table(['Bài học',...(teacher?['Sinh viên']:[]),'Góc (°)','Vận tốc (m/s)','Tầm xa (m)','Độ cao đỉnh (m)','Thời gian bay (s)',...(!teacher?['Phát lại']:[])],
       [...records].reverse().map(row=>[row.lessonTitle ?? 'Ném xiên · dữ liệu mẫu',

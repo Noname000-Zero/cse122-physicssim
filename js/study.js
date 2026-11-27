@@ -1,3 +1,4 @@
+import { labRooms } from './rooms.js';
 import { AppError } from './store.js';
 import { action, button, element, link, notice, status } from './ui.js';
 
@@ -28,9 +29,9 @@ export function studyService(store, account, requireRole, accessibleLessons) {
     for(const [type,records] of [['run',db.simulationRuns],['comparison',db.comparisons ?? []]]) {
       for(const row of records) {
         if(row.studentId!==user.id || row.isFixture || typeof row.createdAt!=='string') continue;
-        const title=lessons.find(lesson => lesson.id===row.lessonId)?.title ?? 'Ném xiên';
+        const title=labRooms[row.labKey]?.title ?? lessons.find(lesson => lesson.id===row.lessonId)?.title ?? 'Ném xiên';
         links.push({type,id:row.id,title:(type==='run'?'Phát lại · ':'Phát lại A/B · ')+title,
-          url:'./simulation.html?'+type+'='+encodeURIComponent(row.id),time:row.createdAt});
+          url:'./simulation.html?'+(row.labKey?'labRun':type)+'='+encodeURIComponent(row.id),time:row.createdAt});
       }
     }
     return links;

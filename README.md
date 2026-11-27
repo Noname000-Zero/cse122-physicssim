@@ -1,6 +1,6 @@
 # PhysicsSim · CSE122
 
-Nguyên mẫu v0.6 với Physics Studio — Viện khám phá vật lý, phục vụ rà soát bài tập lớn. Các màn giữ trạng thái **CHƯA DUYỆT**. [Bản công khai và dữ liệu demo](docs/publication.md) · [Hồ sơ dự án](docs/README.md) · [Khai báo AI](docs/ai-usage-report.md)
+Nguyên mẫu v0.7 với Physics Studio — Viện khám phá vật lý, phục vụ rà soát bài tập lớn. Các màn giữ trạng thái **CHƯA DUYỆT**. [Bản công khai và dữ liệu demo](docs/publication.md) · [Hồ sơ dự án](docs/README.md) · [Khai báo AI](docs/ai-usage-report.md)
 
 ## Chạy và kiểm tra
 
@@ -21,6 +21,10 @@ Mở http://127.0.0.1:5180/. Lệnh npm run build tạo 23 HTML và các tài ng
 - Vào vai sinh viên và mở một bài. Bấm **Đánh dấu yêu thích** nếu cần giữ bài hoặc thí nghiệm. **Bàn học của tôi** trên trang chủ và **Tiến độ** có vị trí học gần nhất, dấu yêu thích và đường dẫn phát lại.
 - Trong lab, **Sổ tay** giữ phần dự đoán và nhận xét cho lượt đang mở. **Tải báo cáo** tải một HTML tự chứa gồm đồ thị và số liệu. Hướng dẫn mở ở lần đầu của sinh viên và có thể mở lại trong **Thiết lập thí nghiệm**.
 - Chân trang hiển thị cùng Build ID với build-info.json. [Nghiệm thu v0.6](docs/acceptance-v06.md) · [Nguồn ảnh, font](assets/ATTRIBUTION.txt)
+
+## Bốn phòng thí nghiệm
+
+Mở [thư viện](https://noname000-zero.github.io/cse122-physicssim/sim-library.html) hoặc đi từ bài học đến phòng Lực, Ohm, Quang hoặc Nhiệt. Chọn 2D hoặc 3D, nhập dự đoán, chỉnh tham số, bấm Chạy thử, quan sát theo bước và ghi kết luận. Sinh viên mở phòng từ bài đã ghi danh để lưu và phát lại trong Tiến độ. [Kiểm kê và giới hạn mô hình](docs/acceptance-v07.md).
 
 ## Physics Studio
 

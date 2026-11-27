@@ -5,7 +5,7 @@ import { laboratory } from './projectile-lab.js';
 import { plot, svg } from './projectile-plot.js';
 import { button, element, field, link, notice, number, status } from './ui.js';
 
-export const studioDemo=params=>params.get('demo')==='1' && !['lesson','run','comparison'].some(key=>params.has(key));
+export const studioDemo=params=>params.get('demo')==='1' && !['lesson','run','comparison','labRun'].some(key=>params.has(key));
 export async function publicProjectile() {
   return (await api.sampleSimulations()).find(row=>row.id===projectilePreset);
 }
