@@ -1,39 +1,36 @@
 # Cộng tác PhysicsSim
 
-## Chọn điểm bắt đầu
+## Quyền và điểm xuất phát
 
-Nhánh main là bản v0.7 dùng để clone và chạy. Nhánh feat/cse122-complete-workflows là mã đang phát triển cho quản trị và biên tập. Xem mô tả riêng trên nhánh đó trước khi lấy mã. Khi làm việc trên một nhánh tính năng, hãy dùng hồ sơ trình duyệt riêng nếu cần giữ dữ liệu demo của bản v0.7.
+Đối chiếu ngày 09/12/2026 trên repository `Noname000-Zero/cse122-physicssim`. Đã gửi lời mời quyền **Write** cho cả hai tài khoản. GitHub xác nhận `levanduan080506-hue` đã có quyền Write, còn `Chung2007` đang chờ chấp nhận. Người còn chờ có thể clone repo để đọc mã và cần chấp nhận lời mời bằng đúng tài khoản trước khi push.
 
-| Phần | Trạng thái trên main |
-| --- | --- |
-| Khám phá, thư viện, bài đọc và tiến độ | Có giao diện và các luồng demo đọc bài, học tiếp, yêu thích, lưu/phát lại. Đăng ký và quản trị nội dung hoàn chỉnh còn thiếu. |
-| Ném xiên và bốn phòng Lực, Ohm, Quang, Nhiệt | Có 2D/3D, số liệu, sổ tay, lưu/phát lại. Có kiểm thử mô hình và fallback. |
-| FBD, giao đề, nộp, chấm và công bố | Có luồng demo; câu hỏi đang dùng dữ liệu mẫu. Xem các báo cáo nghiệm thu để biết phạm vi từng phép kiểm. |
-| Quản trị, biên tập bài/preset, ngân hàng và flashcard | Còn thiếu hoặc đang phát triển. Đối chiếu nhánh nháp trước khi viết mới. |
-| Duyệt, review và OBS | Ghi nhận theo bằng chứng của giảng viên hoặc thành viên thực tế. |
+| Nhánh | Mã đã có | Giới hạn kiểm chứng |
+| --- | --- | --- |
+| `main` tại `ca9f98b` | Bản v0.7 có bài học, lưu/phát lại, Ném xiên và bốn phòng Lực, Ohm, Quang, Nhiệt. FBD, giao đề, nộp, chấm và công bố dùng dữ liệu demo. | Đã cài, chạy kiểm thử hiện có và build. Xem [nghiệm thu v0.7](acceptance-v07.md) để biết phạm vi từng luồng. |
+| `feat/cse122-complete-workflows` tại `303e5aa` | Bổ sung model/service biên tập và dây nối preset tới mô phỏng. Có mã nháp quản trị tài khoản, khóa, chương và các luồng hồ sơ. | Đã cài, chạy kiểm thử hiện có và build. Các luồng mới còn cần kiểm thử đầu–cuối. Xem [ghi chú nhánh nháp](https://github.com/Noname000-Zero/cse122-physicssim/blob/feat/cse122-complete-workflows/docs/draft-workflows.md). |
 
-Tham chiếu [nghiệm thu v0.7](acceptance-v07.md), [bảng màn hình](screen-list.csv) và [backlog](backlog.csv). Trạng thái phê duyệt và nhiệm vụ đề BTL được quản lý riêng với trạng thái cài/chạy của repo.
+Đối chiếu mã bằng `git diff origin/main...origin/feat/cse122-complete-workflows`. Các màn vẫn **CHƯA DUYỆT** khi chưa có minh chứng. Xem [bảng màn hình](screen-list.csv) và [backlog](backlog.csv). Hai phần dưới đây là đề xuất cho đợt cộng tác này.
 
-## Phần việc 1 · Biên tập bài học và preset
+## 1. Biên tập bài học và preset · Đề xuất levanduan080506-hue
 
-Phạm vi S09, S10 và liên kết sang S04/S05. Rà soát service nháp trong js/authoring-model.js, js/api.js và đường dẫn phòng mô phỏng. Hoàn thiện giao diện chọn engine/preset từ danh mục có sẵn, chỉnh sửa, xem trước, xuất bản và lưu trữ. Dùng lại các phòng đã hoạt động.
+- **Nhánh gốc và PR.** Sau `git fetch origin`, chạy `git switch -c feat/lesson-preset-editor origin/feat/cse122-complete-workflows`. Mở PR từ `feat/lesson-preset-editor` vào `feat/cse122-complete-workflows`.
+- **Phạm vi.** S09 và S10, kiểm tra kết nối đến S04/S05. Phụ trách `js/learning.js`, `pages/lesson-editor.html`, `pages/sim-editor.html`, module giao diện biên tập và test đi kèm. Dùng `js/authoring-model.js`, `js/editor-ui.js` và adapter hiện có trong `js/api.js`.
+- **Đã có và cần làm.** Nhánh nháp có API tạo/sửa, preview, đổi trạng thái bài/preset và kiểm tra bounds. Phòng mô phỏng đã có đường đọc preset. Màn soạn bài vẫn dùng luồng cũ và `sim-editor` chưa có handler. Cần nối giao diện soạn bài vào service mới, làm trình chỉnh preset, chọn engine và xem trước, gắn preset vào bài, xuất bản và xử lý đóng preset.
+- **Điểm giao nhau.** `js/app.js`, `js/api.js`, `js/rooms-ui.js` và `js/simulation.js` đã có sửa đổi trên nhánh nháp. Ưu tiên module UI riêng và chỉ thêm handler cho `sim-editor` nếu cần. Báo Hà trước khi sửa contract hoặc bộ điều phối chung. Giữ các phần đăng ký, hồ sơ, quyền và quản trị của nhánh nháp ngoài phạm vi PR. Soát diff với nhánh gốc trước khi push.
+- **Nghiệm thu.** Tạo preset Ohm mới có bounds, xem trước và kích hoạt. Tạo bài mới, gắn preset rồi xuất bản. Sinh viên thấy đúng preset, chỉ chạy trong bounds, lưu kết quả và phát lại đúng snapshot sau khi giảng viên sửa preset. Thử trường hợp bounds sai, tài khoản sai vai trò, bài nháp và yêu cầu đóng preset đang gắn với bài đã xuất bản. Ghi kịch bản và kết quả test API, thao tác trình duyệt và bàn phím.
 
-Nghiệm thu bằng bản ghi mới. Giảng viên tạo preset Ohm với bounds, xem trước và kích hoạt, gắn vào bài, sửa rồi xuất bản. Sinh viên thấy đúng preset và bounds, chạy và lưu. Khi sửa preset, lượt đã lưu phát lại theo snapshot cũ. Kiểm tra dữ liệu không hợp lệ, bài nháp, role khác và preset đang gắn với bài đã xuất bản. Kèm kết quả kiểm thử API và một video thao tác thật.
+## 2. Ngân hàng câu hỏi và flashcard · Đề xuất Chung2007
 
-## Phần việc 2 · Ngân hàng câu hỏi và flashcard
+- **Nhánh gốc và PR.** Sau `git fetch origin`, chạy `git switch -c feat/question-bank-flashcards origin/main`. Mở PR từ `feat/question-bank-flashcards` vào `main`.
+- **Phạm vi.** S11 và S06. Viết service và UI trong `js/member-modules/`, gắn vào vùng `data-member-module` đã có ở `js/exam-ui.js` và `js/practice.js`. Dùng `js/member-modules/contracts.js`, `fixtures/member-modules.json` và thêm test cho module. Xem [hợp đồng câu hỏi và flashcard](modules/questions-flashcards.md).
+- **Đã có và cần làm.** `js/exam-model.js` và `js/exam-service.js` đã có đọc câu hỏi mẫu, tạo snapshot, chấm câu lựa chọn/số và đưa tự luận sang chờ chấm. S06 có FBD và vị trí gắn flashcard. Cần làm tạo, xem, sửa, lưu trữ câu hỏi và flashcard có kiểm tra quyền theo khóa. Nối câu hỏi hợp lệ vào giao đề và thêm ôn thẻ có giải thích.
+- **Điểm giao nhau.** Nhánh nháp đã sửa `js/api.js`, `js/app.js` và `js/shell.js`, nhưng hợp đồng câu hỏi và các vùng gắn giao diện trên vẫn dùng được từ `main`. Dùng `api.queryAs`/`api.transactAs`. Giữ thay đổi trong module riêng và hai vùng gắn UI. Nếu thật sự cần sửa API hoặc định tuyến dùng chung, báo Hà trước để thống nhất phần sửa tối thiểu. Soát diff với `origin/main` và giữ commit của nhánh nháp ngoài PR này.
+- **Nghiệm thu.** Tạo, xem, sửa và lưu trữ câu lựa chọn, số, tự luận và flashcard mới. Reload giữ dữ liệu. Từ chối đáp án, tolerance, rubric hoặc khóa không hợp lệ và tài khoản sai quyền. Sinh viên đúng khóa có thể lật thẻ bằng bàn phím và đọc giải thích. Thử sửa câu sau khi giao đề, xác nhận snapshot cũ giữ nguyên và tự luận vẫn chờ chấm tay. Kiểm tra lỗi ghi và xác nhận biểu mẫu giữ nội dung để thử lại.
 
-Phạm vi S11 và S06. Xây màn quản lý câu hỏi lựa chọn/số/tự luận và flashcard theo hợp đồng được ghi ở [module câu hỏi và flashcard](modules/questions-flashcards.md). Nối câu hỏi đã xuất bản vào luồng giao đề, thêm luyện tập có đáp án giải thích. Tận dụng bộ chấm, snapshot và lưu trữ đã có.
+## Kiểm tra và mở PR
 
-Nghiệm thu bằng câu hỏi và thẻ mới. Tạo, sửa, xem và lưu trữ bằng tài khoản giảng viên. Dữ liệu còn sau reload. Sinh viên chỉ thấy học liệu hợp lệ theo khóa ghi danh. Đề đã giao giữ snapshot câu hỏi khi ngân hàng đổi. Tự luận chuyển chờ chấm tay. Kiểm tra lỗi đáp án, tolerance/rubric, vai trò, và điều khiển lật thẻ bằng bàn phím.
-
-## Đưa thay đổi lên GitHub
-
-Đi theo từng phần việc. Trao đổi trước khi hai PR chạm cùng module tích hợp. Nhánh làm việc thông thường bắt đầu từ main. Nếu cần service nháp, đồng bộ điểm xuất phát với người phụ trách và ghi rõ commit nền trong PR.
-
-1. Clone theo README, chuyển sang main và lấy bản mới bằng git pull --ff-only.
-2. Tạo nhánh bằng git switch -c feat/ten-phan-viec.
-3. Chạy npm test, npm run build và node scripts/verify-dist.mjs. Kiểm thử chức năng mới trong browser rồi ghi kết quả vào PR.
-4. Dùng git status và git diff để kiểm tra, git add tệp thuộc phần việc, git commit -m "feat: mo ta thay doi", rồi git push -u origin feat/ten-phan-viec.
-5. Trên GitHub mở Compare & pull request, chọn base là main hoặc nhánh tích hợp đã thống nhất. Nêu phạm vi, cách tái hiện, kết quả và phần cần review. Chờ người thật review trước khi nhóm hợp nhất.
-
-Quyền ghi cần được cấp theo đúng GitHub username. Dùng tài khoản của chính mình và ghi phần tự làm, tự sửa và AI hỗ trợ theo thực tế.
+1. Cài và chạy theo [README](../README.md). Dùng profile trình duyệt thử nghiệm riêng nếu cần giữ dữ liệu demo đang dùng.
+2. Chạy `npm test`, `npm run build` và `node scripts/verify-dist.mjs`. Kiểm tra luồng mới với dữ liệu vừa tạo trên trình duyệt và ghi kết quả thật vào PR.
+3. Kiểm tra `git status` và diff với nhánh gốc, stage đúng tệp, commit bằng tài khoản của mình và dùng `git push -u origin <nhánh-làm-việc>`.
+4. Chọn đúng base trên GitHub. Ghi commit nền, cách tái hiện, kết quả, bước chưa chạy và thay đổi API dùng chung nếu có. Ghi phần tự làm và phần AI hỗ trợ theo thực tế.
+5. Chờ nhóm review. Chỉ xem xét tích hợp nhánh nháp vào `main` sau khi các luồng mới trên nhánh đó đã được kiểm thử đầu–cuối và Hà duyệt tích hợp.
