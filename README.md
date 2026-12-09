@@ -2,17 +2,36 @@
 
 Nguyên mẫu v0.7 với Physics Studio — Viện khám phá vật lý, phục vụ rà soát bài tập lớn. Các màn giữ trạng thái **CHƯA DUYỆT**. [Bản công khai và dữ liệu demo](docs/publication.md) · [Hồ sơ dự án](docs/README.md) · [Khai báo AI](docs/ai-usage-report.md)
 
-## Chạy và kiểm tra
+## Cài và chạy trên máy mới
 
-Từ thư mục repo, dùng Node.js 20 trở lên.
+Cài Git và Node.js 24 cùng npm. Node.js 24 là phiên bản dùng để kiểm tra bàn giao và chạy CI.
 
-~~~text
+~~~sh
+git clone https://github.com/Noname000-Zero/cse122-physicssim.git
+cd cse122-physicssim
 npm ci
 npm test
-npm run dev
+npm run build
+node scripts/verify-dist.mjs
+npm start
 ~~~
 
-Mở http://127.0.0.1:5180/. Lệnh npm run build tạo 23 HTML và các tài nguyên trong dist. GitHub Pages chạy bản build tĩnh. Tài khoản hư cấu, bài làm và lượt mô phỏng dùng kho LocalStorage của riêng origin/trình duyệt.
+Mở [PhysicsSim trên máy](http://127.0.0.1:5180/). Sau khi sửa nguồn, chạy lại npm run build. Dừng bằng Ctrl+C. Nếu cổng 5180 đang được dùng, đặt biến PHYSICSIM_PORT, chẳng hạn trong PowerShell chạy $env:PHYSICSIM_PORT='5181' trước npm start và mở địa chỉ máy chủ in ra.
+
+Repo dùng LocalStorage và tài khoản hư cấu có thể chọn tại **Đổi vai trò**. Quyền demo và chấm điểm là mô phỏng phía trình duyệt. Dữ liệu không đồng bộ giữa máy, hồ sơ trình duyệt hoặc origin local và GitHub Pages. Dùng browser profile riêng để kiểm thử thay đổi dữ liệu. Không cần tạo .env hoặc cấu hình bí mật.
+
+| Thư mục hoặc tệp | Vai trò |
+| --- | --- |
+| pages/, css/, js/ | HTML, giao diện, engine và nghiệp vụ |
+| assets/ | Ảnh, font và nguồn giấy phép |
+| TaiLieu/ | Inventory, seed demo và ca vật lý tham chiếu cần cho build/test |
+| package.json, package-lock.json, scripts/ | Cài dependency, build và phục vụ |
+| tests/, fixtures/, .github/workflows/ | Kiểm thử, fixture và CI phát hành |
+| docs/, design/ | Hồ sơ, hướng dẫn và bản phác |
+
+Build tạo 23 HTML và tài nguyên trong dist. npm ci tạo node_modules. Hai thư mục này được tái tạo khi thành viên cài đặt.
+
+Xem [trạng thái từng luồng, hai phần việc và quy trình Git/PR](docs/team-onboarding.md), cùng [nghiệm thu v0.7](docs/acceptance-v07.md).
 
 
 ## Viện khám phá vật lý
