@@ -2,9 +2,19 @@
 
 Nguyên mẫu v0.7 với Physics Studio — Viện khám phá vật lý, phục vụ rà soát bài tập lớn. Các màn giữ trạng thái **CHƯA DUYỆT**. [Bản công khai và dữ liệu demo](docs/publication.md) · [Hồ sơ dự án](docs/README.md) · [Khai báo AI](docs/ai-usage-report.md)
 
+## Mốc chốt chức năng 22/12/2026
+
+[Checklist và link cần nộp](docs/submission.md) · [Nội dung PR và triển khai](docs/release-pr.md)
+
+Dùng source.zip của RC d02c828 hoặc checkout nhánh feat/cse122-complete-workflows sau khi xác minh đã push mốc này. Clone mặc định main có thể lấy bản cũ. Giải nén, mở thư mục có package.json, dùng Node 24 và chạy lần lượt npm ci, npm test, npm run build, node scripts/verify-dist.mjs, npm start nếu cổng trống. Bản chạy nền hiện tại ở http://127.0.0.1:5180/ có ID 0.7.0-4f7d7a1fa01e.
+
+Bốn vai trò dùng xác thực demo, không có bảo mật phía server hay gửi email thật. Vai trò theo tab qua sessionStorage, dữ liệu mock trong localStorage theo origin và hồ sơ trình duyệt. Dùng cùng hồ sơ khi đổi vai để xem kết quả. Không nhập dữ liệu nhạy cảm.
+
+Ném xiên 2D/3D cùng chuyển động phẳng. Pha chuẩn bị khoảng 1,1 giây là minh họa, t = 0 lúc thả. Preset người ném cao 1,65 m, ca chuẩn bắt đầu ở 0 m. Có hiển thị 2D dự phòng. FBD kiểm loại và hướng lực, chưa chấm đầy đủ độ lớn. Xem assets/ATTRIBUTION.txt về tài nguyên.
+
 ## Bản bàn giao cuối kỳ · 21/12/2026
 
-Nguồn đang phát triển trên nhánh feat/cse122-complete-workflows. Phiên này hoàn thiện trình tạo preset, soạn/xuất bản bài, ngân hàng câu hỏi/flashcard, ghi danh/duyệt, tiến độ và thống kê từ dữ liệu cục bộ. Bản chạy nền dùng cổng 5180 theo hướng dẫn bên dưới. Xem [báo cáo kiểm tra thực tế, danh sách Figma 23 màn và trình tự demo](docs/acceptance-final.md).
+Nguồn đang phát triển trên nhánh feat/cse122-complete-workflows. Phiên này hoàn thiện trình tạo preset, soạn/xuất bản bài, ngân hàng câu hỏi/flashcard, ghi danh/duyệt, tiến độ và thống kê từ dữ liệu cục bộ. Bản chạy nền dùng cổng 5180 theo hướng dẫn bên dưới. Xem [báo cáo kiểm tra thực tế, kiểm kê 23 trang HTML và trình tự demo](docs/acceptance-final.md).
 
 - Giảng viên: Soạn bài → Thiết kế thí nghiệm → Tạo preset → Kích hoạt → chọn preset trong bài → Xuất bản. Vào Giao bài và chấm → Quản lý câu hỏi và flashcard để tạo học liệu, sau đó quay lại giao đề.
 - Sinh viên: Mở Học bài, chọn bài đã xuất bản, chạy preset, điều chỉnh tham số, lưu kết quả và xem Tiến độ. Luyện tập gồm FBD, flashcard và câu nhanh.

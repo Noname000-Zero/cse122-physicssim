@@ -25,9 +25,9 @@ Ngày 21/12/2026. Nguồn chính là checkout PhysicsSim_Public, nhánh feat/cse
 - Kiểm tra trình duyệt độc lập dùng profile thử, lỗi/reload được mô phỏng bằng store. Kiến trúc frontend mock/localStorage, không có dịch vụ xác thực, gửi email hay đồng bộ giữa máy. Dữ liệu đề cũ thiếu định dạng thì hiển thị thông báo phù hợp. Mức hỗ trợ dưới 50% là quy ước demo.
 - Phần còn cần thực hiện: Figma/Canva chính thức cho từng màn và trạng thái, các xác nhận duyệt, bảng công việc có bằng chứng thật, PR/review và video OBS từng màn đã duyệt, thực hành sửa trực tiếp. Kiểm đa trình duyệt thực tế ngoài Chrome và thiết bị thật chưa chạy. AI nâng cao và mô hình giao thoa sóng nằm ngoài lát cắt hiện hành. Bài luyện nhanh hiện có giải thích và FBD kiểm hướng, chưa có hệ thống phân bước lời giải tổng quát cho mọi dạng bài. Phần công việc của sinh viên khác chỉ ghi khi có bằng chứng.
 
-## Danh sách 23 màn để đưa vào Figma và giảng giải OBS
+## Kiểm kê 23 trang HTML để tham khảo khi thiết kế và demo
 
-Tạo frame desktop/mobile, bố trí topbar theo vai trò và minh họa trạng thái tải/rỗng/lỗi, dữ liệu hợp lệ/vi phạm và trạng thái nghiệp vụ nếu có. Dùng bản phác trong design/ làm đầu vào và đối chiếu với giao diện đang chạy. Tất cả dòng dưới là danh mục minh chứng phải chuẩn bị.
+Tạo frame desktop/mobile, bố trí topbar theo vai trò và minh họa trạng thái tải/rỗng/lỗi, dữ liệu hợp lệ/vi phạm và trạng thái nghiệp vụ nếu có. Dùng bản phác trong design/ làm đầu vào và đối chiếu với giao diện đang chạy. Số frame và OBS theo phạm vi được giảng viên xác nhận. Xem [checklist](submission.md).
 
 | ID | Tệp | Nghiệp vụ đang có và trạng thái cần thể hiện |
 | --- | --- | --- |
