@@ -4,6 +4,14 @@
 
 [Kịch bản OBS](obs-guide.md) · [Chuẩn bị Canva](design-brief.md) · [PR và phát hành](release-pr.md)
 
+## Cập nhật 23/12/2026
+
+[Board theo Git](board.md) · [Luyện OBS S05](obs-s05.md) · [Nội dung Canva S06](canva-s06.md) · [PR #1](https://github.com/Noname000-Zero/cse122-physicssim/pull/1)
+
+Đã chuyển đích PR từ main sang dev tạo tại f7d1bf5. Chưa merge. Xem release-pr.md. Ghi chú sau chuyển từ đầu [hồ sơ phân công cũ](team-onboarding.md), cụm “bên dưới” chỉ kế hoạch trong hồ sơ đó.
+
+**Cập nhật 21/12/2026.** Hà quyết định tự tiếp tục phần việc còn lại trong phiên này với Codex hỗ trợ. Kế hoạch bên dưới ghi lại phương án cộng tác ngày 09/12, xem [bản bàn giao cuối kỳ](acceptance-final.md) để biết trạng thái hiện tại. Việc đóng góp thực tế của từng người căn cứ minh chứng.
+
 ## Mã và bằng chứng trước khi push
 
 RC d02c828c3b839529f4388a0b7f63fa22e8271a95 trên feat/cse122-complete-workflows. Trước khi sửa hồ sơ, cây sạch, origin nhánh này 88a85d5, main f7d1bf5. Chưa thấy dev hoặc PR. Git định danh lịch sử và cây nguồn. scripts/build.mjs ghép version với 12 ký tự đầu SHA-256 tính theo đường dẫn và nội dung tệp web đã chuẩn hóa xuống dòng. Đổi tài liệu có thể đổi commit nhưng giữ nguyên build.
@@ -44,15 +52,15 @@ Bảng dùng mã từ requirement-traceability.csv. Bằng chứng trình duyệ
 
 ## Ba ngày còn lại và link bàn giao
 
-1. Hôm nay Hà hỏi giảng viên ngay về danh sách màn, cách tính đóng góp, Figma AI và video tổng hợp cuối kỳ trên LMS. §19 nêu Figma/Canva trước khi code, chưa thấy bắt buộc Figma AI hoặc một video tổng hợp riêng trong đề đã đọc. Giữ lịch sử thật, ghi ngày cập nhật. Chuẩn bị sitemap, luồng, danh mục, wireframe, mockup desktop và responsive, component, trạng thái tải/rỗng/lỗi. CHƯA DUYỆT là chờ xác nhận. Không lấy 23 HTML làm chỉ tiêu frame hay video. Mở PR theo release-pr.md và lập Trello/Jira/Notion với Backlog → To do → Doing → Review → Done, mỗi task có người thật, hạn, tệp, nhánh, commit, PR và OBS.
+1. Hôm nay Hà hỏi giảng viên ngay về danh sách màn, cách tính đóng góp, Figma AI và video tổng hợp cuối kỳ trên LMS. §19 nêu Figma/Canva trước khi code, chưa thấy bắt buộc Figma AI hoặc một video tổng hợp riêng trong đề đã đọc. Giữ lịch sử thật, ghi ngày cập nhật. Chuẩn bị sitemap, luồng, danh mục, wireframe, mockup desktop và responsive, component, trạng thái tải/rỗng/lỗi. CHƯA DUYỆT là chờ xác nhận. Không lấy 23 HTML làm chỉ tiêu frame hay video. Theo dõi PR #1 theo release-pr.md và lập Trello/Jira/Notion với Backlog → To do → Doing → Review → Done, mỗi task có người thật, hạn, tệp, nhánh, commit, PR và OBS.
 2. Ngày hai mỗi người tự quay một OBS cho mỗi màn được duyệt mình phụ trách, tên SV1-01-screen-name.mp4 theo mã thực. Mặt và giọng, mockup và lý do, HTML/CSS/JS, dữ liệu, luồng đúng/sai, giải thích mô phỏng/FBD nếu có, sửa nhỏ trực tiếp, chạy lại, commit thật gắn task/nhánh GitHub và làm lại thao tác được yêu cầu. Nếu LMS yêu cầu clip chung, quay thêm theo acceptance-final. Hoàn tất khai báo AI và review.
 3. Ngày cuối sau kiểm tra và phê duyệt tích hợp, xác minh Pages, thử link bằng cửa sổ riêng tư, kiểm tra quyền xem, nộp LMS và giữ biên nhận.
 
 |Link|Trạng thái|
 |---|---|
-|https://github.com/Noname000-Zero/cse122-physicssim |Kiểm tra PR nhánh feat/cse122-complete-workflows vào main, chưa merge|
+|https://github.com/Noname000-Zero/cse122-physicssim |PR #1 nhánh feat/cse122-complete-workflows vào dev, chưa merge|
 |https://noname000-zero.github.io/cse122-physicssim/ |Bản cũ, kiểm tra lại build-info.json trước nộp|
-|Commit / PR / board|Chép URL thực sau push, review và tạo board|
+|Commit / PR / board|Xem PR #1 và board.md, còn thiếu URL board dịch vụ và review|
 |Figma hoặc Canva|Đã tìm thấy PDF Canva, cần kiểm tra link chia sẻ, xác nhận yêu cầu AI từ LMS|
 |OBS từng người / video cuối kỳ nếu yêu cầu|Cần link xem và đối chiếu từng task|
 |Báo cáo và khai báo AI|Gắn link tài liệu ở commit cuối, đối chiếu trường bắt buộc trên LMS|
