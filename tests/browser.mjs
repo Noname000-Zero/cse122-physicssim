@@ -36,7 +36,7 @@ try{
   await page.getByLabel('Tiêu đề bài').fill('   ');
   await page.getByLabel('Nội dung và giả thiết').fill('Bỏ qua lực cản của không khí trong phép thử này.');
   await button('Tạo bài nháp').click();
-  await page.getByText('Tiêu đề từ 3 đến 100 ký tự',{exact:false}).waitFor();
+  await page.getByText(/Tiêu đề (từ 3 đến 100|cần 3–100) ký tự/).waitFor();
   await page.getByLabel('Tiêu đề bài').fill(title);
   await mode('error');
   await button('Tạo bài nháp').click();

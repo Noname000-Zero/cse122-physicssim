@@ -134,3 +134,35 @@ input[type=checkbox] { width:1.1rem; height:1.1rem; accent-color:var(--accent); 
 }
 [hidden] { display:none !important; }
 }
+
+/* Preferences stored per demo account. Lab surfaces retain their independent dark palette. */
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --ink:#e7efec;
+  --muted:#b4c9c9;
+  --surface:#172e38;
+  --paper:#10252e;
+  --line:#45616a;
+  --accent:#76dfd3;
+  --orange:#ffc27f;
+}
+html[data-theme="dark"] :is(.record,.mock,.study-shelf,.graph,.metrics div,.fbd-drag [draggable],.lab-side .lab-results,[data-page=admin-dashboard] #content > .panel:first-child) {
+  background:#1b3540;
+  color:var(--ink);
+}
+html[data-theme="dark"] #content th { background:#25434e; }
+html[data-theme="dark"] :is(input:not([type=range],[type=checkbox],[type=radio]),textarea,select,button:not(.primary):not([aria-pressed=true])) {
+  background:#142c37;
+  color:var(--ink);
+  border-color:#63818a;
+}
+html[data-theme="dark"] :is(.primary,button[aria-pressed=true]) { background:#8ce5d8; color:#0b242a; border-color:#8ce5d8; }
+html[data-theme="dark"] :is(.primary,button[aria-pressed=true]):hover { background:#b1f4ea; color:#0b242a; }
+html[data-theme="dark"] .status { background:#233f49; color:#dceee9; }
+html[data-theme="dark"] .status.error { background:#542b26; color:#ffe3d2; }
+html[data-theme="dark"] .status.success { background:#204b3c; color:#d4f7e8; }
+html[data-theme="dark"] :focus-visible { outline-color:#ffc27f; }
+html[data-theme="dark"] .skip { background:#172e38; }
+html[data-reduce-motion="true"] *,html[data-reduce-motion="true"] *::before,html[data-reduce-motion="true"] *::after {
+  animation:none!important;transition:none!important;scroll-behavior:auto!important;
+}

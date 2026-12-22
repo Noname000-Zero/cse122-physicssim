@@ -1,5 +1,7 @@
 # Cộng tác PhysicsSim
 
+**Cập nhật 21/12/2026.** Hà quyết định tự tiếp tục phần việc còn lại trong phiên này với Codex hỗ trợ. Kế hoạch bên dưới ghi lại phương án cộng tác ngày 09/12, xem [bản bàn giao cuối kỳ](acceptance-final.md) để biết trạng thái hiện tại. Việc đóng góp thực tế của từng người căn cứ minh chứng.
+
 ## Quyền và điểm xuất phát
 
 Đối chiếu ngày 09/12/2026 trên repository `Noname000-Zero/cse122-physicssim`. Đã gửi lời mời quyền **Write** cho cả hai tài khoản. GitHub xác nhận `levanduan080506-hue` đã có quyền Write, còn `Chung2007` đang chờ chấp nhận. Người còn chờ có thể clone repo để đọc mã và cần chấp nhận lời mời bằng đúng tài khoản trước khi push.

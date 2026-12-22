@@ -10,7 +10,7 @@ export const projectileFields=[
 ];
 
 export const roomForEngine=engine=>Object.values(labRooms).find(room=>room.engineVersion===engine||
-  (engine==='forces-horizontal-v1'&&room.key==='force'));
+  (engine==='forces-horizontal-v1'&&room.key==='force')||(engine==='ohm-v1'&&room.key==='ohm'));
 
 export function presetFields(engine){
   if(engine==='projectile-v1')return projectileFields;

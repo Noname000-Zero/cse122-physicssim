@@ -244,7 +244,7 @@ export async function topicLaboratory(root,query){
   timeline.oninput=()=>manual(timeline.valueAsNumber);
   play.onclick=()=>{
     if(!motion||!valid)return;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){manual(room.steps);return;}
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.reduceMotion==='true'){manual(room.steps);return;}
     const start=(step===room.steps?0:step)/4;
     motion.reset(room.steps/4,start);
     motion.run();

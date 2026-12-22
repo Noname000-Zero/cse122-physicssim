@@ -24,6 +24,7 @@ const decimal = new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2});
 export const number = value => decimal.format(value);
 export function field(label, input) {
   const wrapper = element('label');
+  if(!input.hasAttribute('aria-label')&&!input.hasAttribute('aria-labelledby'))input.setAttribute('aria-label',label);
   wrapper.append(element('span',label),input);
   return wrapper;
 }

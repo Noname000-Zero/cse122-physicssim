@@ -201,7 +201,7 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
     }, {empty:[]}),
     adminSummary: () => store.read(db => {
       requireRole(db,'admin');
-      return { users:db.users.length, courses:db.courses.length, runs:db.simulationRuns.length };
+      return { users:db.users.length, courses:db.courses.length, runs:db.simulationRuns.length, activePresets:db.simulations.filter(row=>row.status==='active').length };
     }),
     // Reserved for the two member-owned services. Mutations must be synchronous and validate all inputs.
     queryAs: (role, select, options) => store.read(db => select(db, requireRole(db,role)), options),

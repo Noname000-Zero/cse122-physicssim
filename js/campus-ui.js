@@ -1,4 +1,5 @@
 import { api, roleNames } from './api.js';
+import { orderedLessons } from './campus-service.js';
 import { action, block, button, element, field, link, notice, status } from './ui.js';
 import { editor, mutation, recordList, searchable, selectOf } from './editor-ui.js';
 
@@ -135,7 +136,7 @@ export async function adminUsersPage(root,query,identity){
 }
 
 export async function adminCurriculumPage(root){
-  let {courses,chapters}=await api.adminCurriculum();
+  let {courses,chapters,lessons}=await api.adminCurriculum();
   const list=element('div','',{class:'list'}), result=notice();
   const courseFilter=selectOf([['','Mọi khóa']]);
   const courseStatus=selectOf([['','Mọi trạng thái'],['active','Hoạt động'],['archived','Lưu trữ']]);
@@ -156,7 +157,7 @@ export async function adminCurriculumPage(root){
   const newCourse=button('Tạo khóa mới'),newChapter=button('Tạo chương mới');
   newCourse.onclick=()=>pickCourse(null);newChapter.onclick=()=>pickChapter(null);
   async function reload(){
-    ({courses,chapters}=await api.adminCurriculum());
+    ({courses,chapters,lessons}=await api.adminCurriculum());
     filters();draw();
   }
   function fillOptions(select,items){
@@ -196,6 +197,16 @@ export async function adminCurriculumPage(root){
         },result,'Đã đổi trạng thái chương.');
         archive.disabled=archived;actions.append(archive);
         group.append(element('p',(restore?'':String(ch.order)+'. ')+ch.title+' · '+labels[ch.status]),actions);
+        const ordered=orderedLessons(lessons.filter(item=>item.chapterId===ch.id&&item.status!=='archived'));
+        for(const [position,lesson] of ordered.entries()){
+          const bar=element('div','',{class:'actions'});
+          bar.append(element('span',(position+1)+'. '+lesson.title+' · '+lesson.status));
+          for(const [offset,direction] of [[-1,'Lên'],[1,'Xuống']]){
+            const move=mutation(direction+' bài '+lesson.title,async()=>{await api.moveLesson(lesson.id,offset);await reload();},result,'Đã đổi thứ tự bài học.');
+            move.disabled=archived||restore||!ordered[position+offset];bar.append(move);
+          }
+          group.append(bar);
+        }
         card.append(group);
       }
       return card;

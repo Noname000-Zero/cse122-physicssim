@@ -5,6 +5,9 @@ const roles=['student','teacher','admin'];
 const states=['pending','active','rejected','inactive'];
 const themes=['system','light','dark'];
 const defaults={theme:'system',reducedMotion:false};
+export function orderedLessons(rows){
+  return [...rows].reverse().sort((a,b)=>(a.order??Number.MAX_SAFE_INTEGER)-(b.order??Number.MAX_SAFE_INTEGER));
+}
 const configDefaults={registrationOpen:true,autoEnroll:true,registrationMessage:''};
 
 function emailAddress(input){
@@ -120,7 +123,7 @@ export function campusService(store,account,requireRole){
       }
       return row;
     }),
-    adminCurriculum:()=>read('admin',db=>({courses:db.courses,chapters:db.chapters}),{courses:[],chapters:[]}),
+    adminCurriculum:()=>read('admin',db=>({courses:db.courses,chapters:db.chapters,lessons:db.lessons}),{courses:[],chapters:[],lessons:[]}),
     saveCourse:(input,id)=>write('admin',db=>{
       const title=cleanText(input.title,'Tên khóa',3,100);
       const semester=cleanText(input.semester,'Học kỳ',2,40);
@@ -149,6 +152,16 @@ export function campusService(store,account,requireRole){
       if(![-1,1].includes(direction)||row.status!=='active')reject('Điều chỉnh chương đang hoạt động.');
       const peers=db.chapters.filter(ch=>ch.courseId===row.courseId&&ch.status==='active').sort((a,b)=>a.order-b.order);
       const at=peers.indexOf(row), next=peers[at+direction];
+      if(!next)return row;
+      [peers[at],peers[at+direction]]=[next,row];
+      peers.forEach((item,index)=>updateRow(item,{order:index+1}));
+      return row;
+    }),
+    moveLesson:(id,direction)=>write('admin',db=>{
+      const row=findRow(db.lessons,id,'bài học');
+      if(![-1,1].includes(direction)||row.status==='archived'||!db.chapters.some(ch=>ch.id===row.chapterId&&ch.status==='active'))reject('Chọn bài và chương đang hoạt động.');
+      const peers=orderedLessons(db.lessons.filter(item=>item.chapterId===row.chapterId&&item.status!=='archived'));
+      const at=peers.indexOf(row),next=peers[at+direction];
       if(!next)return row;
       [peers[at],peers[at+direction]]=[next,row];
       peers.forEach((item,index)=>updateRow(item,{order:index+1}));

@@ -2,7 +2,8 @@ import { adminCurriculumPage, adminUsersPage, applyPreferences, dashboardSetting
   profilePage, recoveryPage, registerPage, settingsPage } from './campus-ui.js';
 import { api, roleNames } from './api.js';
 import { element, button, link, block, field, notice, status, action, table } from './ui.js';
-import { publisher, lessons, runs } from './learning.js';
+import { lessons, runs } from './learning.js';
+import { lessonEditor, presetEditor } from './authoring-ui.js';
 import { topicLaboratory } from './rooms-ui.js';
 import { simulation } from './simulation.js';
 import { studioHome, studioDemo } from './studio.js';
@@ -65,12 +66,16 @@ const handlers = {
   register:registerPage,'forgot-password':recoveryPage,profile:profilePage,settings:settingsPage,notifications:notificationsPage,
   courses:target=>instituteCatalog(target,identity.role),
   'sim-library':target=>instituteCatalog(target,identity.role,true),
-  'lesson-editor':publisher,'lesson-view':lessons,
+  'lesson-editor':lessonEditor,'sim-editor':presetEditor,'lesson-view':lessons,
   simulation:(target,query)=>query.has('lab')||query.has('labRun')?topicLaboratory(target,query):simulation(target,query),practice,
   'exam-taking':(target,query)=>takeExam(target,query,identity.id),
   'my-progress':async target=>{
     const shelf=await studyShelf(api,{includeEmpty:true});
     target.append(shelf);
+    const chapters=await api.chapterProgress();
+    target.append(block('Tiến độ đọc bài theo chương',chapters.length?
+      table(['Chương','Đã học','Tổng số bài'],chapters.map(row=>[row.title,row.complete,row.total])):
+      element('p','Chưa có chương trong khóa đã ghi danh.',{class:'status empty'})));
     const history=await runs(target,false), scores=await studentResults(target);
     return history===false && scores===false ? false : undefined;
   },
@@ -80,7 +85,7 @@ const handlers = {
   },
   'admin-dashboard':async target=>{
     const summary=await api.adminSummary();
-    target.append(block('Dữ liệu trong kho local',table(['Tài khoản','Khóa học','Lượt mô phỏng'],[[summary.users,summary.courses,summary.runs]])));
+    target.append(block('Dữ liệu trong kho local',table(['Tài khoản','Khóa học','Lượt mô phỏng','Preset hoạt động'],[[summary.users,summary.courses,summary.runs,summary.activePresets]])));
     await assessmentStats(target,true);
     await dashboardSettings(target);
   },

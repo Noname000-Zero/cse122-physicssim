@@ -131,3 +131,24 @@ export function examStats(db,exams) {
       averagePercent:official.length?roundScore(official.reduce((sum,row)=>sum+row.score/row.maxScore*100,0)/official.length):null}];
   });
 }
+
+export function teacherInsights(db,user){
+  const classes=teacherClasses(db,user);
+  const exams=db.exams.filter(row=>classes.some(group=>group.id===row.classId&&group.courseId===row.courseId));
+  const attempts=db.submissions.filter(row=>row.status==='released'&&row.assessmentVersion===1&&exams.some(exam=>exam.id===row.examId));
+  const questions=new Map(), learners=new Map();
+  for(const row of attempts){
+    const exam=exams.find(item=>item.id===row.examId), group=classes.find(item=>item.id===exam.classId);
+    const learnerKey=group.id+'|'+row.studentId;
+    const learner=learners.get(learnerKey)??{name:db.users.find(item=>item.id===row.studentId)?.name??row.studentId,group:group.title,sum:0,count:0};
+    if(Number.isFinite(row.score)&&row.maxScore>0){learner.sum+=row.score/row.maxScore;learner.count++;learners.set(learnerKey,learner);}
+    for(const question of row.questionSnapshot){
+      const mark=row.marks.find(item=>item.id===question.id);
+      if(!Number.isFinite(mark?.ratio))continue;
+      const key=question.id+'|'+question.prompt;
+      const item=questions.get(key)??{prompt:question.prompt,difficulty:question.difficulty??'—',sum:0,count:0};
+      item.sum+=mark.ratio;item.count++;questions.set(key,item);
+    }
+  }
+  return {questions:[...questions.values()],learners:[...learners.values()].filter(row=>row.count&&row.sum/row.count<.5)};
+}

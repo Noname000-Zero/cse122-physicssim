@@ -27,11 +27,17 @@ function inputGroup(letter='',bounds={}){
   const prefix=letter?letter+' · ':'';
   const speedRange=element('input','',{type:'range',min:sMin,max:sMax,step:'any'});
   const angleRange=element('input','',{type:'range',min:aMin,max:aMax,step:'any'});
-  const fields=[[speed,speedRange],[angle,angleRange]];
+  const [heightMin,heightMax]=bounds.initialHeight??[0,20], [gMin,gMax]=bounds.g??[1,20];
+  const height=numeric({min:heightMin,max:heightMax}), gravity=numeric({min:gMin,max:gMax});
+  const heightRange=element('input','',{type:'range',min:heightMin,max:heightMax,step:'any'});
+  const gravityRange=element('input','',{type:'range',min:gMin,max:gMax,step:'any'});
+  const fields=[[speed,speedRange],[angle,angleRange],[height,heightRange],[gravity,gravityRange]];
   group.append(field(prefix+'Vận tốc ban đầu (m/s)',speed),field(prefix+'Góc ném (°)',angle),
-    field(prefix+'Thanh trượt vận tốc',speedRange),field(prefix+'Thanh trượt góc',angleRange));
-  return {group,speed,angle,fields,set(p){speed.value=speedRange.value=p.speed;angle.value=angleRange.value=p.angleDeg;},
-    get(base){return {...base,speed:speed.valueAsNumber,angleDeg:angle.valueAsNumber};}};
+    field(prefix+'Thanh trượt vận tốc',speedRange),field(prefix+'Thanh trượt góc',angleRange),
+    field(prefix+'Độ cao ban đầu (m)',height),field(prefix+'Thanh trượt độ cao',heightRange),
+    field(prefix+'Gia tốc trọng trường (m/s²)',gravity),field(prefix+'Thanh trượt gia tốc',gravityRange));
+  return {group,speed,angle,fields,set(p){speed.value=speedRange.value=p.speed;angle.value=angleRange.value=p.angleDeg;height.value=heightRange.value=p.initialHeight;gravity.value=gravityRange.value=p.g;},
+    get(base){return {...base,speed:speed.valueAsNumber,angleDeg:angle.valueAsNumber,initialHeight:height.valueAsNumber,g:gravity.valueAsNumber};}};
 }
 function liveTable(runs){
   const grid=table(['Lượt',...valueFields.map(([,label])=>label),'Trạng thái'],
@@ -325,6 +331,9 @@ export async function simulation(root,params) {
       const inputs=replay?(record.experiments??[record]).map(row=>({params:row.paramsSnapshot,engineVersion:row.engineVersion??engineVersion})):
         [{params:a.get(baseA)},...(compare?[{params:b.get(baseB)}]:[])];
       inputs.forEach(({params})=>enforcePresetBounds(preset,params));
+      if(!hasThrower(scenePreset,inputs[0].params))scenePreset=null;
+      baseA={...inputs[0].params};
+      if(inputs[1])baseB={...inputs[1].params};
       lab=laboratory(inputs);
       xy=plot(lab);yt=plot(lab,true);live=liveTable(lab.runs);
       stage2.replaceChildren(xy.chart);stageTime.replaceChildren(yt.chart);liveBox.replaceChildren(live.grid);
@@ -366,7 +375,13 @@ export async function simulation(root,params) {
       lab=null;currentPoints=[];closeScene();
       for(const region of [stage2,stageTime,liveBox,keyBox,compareBox,marks])region.replaceChildren();
       summary.textContent='';metrics.hidden=true;values.forEach(node=>{node.textContent='—';});status(phaseLabel,'');
+      const messages={
+        VALIDATION_HEIGHT:'Nhập độ cao ban đầu từ 0 đến 20 m.',
+        VALIDATION_GRAVITY_POSITIVE:'Nhập gia tốc trọng trường từ 1 đến 20 m/s².',
+        VALIDATION:error.message
+      };
       status(invalid,replay?'Không thể phát lại snapshot. '+error.message:
+        messages[error.code] ??
         'Nhập vận tốc từ 0 đến 50 m/s và góc từ 0 đến 90° (không để trống).','error');
       setControls();
     }

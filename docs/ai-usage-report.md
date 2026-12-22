@@ -43,3 +43,7 @@ Codex khảo sát bản v0.5 bằng Chrome, chụp ảnh cùng kích thước tr
 ## Đợt v0.7 · 27/11/2026
 
 Codex đối chiếu đề, kiểm kê từng phòng, viết mô hình Newton có ma sát nghỉ, bọc engine Ohm, nối engine quang/nhiệt và dựng renderer dùng chung. Codex viết ca kiểm biên và ghi minh chứng Chrome bằng các thao tác thực. Minh chứng sinh viên, OBS và xác nhận giảng viên vẫn cần thực hiện riêng. Xem [nghiệm thu v0.7](acceptance-v07.md).
+
+## Phiên hoàn thiện cuối kỳ · 21/12/2026
+
+Hà quyết định tự tiếp tục các phần còn thiếu. Codex khảo sát nhánh hiện hành, triển khai module giao diện preset/bài học, ngân hàng câu hỏi và flashcard, cập nhật học liệu, tham số ném xiên, danh mục và thống kê; viết test, chạy Chrome/Node và cập nhật tài liệu. Xem [báo cáo cuối kỳ](acceptance-final.md). Phần tự giải thích, sửa trực tiếp, Figma/Canva, OBS, review và đóng góp của người thật còn cần minh chứng thực tế.
