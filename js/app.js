@@ -1,6 +1,9 @@
+import { adminCurriculumPage, adminUsersPage, applyPreferences, dashboardSettings, notificationsPage,
+  profilePage, recoveryPage, registerPage, settingsPage } from './campus-ui.js';
 import { api, roleNames } from './api.js';
 import { element, button, link, block, field, notice, status, action, table } from './ui.js';
-import { publisher, lessons, runs } from './learning.js';
+import { lessons, runs } from './learning.js';
+import { lessonEditor, presetEditor } from './authoring-ui.js';
 import { topicLaboratory } from './rooms-ui.js';
 import { simulation } from './simulation.js';
 import { studioHome, studioDemo } from './studio.js';
@@ -11,6 +14,7 @@ import { practice } from './practice.js';
 import { teacherExams, studentResults, assessmentStats } from './exam-ui.js';
 import { takeExam } from './exam-taking.js';
 const identity = await api.currentUser();
+applyPreferences(identity.preferences);
 const params = new URLSearchParams(location.search);
 const page = document.body.dataset.page;
 const root = document.querySelector('#content');
@@ -55,18 +59,23 @@ async function login(target){
   });
   target.append(block('Chọn tài khoản hư cấu',element('p','Phiên vai trò chỉ lưu trong tab hiện tại. Đổi vai trò để kiểm chứng cùng kho kết quả local.'),
     field('Tài khoản demo',select),element('div','',{class:'actions'}),result));
-  target.querySelector('.actions').append(sign,guest,recovery);
+  target.querySelector('.actions').append(sign,guest,recovery,link('Đăng ký demo','./register.html'),link('Khôi phục demo','./forgot-password.html'));
 }
 const handlers = {
   index:target=>studioHome(target,identity.role), login,
+  register:registerPage,'forgot-password':recoveryPage,profile:profilePage,settings:settingsPage,notifications:notificationsPage,
   courses:target=>instituteCatalog(target,identity.role),
   'sim-library':target=>instituteCatalog(target,identity.role,true),
-  'lesson-editor':publisher,'lesson-view':lessons,
+  'lesson-editor':lessonEditor,'sim-editor':presetEditor,'lesson-view':lessons,
   simulation:(target,query)=>query.has('lab')||query.has('labRun')?topicLaboratory(target,query):simulation(target,query),practice,
   'exam-taking':(target,query)=>takeExam(target,query,identity.id),
   'my-progress':async target=>{
     const shelf=await studyShelf(api,{includeEmpty:true});
     target.append(shelf);
+    const chapters=await api.chapterProgress();
+    target.append(block('Tiến độ đọc bài theo chương',chapters.length?
+      table(['Chương','Đã học','Tổng số bài'],chapters.map(row=>[row.title,row.complete,row.total])):
+      element('p','Chưa có chương trong khóa đã ghi danh.',{class:'status empty'})));
     const history=await runs(target,false), scores=await studentResults(target);
     return history===false && scores===false ? false : undefined;
   },
@@ -76,16 +85,18 @@ const handlers = {
   },
   'admin-dashboard':async target=>{
     const summary=await api.adminSummary();
-    target.append(block('Dữ liệu trong kho local',table(['Tài khoản','Khóa học','Lượt mô phỏng'],[[summary.users,summary.courses,summary.runs]])));
+    target.append(block('Dữ liệu trong kho local',table(['Tài khoản','Khóa học','Lượt mô phỏng','Preset hoạt động'],[[summary.users,summary.courses,summary.runs,summary.activePresets]])));
     await assessmentStats(target,true);
+    await dashboardSettings(target);
   },
   'assignment-manager':teacherExams,
-  'admin-topics':target=>target.append(block('Quản lý chương · điểm tích hợp',
-    element('p','Phần CRUD và sắp xếp chương do Thành viên phụ 2 thực hiện. Danh sách học đã dùng cùng kho chương.',{'data-member-module':'chapters'}))),
+  'admin-topics':adminCurriculumPage,
+  'admin-users':(target,query)=>adminUsersPage(target,query,identity),
   '403':target=>target.append(block('Sai vai trò demo',link('Đổi vai trò','./login.html',true))),
   '404':target=>target.append(block('Không tìm thấy tài nguyên',link('Về trang chủ','./index.html',true)))
 };
-if(roles[page] && identity.role!==roles[page] && !(page==='simulation' && studioDemo(params))){
+if((['profile','settings','notifications'].includes(page)&&!identity.id)
+  ||(roles[page] && identity.role!==roles[page] && !(page==='simulation' && studioDemo(params)))){
   location.replace('./403.html');
 }else{
   if(identity.storageError)root.before(element('p',identity.storageError,{class:'status error'}));

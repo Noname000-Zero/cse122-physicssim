@@ -6,4 +6,4 @@
 - Nhóm: [Phân công](team-assignment.md), [backlog](backlog.csv), [checklist OBS](obs-checklist.md), [sổ minh chứng](evidence-register.csv), [khai báo AI](ai-usage-report.md).
 - Nghiệm thu: [Kế hoạch](test-plan.md), [kiểm thử](test-cases.csv), [truy vết](requirement-traceability.csv).
 
-Cổng hiện tại: nguyên mẫu local v0.4 dùng để nhóm rà soát. Tất cả màn vẫn CHUA_DUYET. Xem [hướng dẫn chạy](../README.md), [checklist triển khai](implementation-checklist.md) và [nghiệm thu và bảng 23 màn v0.4](acceptance-v04.md).
+Bản local cuối kỳ nằm trên nhánh feat/cse122-complete-workflows. Các màn vẫn CHUA_DUYET. Xem [báo cáo cuối kỳ và danh mục 23 màn](acceptance-final.md), [hướng dẫn chạy](../README.md) và [hồ sơ nghiệm thu v0.4](acceptance-v04.md) để đối chiếu lịch sử.

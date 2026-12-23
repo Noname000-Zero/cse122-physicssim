@@ -1,3 +1,5 @@
+import { authoringService, enforcePresetBounds, lessonPreset } from './authoring-model.js';
+import { campusService } from './campus-service.js';
 import { labRooms, roomFrame, roomInputs } from './rooms.js';
 import { studyService } from './study.js';
 import { hasThrower } from './thrower.js';
@@ -54,6 +56,8 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
     return db.lessons.filter(row=>isReviewableLesson(row) && chapters.some(ch=>ch.id===row.chapterId));
   }
   return {
+    ...campusService(store,account,requireRole),
+    ...authoringService(store,requireRole,teacherChapters,teacherLesson,getStudentLesson,accessibleLessons),
     ...studyService(store,account,requireRole,accessibleLessons),
     getMode,
     setMode(value) { if (modes.includes(value)) session.setItem(MODE_KEY,value); },
@@ -78,65 +82,39 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
     },
     publicCourses: () => store.read(db => db.courses.filter(row => row.status === 'active'), {empty:[]}),
     sampleSimulations: () => store.read(db => db.simulations.filter(row => row.publicSample && row.status === 'active'), {empty:[]}),
-    publisher: () => store.read(db => {
-      const user = requireRole(db,'teacher');
-      const chapters = teacherChapters(db,user.id);
-      return { chapters, lessons:db.lessons.filter(row => row.authorId === user.id && chapters.some(ch => ch.id === row.chapterId)) };
-    }, {empty:{ chapters:[], lessons:[] }}),
-    createLesson: input => store.write(db => {
-      const user = requireRole(db,'teacher');
-      const title = input.title.trim(), body = input.body.trim();
-      if (title.length < 3 || title.length > 100 || body.length < 10 || body.length > 3000)
-        throw new AppError('VALIDATION','Tiêu đề từ 3 đến 100 ký tự, nội dung từ 10 đến 3.000 ký tự sau khi bỏ khoảng trắng.');
-      if (!teacherChapters(db,user.id).some(row => row.id === input.chapterId))
-        throw new AppError('VALIDATION','Chọn chương đang hoạt động thuộc lớp bạn phụ trách.');
-      const row = { id:crypto.randomUUID(), chapterId:input.chapterId, title, content:{overview:body},
-        simulationIds:[projectilePreset], sourceRefs:[], objectives:['Đọc và thử thay đổi góc hoặc vận tốc.'],
-        authorId:user.id, publicSample:false, status:'draft', createdAt:new Date().toISOString() };
-      db.lessons.push(row);
-      return row;
-    }),
-    publishLesson: id => store.write(db => {
-      const row = teacherLesson(db,id);
-      if (row.status !== 'draft' || !row.simulationIds.includes(projectilePreset))
-        throw new AppError('CONFLICT','Chỉ xuất bản bài nháp có preset ném xiên.');
-      row.status = 'published';
-      row.updatedAt = new Date().toISOString();
-      return row;
-    }),
     studentDirectory: () => store.read(db => {
       const user = requireRole(db,'student'), chapters = studentChapters(db,user.id);
       const items = accessibleLessons(db,user);
       return { chapters, lessons:items };
     }, {empty:{chapters:[], lessons:[]}}),
-    studentLesson: id => store.read(db => getStudentLesson(db,id)),
-    simulationForLesson: id => store.read(db => {
-      const lesson = getStudentLesson(db,id);
-      const sim = db.simulations.find(row => row.id === projectilePreset && row.status === 'active');
-      if (!sim || !lesson.simulationIds.includes(sim.id))
-        throw new AppError('NOT_FOUND','Bài này chưa có mô phỏng ném xiên trong bản nguyên mẫu.');
+    studentLesson:id=>store.read(db=>{
+      const lesson=getStudentLesson(db,id);
+      const presets=db.simulations.filter(row=>row.status==='active'&&lesson.simulationIds.includes(row.id));
+      return {...lesson,presets};
+    }),
+    simulationForLesson:(id,presetId)=>store.read(db=>{
+      const sim=lessonPreset(db,getStudentLesson(db,id),'projectile-v1',presetId);
+      if(!sim)throw new AppError('NOT_FOUND','Không tìm thấy mô phỏng ném xiên đang hoạt động của bài này.');
       return sim;
     }),
-    labForLesson: (key,id) => store.read(db=>{
-      const lesson=getStudentLesson(db,id);
-      const room=Object.hasOwn(labRooms,key)?labRooms[key]:null;
-      if(!room || !lesson.simulationIds.includes(room.simulationId)
-        || !db.simulations.some(row=>row.id===room.simulationId && row.status==='active'))
-        throw new AppError('NOT_FOUND','Phòng thí nghiệm không thuộc bài học đã chọn.');
-      return room.key;
+    labForLesson:(key,id,presetId)=>store.read(db=>{
+      const sim=lessonPreset(db,getStudentLesson(db,id),key,presetId);
+      if(!sim)throw new AppError('NOT_FOUND','Phòng thí nghiệm không thuộc bài học đã chọn.');
+      return sim;
     }),
     saveLabRun: (key,lessonId,input) => store.write(db=>{
       const user=requireRole(db,'student');
       const lesson=getStudentLesson(db,lessonId);
       const room=Object.hasOwn(labRooms,key)?labRooms[key]:null;
-      if(!room || !lesson.simulationIds.includes(room.simulationId)
-        || !db.simulations.some(row=>row.id===room.simulationId && row.status==='active'))
-        throw new AppError('NOT_FOUND','Phòng thí nghiệm không thuộc bài học đang hoạt động.');
+      const sim=lessonPreset(db,lesson,key,input?.presetId);
+      if(!room||!sim)throw new AppError('NOT_FOUND','Phòng thí nghiệm không thuộc bài học đang hoạt động.');
       if(![input?.prediction,input?.reflection].every(text=>typeof text==='string' && text.length<=1000))
         throw new AppError('VALIDATION','Dự đoán và kết luận tối đa 1.000 ký tự mỗi ô.');
       const paramsSnapshot=roomInputs(room,input.params);
+      enforcePresetBounds(sim,paramsSnapshot);
+      if(key==='heat')roomFrame(room,paramsSnapshot,room.steps);
       const result=roomFrame(room,paramsSnapshot,input.step);
-      const row={id:crypto.randomUUID(),studentId:user.id,lessonId,simulationId:room.simulationId,
+      const row={id:crypto.randomUUID(),studentId:user.id,lessonId,simulationId:sim.id,
         labKey:key,engineVersion:room.engineVersion,paramsSnapshot,result,step:input.step,
         prediction:input.prediction.trim(),reflection:input.reflection.trim(),status:'completed',createdAt:new Date().toISOString()};
       db.simulationRuns.push(row);
@@ -149,11 +127,11 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
         throw new AppError('REPLAY_UNAVAILABLE','Phiên bản engine của lượt này chưa được hỗ trợ.');
       return row;
     }),
-    saveRun: (lessonId, runId, input, {prediction="",reflection="",scene=null}={}) => store.write(db => {
+    saveRun: (lessonId, runId, input, {prediction="",reflection="",scene=null,presetId=null}={}) => store.write(db => {
       const user = requireRole(db,'student');
       const lesson = getStudentLesson(db,lessonId);
-      const sim = db.simulations.find(row => row.id === projectilePreset && row.status === 'active');
-      if (!sim || !lesson.simulationIds.includes(sim.id)) throw new AppError('CONFLICT','Preset không còn hoạt động.');
+      const sim=lessonPreset(db,lesson,'projectile-v1',presetId);
+      if (!sim) throw new AppError('CONFLICT','Preset không còn hoạt động.');
       const previous = db.simulationRuns.find(row => row.id === runId);
       if (previous) {
         if (previous.studentId === user.id && previous.lessonId === lessonId) return previous;
@@ -162,6 +140,7 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
       if(![prediction,reflection].every(text=>typeof text==='string'&&text.length<=1000)
         || (scene!==null && !hasThrower(scene,input)))
         throw new AppError('VALIDATION','Ghi chú tối đa 1.000 ký tự và cảnh phải khớp độ cao thả.');
+      enforcePresetBounds(sim,input);
       const generated = snapshot(input,sim.engine);
       const row = {id:runId, studentId:user.id, lessonId, simulationId:sim.id, ...generated, prediction, reflection, scene,
         units:{range:'m',maxHeight:'m',timeOfFlight:'s'}, status:'completed', createdAt:new Date().toISOString()};
@@ -191,10 +170,11 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
         throw new AppError('REPLAY_UNAVAILABLE','Phiên so sánh chưa đủ snapshot để phát lại. Dữ liệu đã lưu vẫn được giữ.');
       return row;
     }),
-    saveComparison: (lessonId,id,inputs,prediction,reflection) => store.write(db => {
+    saveComparison: (lessonId,id,inputs,prediction,reflection,presetId) => store.write(db => {
       const user=requireRole(db,'student');
       const lesson=getStudentLesson(db,lessonId);
-      if(!lesson.simulationIds.includes(projectilePreset) || !db.simulations.some(sim=>sim.id===projectilePreset&&sim.status==='active') ||
+      const sim=lessonPreset(db,lesson,'projectile-v1',presetId);
+      if(!sim ||
         !Array.isArray(inputs) || inputs.length!==2 || ![prediction,reflection].every(text=>typeof text==='string'&&text.length<=1000))
         throw new AppError('VALIDATION','Phiên so sánh cần hai lượt ném xiên hợp lệ; ghi chú tối đa 1.000 ký tự mỗi ô.');
       db.comparisons ??= [];
@@ -203,7 +183,8 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
         if(previous.studentId===user.id && previous.lessonId===lessonId)return previous;
         throw new AppError('CONFLICT','Mã phiên so sánh đã được sử dụng.');
       }
-      const row={id,lessonId, studentId:user.id, experiments:inputs.map(input=>snapshot(input)),
+      inputs.forEach(input=>enforcePresetBounds(sim,input));
+      const row={id,lessonId,simulationId:sim.id,studentId:user.id, experiments:inputs.map(input=>snapshot(input)),
         prediction:prediction.trim(), reflection:reflection.trim(), createdAt:new Date().toISOString()};
       db.comparisons.push(row);
       return row;
@@ -220,7 +201,7 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
     }, {empty:[]}),
     adminSummary: () => store.read(db => {
       requireRole(db,'admin');
-      return { users:db.users.length, courses:db.courses.length, runs:db.simulationRuns.length };
+      return { users:db.users.length, courses:db.courses.length, runs:db.simulationRuns.length, activePresets:db.simulations.filter(row=>row.status==='active').length };
     }),
     // Reserved for the two member-owned services. Mutations must be synchronous and validate all inputs.
     queryAs: (role, select, options) => store.read(db => select(db, requireRole(db,role)), options),

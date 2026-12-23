@@ -1,6 +1,7 @@
 import { api } from './api.js';
+import { manageQuestions } from './member-modules/questions-ui.js';
 import { createExamService } from './exam-service.js';
-import { policies } from './exam-model.js';
+import { policies, teacherInsights } from './exam-model.js';
 import { element, block, field, button, link, notice, status, action, number, table } from './ui.js';
 
 export const exams=createExamService(api);
@@ -11,6 +12,7 @@ export const reasonText={timeout:'Tự nộp khi hết giờ.',closed:'Tự nộ
 export const scoreText=(value,max)=>number(value)+' / '+number(max);
 
 export async function teacherExams(root,params) {
+  if(params.get('tab')==='questions')return manageQuestions(root);
   const selected=params.get('exam');
   if (selected) return renderGradebook(root,selected);
   const data=await exams.teacherDirectory();
@@ -147,9 +149,8 @@ export async function teacherExams(root,params) {
   renderList();
 }
 
-function memberSlot() {
-  return block('Quản lý câu hỏi · điểm tích hợp',
-    element('p','Danh mục chọn câu dùng nguồn chung. Tạo, sửa và lưu trữ câu hỏi/flashcard thuộc phần việc của Thành viên phụ 1.',{'data-member-module':'questions'}));
+function memberSlot(){
+  return block('Ngân hàng học liệu',link('Quản lý câu hỏi và flashcard','./assignment-manager.html?tab=questions',true));
 }
 
 export function checkLabel(label,control) {
@@ -281,5 +282,11 @@ export async function assessmentStats(root,isAdmin) {
         row.averagePercent===null?'—':number(row.averagePercent)+'%'])));
   }
   root.append(panel);
+  if(!isAdmin){
+    const detail=await api.queryAs('teacher',teacherInsights,{empty:{questions:[],learners:[]}});
+    root.append(block('Độ khó theo kết quả đã công bố',detail.questions.length?table(['Câu hỏi','Mức độ đặt','Lượt đã chấm','Tỷ lệ điểm'],detail.questions.map(row=>[row.prompt,row.difficulty,row.count,number(100*row.sum/row.count)+'%'])):element('p','Chưa có kết quả công bố.')),
+      block('Sinh viên cần hỗ trợ',element('p','Ngưỡng demo: trung bình dưới 50% điểm đã công bố.'),detail.learners.length?table(['Lớp','Sinh viên','Số lượt','Trung bình'],detail.learners.map(row=>[row.group,row.name,row.count,number(100*row.sum/row.count)+'%'])):element('p','Chưa có sinh viên thuộc ngưỡng này trong dữ liệu đã công bố.')));
+  }
+
   return rows.length>0;
 }
