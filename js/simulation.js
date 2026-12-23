@@ -1,3 +1,4 @@
+import { enforcePresetBounds } from './authoring-model.js';
 import { disclosure, downloadReport, labGuide } from './lab-tools.js';
 import { favoriteControl, visitStudy } from './study.js';
 import { api } from './api.js';
@@ -18,18 +19,25 @@ function picker(entries,label){
   for(const [value,text] of entries)node.append(element('option',text,{value}));
   return node;
 }
-function inputGroup(letter=''){
+function inputGroup(letter='',bounds={}){
   const group=element('fieldset','',{class:'lab-params'});
   group.append(element('legend',letter?'Thí nghiệm '+letter:'Tham số'));
-  const speed=numeric({min:'0',max:'50'}), angle=numeric({min:'0',max:'90'});
+  const [sMin,sMax]=bounds.speed??[0,50], [aMin,aMax]=bounds.angleDeg??[0,90];
+  const speed=numeric({min:sMin,max:sMax}), angle=numeric({min:aMin,max:aMax});
   const prefix=letter?letter+' · ':'';
-  const speedRange=element('input','',{type:'range',min:'0',max:'50',step:'0.1'});
-  const angleRange=element('input','',{type:'range',min:'0',max:'90',step:'0.1'});
-  const fields=[[speed,speedRange],[angle,angleRange]];
+  const speedRange=element('input','',{type:'range',min:sMin,max:sMax,step:'any'});
+  const angleRange=element('input','',{type:'range',min:aMin,max:aMax,step:'any'});
+  const [heightMin,heightMax]=bounds.initialHeight??[0,20], [gMin,gMax]=bounds.g??[1,20];
+  const height=numeric({min:heightMin,max:heightMax}), gravity=numeric({min:gMin,max:gMax});
+  const heightRange=element('input','',{type:'range',min:heightMin,max:heightMax,step:'any'});
+  const gravityRange=element('input','',{type:'range',min:gMin,max:gMax,step:'any'});
+  const fields=[[speed,speedRange],[angle,angleRange],[height,heightRange],[gravity,gravityRange]];
   group.append(field(prefix+'Vận tốc ban đầu (m/s)',speed),field(prefix+'Góc ném (°)',angle),
-    field(prefix+'Thanh trượt vận tốc',speedRange),field(prefix+'Thanh trượt góc',angleRange));
-  return {group,speed,angle,fields,set(p){speed.value=speedRange.value=p.speed;angle.value=angleRange.value=p.angleDeg;},
-    get(base){return {...base,speed:speed.valueAsNumber,angleDeg:angle.valueAsNumber};}};
+    field(prefix+'Thanh trượt vận tốc',speedRange),field(prefix+'Thanh trượt góc',angleRange),
+    field(prefix+'Độ cao ban đầu (m)',height),field(prefix+'Thanh trượt độ cao',heightRange),
+    field(prefix+'Gia tốc trọng trường (m/s²)',gravity),field(prefix+'Thanh trượt gia tốc',gravityRange));
+  return {group,speed,angle,fields,set(p){speed.value=speedRange.value=p.speed;angle.value=angleRange.value=p.angleDeg;height.value=heightRange.value=p.initialHeight;gravity.value=gravityRange.value=p.g;},
+    get(base){return {...base,speed:speed.valueAsNumber,angleDeg:angle.valueAsNumber,initialHeight:height.valueAsNumber,g:gravity.valueAsNumber};}};
 }
 function liveTable(runs){
   const grid=table(['Lượt',...valueFields.map(([,label])=>label),'Trạng thái'],
@@ -81,17 +89,20 @@ export async function simulation(root,params) {
     return;
   }
   const reading=publicDemo?null:api.studySummary().catch(error=>({error}));
-  const preset=replay?null:publicDemo?await publicProjectile():await api.simulationForLesson(lessonId);
+  const requested=params.get('preset');
+  const preset=replay?null:publicDemo?(requested?await api.publicPreset(requested):await publicProjectile()):await api.simulationForLesson(lessonId,requested);
+  if(preset&&preset.engine!=='projectile-v1')throw new Error('Preset này không dùng engine ném xiên.');
+  const custom=Boolean(preset?.authorId);
   if(!replay && !preset) {
     root.append(block('Thí nghiệm mẫu',element('p','Chưa có thí nghiệm ném xiên mẫu.')));
     return;
   }
   let compare=Boolean(storedPair), baseA=record?.paramsSnapshot??record?.experiments?.[0]?.paramsSnapshot??preset?.params;
   const initialAngle=Number(params.get('angle'));
-  if(!replay && params.has('angle') && Number.isFinite(initialAngle) && initialAngle>=0 && initialAngle<=90)
+  if(!replay && !custom && params.has('angle') && Number.isFinite(initialAngle) && initialAngle>=0 && initialAngle<=90)
     baseA={...baseA,angleDeg:initialAngle};
-  let baseB=record?.experiments?.[1]?.paramsSnapshot??{...baseA,angleDeg:60};
-  const a=inputGroup(),b=inputGroup('B');
+  let baseB=record?.experiments?.[1]?.paramsSnapshot??{...baseA,angleDeg:custom?baseA.angleDeg:60};
+  const a=inputGroup('',preset?.bounds),b=inputGroup('B',preset?.bounds);
   a.set(baseA);b.set(baseB);
   const comparison=element('input','',{type:'checkbox'});
   comparison.checked=compare;
@@ -102,7 +113,7 @@ export async function simulation(root,params) {
   const throwerOption=field('Hiện nhân vật',displayThrower);
   const presetQuestion=element('p','',{class:'lab-preset-question'});
   const presets=element('div','',{class:'actions lab-presets'});
-  presets.append(thrower,standard,template);
+  presets.append(...(custom?[standard]:[thrower,standard,template]));
   let scenePreset=hasThrower(record?.scene,baseA)?throwerPreset.id:null;
   const sceneStart=()=>!compare && hasThrower(scenePreset,baseA)?throwerPreset.lead:0;
   const phaseNote=notice(), rulerNote=element('p','',{class:'lab-assumption'});
@@ -215,7 +226,8 @@ export async function simulation(root,params) {
   side.append(setup,result);
   workspace.append(analysis);
   const title=root.closest('main').querySelector('h1');
-  title.textContent='Ném xiên';
+  title.textContent=custom?preset.title:'Ném xiên';
+  if(custom)setup.prepend(element('p',preset.goal+' '+preset.assumption,{class:'lab-assumption'}));
   const jump=element('nav','',{class:'lab-jump','aria-label':'Trong phòng thí nghiệm'});
   for(const [label,href] of [['Điều khiển','#lab-timeline'],['Đồ thị và số liệu','#phan-tich'],['Sổ tay','#so-tay']]) {
     jump.append(element('a',label,{href}));
@@ -318,6 +330,10 @@ export async function simulation(root,params) {
     try{
       const inputs=replay?(record.experiments??[record]).map(row=>({params:row.paramsSnapshot,engineVersion:row.engineVersion??engineVersion})):
         [{params:a.get(baseA)},...(compare?[{params:b.get(baseB)}]:[])];
+      inputs.forEach(({params})=>enforcePresetBounds(preset,params));
+      if(!hasThrower(scenePreset,inputs[0].params))scenePreset=null;
+      baseA={...inputs[0].params};
+      if(inputs[1])baseB={...inputs[1].params};
       lab=laboratory(inputs);
       xy=plot(lab);yt=plot(lab,true);live=liveTable(lab.runs);
       stage2.replaceChildren(xy.chart);stageTime.replaceChildren(yt.chart);liveBox.replaceChildren(live.grid);
@@ -359,7 +375,13 @@ export async function simulation(root,params) {
       lab=null;currentPoints=[];closeScene();
       for(const region of [stage2,stageTime,liveBox,keyBox,compareBox,marks])region.replaceChildren();
       summary.textContent='';metrics.hidden=true;values.forEach(node=>{node.textContent='—';});status(phaseLabel,'');
+      const messages={
+        VALIDATION_HEIGHT:'Nhập độ cao ban đầu từ 0 đến 20 m.',
+        VALIDATION_GRAVITY_POSITIVE:'Nhập gia tốc trọng trường từ 1 đến 20 m/s².',
+        VALIDATION:error.message
+      };
       status(invalid,replay?'Không thể phát lại snapshot. '+error.message:
+        messages[error.code] ??
         'Nhập vận tốc từ 0 đến 50 m/s và góc từ 0 đến 90° (không để trống).','error');
       setControls();
     }
@@ -404,15 +426,15 @@ export async function simulation(root,params) {
   save.onclick=()=>void action(save,feedback,async()=>{
     saving=true;setControls();
     try{
-      if(compare)await api.saveComparison(lessonId,runId,lab.runs.map(r=>r.params),prediction.value,reflection.value);
-      else await api.saveRun(lessonId,runId,lab.runs[0].params,{prediction:prediction.value,reflection:reflection.value,scene:scenePreset});
+      if(compare)await api.saveComparison(lessonId,runId,lab.runs.map(r=>r.params),prediction.value,reflection.value,preset?.id);
+      else await api.saveRun(lessonId,runId,lab.runs[0].params,{prediction:prediction.value,reflection:reflection.value,scene:scenePreset,presetId:preset?.id});
       saved=true;
       status(feedback,compare?'Đã lưu phiên so sánh cùng dự đoán và nhận xét.':'Đã lưu kết quả. Giảng viên của lớp có thể xem lượt này.','success');
     }finally{saving=false;}
   }).finally(setControls);
   window.addEventListener('pagehide',()=>{clock.pause();view='2d';closeScene();});
-  if(entry==='thrower' && !replay)thrower.click();
-  else if(entry==='ab' && !replay)template.click();
+  if(entry==='thrower' && !replay && !custom)thrower.click();
+  else if(entry==='ab' && !replay && !custom)template.click();
   else prepare();
   if(entry==='3d')void setView('3d');
   if(entry==='timeline')requestAnimationFrame(()=>track.focus());

@@ -123,7 +123,7 @@ export async function studioHome(root,role) {
   launch.onclick=()=>{
     if (clock.phase==='running') {clock.pause();return;}
     clock.reset(lab.extent.time);
-    if (reduced.matches)clock.seek(lab.extent.time);
+    if (reduced.matches||document.documentElement.dataset.reduceMotion==='true')clock.seek(lab.extent.time);
     else clock.run();
   };
   window.addEventListener('pagehide',()=>clock.pause());

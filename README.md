@@ -2,6 +2,25 @@
 
 Nguyên mẫu v0.7 với Physics Studio — Viện khám phá vật lý, phục vụ rà soát bài tập lớn. Các màn giữ trạng thái **CHƯA DUYỆT**. [Bản công khai và dữ liệu demo](docs/publication.md) · [Hồ sơ dự án](docs/README.md) · [Khai báo AI](docs/ai-usage-report.md)
 
+## Mốc chốt chức năng 22/12/2026
+
+[Checklist và link cần nộp](docs/submission.md) · [Nội dung PR và triển khai](docs/release-pr.md)
+
+Dùng source.zip của RC d02c828 hoặc checkout nhánh feat/cse122-complete-workflows sau khi xác minh đã push mốc này. Clone mặc định main có thể lấy bản cũ. Giải nén, mở thư mục có package.json, dùng Node 24 và chạy lần lượt npm ci, npm test, npm run build, node scripts/verify-dist.mjs, npm start nếu cổng trống. Bản chạy nền hiện tại ở http://127.0.0.1:5180/ có ID 0.7.0-4f7d7a1fa01e.
+
+Bốn vai trò dùng xác thực demo, không có bảo mật phía server hay gửi email thật. Vai trò theo tab qua sessionStorage, dữ liệu mock trong localStorage theo origin và hồ sơ trình duyệt. Dùng cùng hồ sơ khi đổi vai để xem kết quả. Không nhập dữ liệu nhạy cảm.
+
+Ném xiên 2D/3D cùng chuyển động phẳng. Pha chuẩn bị khoảng 1,1 giây là minh họa, t = 0 lúc thả. Preset người ném cao 1,65 m, ca chuẩn bắt đầu ở 0 m. Có hiển thị 2D dự phòng. FBD kiểm loại và hướng lực, chưa chấm đầy đủ độ lớn. Xem assets/ATTRIBUTION.txt về tài nguyên.
+
+## Bản bàn giao cuối kỳ · 21/12/2026
+
+Nguồn đang phát triển trên nhánh feat/cse122-complete-workflows. Phiên này hoàn thiện trình tạo preset, soạn/xuất bản bài, ngân hàng câu hỏi/flashcard, ghi danh/duyệt, tiến độ và thống kê từ dữ liệu cục bộ. Bản chạy nền dùng cổng 5180 theo hướng dẫn bên dưới. Xem [báo cáo kiểm tra thực tế, kiểm kê 23 trang HTML và trình tự demo](docs/acceptance-final.md).
+
+- Giảng viên: Soạn bài → Thiết kế thí nghiệm → Tạo preset → Kích hoạt → chọn preset trong bài → Xuất bản. Vào Giao bài và chấm → Quản lý câu hỏi và flashcard để tạo học liệu, sau đó quay lại giao đề.
+- Sinh viên: Mở Học bài, chọn bài đã xuất bản, chạy preset, điều chỉnh tham số, lưu kết quả và xem Tiến độ. Luyện tập gồm FBD, flashcard và câu nhanh.
+- Quản trị viên: duyệt tài khoản demo, khóa và chương, sắp xếp chương/bài, xem thống kê và cấu hình đăng ký.
+- Bộ dữ liệu mock được lưu tại localStorage theo origin. Tài khoản là dữ liệu hư cấu, không có đăng nhập bằng mật khẩu hoặc gửi email thật. Dữ liệu giữa các trình duyệt/máy là độc lập.
+
 ## Cài và chạy trên máy mới
 
 Cài Git và Node.js 24 cùng npm. Node.js 24 là phiên bản dùng để kiểm tra bàn giao và chạy CI.
@@ -95,11 +114,11 @@ Chuyển 2D/3D giữ nguyên thời gian, đầu vào và số liệu. Đổi th
 
 ## Hạ tầng và phạm vi
 
-- pages/ có 23 tệp theo inventory, dist/ chứa 23 HTML đầu ra. Màn ngoài lát cắt còn ở dạng khung có ghi trạng thái. Các luồng demo gồm kiểm tra/chấm/công bố, xuất bản học liệu ném xiên và lưu lượt, cùng FBD một tình huống.
+- pages/ có 23 tệp theo inventory, dist/ có 23 HTML. Nghiệp vụ và mức kiểm thử từng màn ở báo cáo cuối kỳ.
 - js/api.js và js/store.js là lớp đọc/ghi chung. Quyền vai trò là mô phỏng phía client. engine thuần js/physics.js, đồng hồ js/clock.js, điều phối trạng thái ở js/simulation.js, dữ liệu theo t trong js/projectile-lab.js, đồ thị SVG ở js/projectile-plot.js và góc nhìn Three.js ở js/projectile-3d.js.
 - TaiLieu/ và design/ là đề/nguồn và bộ phác v0.1. Build sao chép db.json sang dist/data để làm seed; ghi dữ liệu thực hành chỉ vào kho của trình duyệt.
-- Thành viên phụ 1 và 2 triển khai module theo [phân công](docs/team-assignment.md), [câu hỏi và flashcard](docs/modules/questions-flashcards.md), [quản lý chương](docs/modules/chapters.md). Chưa có CRUD thay mặt hai thành viên.
-- js/exam-service.js dùng chung exams/submissions và hợp đồng câu hỏi hiện có. js/exam-model.js giữ quy tắc chấm và thống kê. Màn S07/S08/S11/S12/S15 dùng cùng nguồn. Còn cần các CRUD, bộ lọc và mô hình bổ sung được liệt kê trong bảng 23 màn của báo cáo.
+- Các đề xuất phân công cũ được lưu tại docs/team-onboarding.md. Phiên cuối kỳ tiếp tục theo quyết định của Hà, xem báo cáo hiện hành và khai báo AI.
+- js/exam-service.js dùng chung exams/submissions và hợp đồng câu hỏi hiện có. js/exam-model.js giữ quy tắc chấm và thống kê. Màn S07/S08/S11/S12/S15 dùng cùng nguồn. Mức kiểm chứng hiện tại xem báo cáo cuối kỳ.
 - Figma/Canva chính thức, quyết định duyệt, PR và OBS của người thật vẫn chờ nhóm. [Bộ phác](design/index.html) và [hướng dẫn nhập](design/README.md) hỗ trợ bước này.
 
 ## Kiểm thử
@@ -111,3 +130,24 @@ npm.cmd test
 
 Để chạy test Chrome, dùng Playwright đã có hoặc cài trong môi trường kiểm thử riêng, đặt PLAYWRIGHT_MODULE trỏ đến module đó và CHROME_PATH đến Chrome nếu dùng Chrome hệ thống. Giữ server local đang chạy rồi dùng npm.cmd run test:browser, npm.cmd run test:browser:v03, npm.cmd run test:browser:v04 và npm.cmd run test:browser:studio. Có thể đặt PHYSICSIM_URL nếu đổi cổng. Mỗi lần chạy mở browser context cô lập và ghi kết quả trong .test-results/. [Báo cáo nghiệm thu](docs/acceptance-v04.md) ghi những gì đã chạy và phần còn thiếu.
 
+
+### Kiểm thử cuối kỳ trên Chrome
+
+Nếu chưa có Playwright, cài vào thư mục tạm riêng và đặt đường dẫn Chrome trên máy. Ví dụ PowerShell:
+
+~~~powershell
+$toolsDir = Join-Path $env:TEMP 'physicssim-browser-tools'
+npm.cmd install --prefix $toolsDir playwright@1.66.0
+$env:PLAYWRIGHT_MODULE = Join-Path $toolsDir 'node_modules/playwright'
+$env:CHROME_PATH = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+$env:PHYSICSIM_URL = 'http://127.0.0.1:5180/'
+node tests/final-browser.mjs
+node tests/final-campus.mjs
+node tests/browser.mjs
+node tests/browser-v03.mjs
+node tests/browser-v04.mjs
+node tests/browser-thrower.mjs
+node tests/browser-rooms.mjs
+~~~
+
+Các bộ kiểm thử dùng browser context cô lập. Xem .test-results/ để đối chiếu log và ảnh. Dùng đúng URL server được mở và Chrome đã cài đặt trên máy của mình.

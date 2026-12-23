@@ -1,10 +1,11 @@
 import { labBySimulation, roomUrl } from './rooms.js';
+import { roomForEngine } from './authoring-model.js';
 import { api } from './api.js';
 import { experiment } from './projectile-lab.js';
 import { svg } from './projectile-plot.js';
 import { historyEntry, lessonTrial, portraitFigure } from './history.js';
 import { studyShelf } from './study.js';
-import { button, element, link, notice, number, status } from './ui.js';
+import { button, element, field, link, notice, number, status, action } from './ui.js';
 
 export const topics=[
   {key:'co-hoc',title:'Cơ học',chapter:'ch-1',lesson:'l1',sim:'sim-projectile',formula:'x = v₀ cos θ · t',
@@ -146,7 +147,7 @@ export async function instituteHome(root,role) {
 }
 
 export async function instituteCatalog(root,role, laboratory=false) {
-  const rows=laboratory?await api.sampleSimulations():await api.publicCourses();
+  const rows=laboratory?await api.sampleSimulations():await api.courseCatalog();
   if(!rows.length)return false;
   root.classList.add('institute-catalog');
   const meta=element('p',laboratory?'Mỗi khu có một câu hỏi để thử ngay.':rows.map(row=>row.title+' · '+row.semester).join(' · '),{class:'catalog-description'});
@@ -175,6 +176,40 @@ export async function instituteCatalog(root,role, laboratory=false) {
     }
     article.append(figure,heading);
     root.append(article);
+  }
+  if(laboratory){
+    const custom=rows.filter(row=>row.authorId);
+    if(custom.length){
+      const panel=element('section','',{class:'panel stack'});
+      panel.append(element('h2','Preset công khai do giảng viên tạo'));
+      for(const row of custom){
+        const room=roomForEngine(row.engine);
+        const base=room?'./simulation.html?demo=1&lab='+room.key:'./simulation.html?demo=1';
+        panel.append(link(row.title,base+'&preset='+encodeURIComponent(row.id)));
+      }
+      root.append(panel);
+    }
+  }else{
+    const panel=element('section','',{class:'panel stack'});
+    panel.append(element('h2','Danh sách khóa học'));
+    const semester=element('select');
+    semester.append(element('option','Mọi học kỳ',{value:''}),...[...new Set(rows.map(row=>row.semester))].map(value=>element('option',value,{value})));
+    panel.append(field('Lọc học kỳ',semester));
+    const entries=[];
+    semester.onchange=()=>{for(const [row,card] of entries)card.hidden=Boolean(semester.value&&row.semester!==semester.value);};
+    for(const row of rows){
+      const card=element('article','',{class:'record stack'});
+      card.append(element('h3',row.title),element('p',row.description),element('p','Đề cương: '+(row.syllabus??row.description)),element('p',row.chapters.join(' · ')));
+      if(role==='student'&&row.enrolled)card.append(link('Học bài','./lesson-view.html'));
+      else if(role==='student'&&row.autoEnroll){
+        const join=button('Ghi danh '+row.title), result=notice();
+        join.onclick=()=>void action(join,result,async()=>{await api.enroll(row.id);location.reload();});
+        card.append(join,result);
+      }else if(role==='guest')card.append(link('Đăng ký học','./register.html?course='+encodeURIComponent(row.id)));
+      else if(role==='student')card.append(element('p','Ghi danh trực tiếp đang tắt.'));
+      entries.push([row,card]);panel.append(card);
+    }
+    root.append(panel);
   }
   if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 }

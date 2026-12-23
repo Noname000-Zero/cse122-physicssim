@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {writeFile} from 'node:fs/promises';
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright');
+const origin='http://127.0.0.1:5180/';
+const prefix='cse122-physicssim/';
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH});
+const page=await browser.newPage({viewport:{width:375,height:900}});
+const checks=[], errors=[];
+page.setDefaultTimeout(8000);
+page.on('pageerror',error=>errors.push(error.message));
+page.on('response',res=>{if(res.url().startsWith(origin)&&res.status()>=400)errors.push(res.status()+' '+res.url());});
+await page.route(origin+prefix+'**',async route=>{
+  const url=route.request().url();
+  const response=await route.fetch({url:origin+url.slice((origin+prefix).length)});
+  await route.fulfill({response});
+});
+const go=async path=>{await page.goto(origin+prefix+path);await page.waitForFunction(()=>document.querySelector('#content')?.childElementCount>0&&document.querySelector('#page-status')?.textContent!=='Đang tải…');};
+const button=name=>page.getByRole('button',{name,exact:true});
+const pass=text=>{checks.push(text);console.log('PASS '+text);};
+try{
+  for(const path of ['index.html','courses.html','sim-library.html','register.html','forgot-password.html','login.html','403.html','404.html']){
+    await go(path);assert.ok(page.url().startsWith(origin+prefix));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),path);
+  }
+  await go('simulation.html?demo=1&view=thrower');await page.getByRole('button',{name:'2D',exact:true}).waitFor();
+  await button('2D').click();
+  pass('Subdirectory mount: guest/shared routes plus simulation, CSS, JS and seed');
+  await go('register.html');
+  await page.getByLabel('Tên hiển thị').fill('Sinh viên kiểm thử mới');
+  await page.getByLabel('Email demo').fill('test-final@example.invalid');
+  await page.getByLabel('Khóa muốn học').selectOption({index:1});
+  await button('Gửi đăng ký').click();await page.getByText('Đã tạo yêu cầu ở trạng thái Chờ duyệt.').waitFor();
+  await go('login.html');await page.getByLabel('Tài khoản demo').selectOption('u-admin');
+  await Promise.all([page.waitForURL('**/admin-dashboard.html'),button('Vào vai trò').click()]);
+  await go('admin-topics.html');
+  const lessonMove=button('Lên bài Ném xiên không lực cản');
+  await lessonMove.click();
+  await page.getByText('Đã đổi thứ tự bài học.',{exact:true}).waitFor();
+  await go('admin-dashboard.html');await page.getByRole('columnheader',{name:'Preset hoạt động'}).waitFor();
+  await go('admin-users.html');
+  await button('Duyệt Sinh viên kiểm thử mới').click();
+  await button('Vô hiệu hóa Sinh viên kiểm thử mới').waitFor();
+  await go('login.html');
+  await page.getByLabel('Tài khoản demo').selectOption({label:'Sinh viên · Sinh viên kiểm thử mới'});
+  await Promise.all([page.waitForURL('**/lesson-view.html'),button('Vào vai trò').click()]);
+  await page.locator('.lesson-catalog').first().waitFor();
+  await go('notifications.html');await page.getByText(/Bạn đã ghi danh khóa/).first().waitFor();
+  pass('Đăng ký mới, duyệt, ghi danh, xem học liệu và thông báo');
+  await go('courses.html');
+  await page.getByLabel('Lọc học kỳ').selectOption({index:1});
+  await go('settings.html');
+  const background=await page.locator('html').evaluate(node=>getComputedStyle(node).backgroundColor);
+  await page.getByLabel('Giao diện',{exact:true}).selectOption('dark');
+  await page.getByLabel('Giảm chuyển động').check();
+  await button('Lưu cài đặt').click();
+  await page.getByText('Đã lưu cài đặt cho tài khoản này.').waitFor();
+  await page.reload();
+  await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark'&&document.documentElement.dataset.reduceMotion==='true');
+  assert.notEqual(await page.locator('html').evaluate(node=>getComputedStyle(node).backgroundColor),background);
+  pass('Giao diện tối và tùy chọn giảm chuyển động còn sau reload');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  assert.ok(page.url().includes(prefix));
+  await go('login.html');await page.getByLabel('Tài khoản demo').selectOption('u-t1');
+  await Promise.all([page.waitForURL('**/lesson-editor.html'),button('Vào vai trò').click()]);
+  await go('class-stats.html');
+  await page.getByRole('heading',{name:'Độ khó theo kết quả đã công bố'}).waitFor();
+  await page.getByRole('heading',{name:'Sinh viên cần hỗ trợ'}).waitFor();
+  pass('Lọc học kỳ, đổi thứ tự bài học, dashboard preset và thống kê câu hỏi');
+  assert.deepEqual(errors,[]);
+}finally{
+  await writeFile(new URL('../.test-results/final-campus.json',import.meta.url),JSON.stringify({checks,errors},null,2));
+  await browser.close();
+}

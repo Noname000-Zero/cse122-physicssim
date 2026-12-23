@@ -76,7 +76,8 @@ export function mountShell(page,identity) {
   const role=document.querySelector('#identity');
   role.textContent=identity.name;
   role.title=identity.name+' · Vai trò demo';
-  const entries=[...common,...(roleLinks[identity.role] ?? [])];
+  const entries=[...common,...(roleLinks[identity.role] ?? []),
+    ...(identity.id?[['Hồ sơ','profile'],['Cài đặt','settings'],['Thông báo','notifications']]:[])];
   for(const [label,name] of entries) {
     const item=link(label,'./'+name+'.html');
     if(page===name || (page==='simulation' && name==='sim-library')) item.setAttribute('aria-current','page');

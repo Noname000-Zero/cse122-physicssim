@@ -1,3 +1,4 @@
+import { practiceBank } from './member-modules/questions-ui.js';
 import { forceStateNames, labRooms, roomFrame } from './rooms.js';
 import { evaluate } from './physics.js';
 import { element, field, button, notice, status, block, number, link } from './ui.js';
@@ -30,7 +31,7 @@ function drawVectors(stage, choices, labels) {
   }
   stage.replaceChildren(chart);
 }
-export function practice(root,query) {
+export async function practice(root,query) {
   let forceFrame=null;
   if(query?.get('lab')==='force'){
     try{
@@ -106,8 +107,6 @@ export function practice(root,query) {
   const scenario=forceFrame
     ? forceStateNames[forceFrame.state]+' tại '+number(forceFrame.time)+' s. Lực kéo '+number(forceFrame.pull)+' N, trọng lực '+number(forceFrame.weight)+' N. Chọn loại lực và hướng dựa vào bước mô phỏng.'
     : 'Vật 2 kg đang trượt sang phải trên mặt phẳng ngang. Lực kéo 10 N sang phải, hệ số ma sát trượt 0,2, g = 9,8 m/s².';
-  root.append(element('p',scenario),
-    workspace,block('Điểm tích hợp flashcard',
-      element('p','Thành viên phụ 1 tự triển khai quản lý flashcard và gắn phần ôn tập vào màn này.',{'data-member-module':'flashcards'})));
+  root.append(element('p',scenario),workspace);
+  await practiceBank(root);
 }
-

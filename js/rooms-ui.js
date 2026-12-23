@@ -1,3 +1,4 @@
+import { roomForEngine } from './authoring-model.js';
 import { createClock } from './clock.js';
 import { api } from './api.js';
 import { labRooms, roomFrame, roomInputs, forceStateNames, fbdUrl } from './rooms.js';
@@ -21,10 +22,20 @@ function message(error){
 export async function topicLaboratory(root,query){
   const recordId=query.get('labRun');
   const replay=recordId?await api.labRunForReplay(recordId):null;
-  const room=Object.hasOwn(labRooms,replay?.labKey??query.get('lab'))?labRooms[replay?.labKey??query.get('lab')]:null;
-  if(!room){root.append(block('Không tìm thấy phòng',link('Về thư viện','./sim-library.html',true)));return;}
+  const key=replay?.labKey??query.get('lab');
+  const base=Object.hasOwn(labRooms,key)?labRooms[key]:null;
+  if(!base){root.append(block('Không tìm thấy phòng',link('Về thư viện','./sim-library.html',true)));return;}
   const lessonId=replay?.lessonId??query.get('lesson');
-  if(lessonId&&!replay)await api.labForLesson(room.key,lessonId);
+  const requested=query.get('preset');
+  const preset=replay?null:lessonId?await api.labForLesson(key,lessonId,requested):requested?await api.publicPreset(requested):null;
+  if(preset&&roomForEngine(preset.engine)?.key!==key)throw new Error('Preset không thuộc phòng này.');
+  const tuned=Boolean(preset?.authorId);
+  const room=tuned?{...base,title:preset.title,goal:preset.goal,assumption:preset.assumption,
+    fields:base.fields.map(field=>{
+      const [name,label,initial,min,max,step]=field;
+      const range=preset.bounds?.[name];
+      return [name,label,preset.params[name],range?.[0]??min,range?.[1]??max,step];
+    })}:base;
   const editable=!replay;
   const saveAllowed=Boolean(lessonId)&&editable;
   const defaultInputs=roomInputs(room,replay?.paramsSnapshot);
@@ -233,7 +244,7 @@ export async function topicLaboratory(root,query){
   timeline.oninput=()=>manual(timeline.valueAsNumber);
   play.onclick=()=>{
     if(!motion||!valid)return;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){manual(room.steps);return;}
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.reduceMotion==='true'){manual(room.steps);return;}
     const start=(step===room.steps?0:step)/4;
     motion.reset(room.steps/4,start);
     motion.run();
@@ -245,7 +256,7 @@ export async function topicLaboratory(root,query){
   save.onclick=()=>void action(save,savedNotice,async()=>{
     saving=true;
     try{
-      const row=await api.saveLabRun(room.key,lessonId,{params,step,prediction:prediction.value,reflection:conclusion.value});
+      const row=await api.saveLabRun(room.key,lessonId,{params,step,prediction:prediction.value,reflection:conclusion.value,presetId:preset?.id});
       saved=true;
       status(savedNotice,'Đã lưu lượt vào Tiến độ.','success');
       savedNotice.append(document.createTextNode(' '),link('Phát lại lượt','./simulation.html?labRun='+encodeURIComponent(row.id)));
