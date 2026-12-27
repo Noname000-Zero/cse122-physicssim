@@ -18,6 +18,10 @@
     "test:browser:institute": "node tests/browser-institute.mjs"
   },
   "dependencies": {
+    "msw": "2.12.7",
     "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2"
   }
 }

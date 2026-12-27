@@ -1,8 +1,9 @@
+import {build} from 'esbuild';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, cp, readdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { isAbsolute, sep } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 const source = new URL('../', import.meta.url);
 const buildDirectory = process.env.PHYSICSIM_BUILD_DIR;
 if (buildDirectory) assert.ok(isAbsolute(buildDirectory), 'PHYSICSIM_BUILD_DIR must be absolute');
@@ -22,6 +23,8 @@ await mkdir(to('vendor/'), { recursive: true });
 for (const name of ['three.module.js','three.core.js']) await cp(from('node_modules/three/build/'+name),to('vendor/'+name));
 await cp(from('node_modules/three/examples/jsm/controls/OrbitControls.js'),to('vendor/OrbitControls.js'));
 await cp(from('node_modules/three/LICENSE'),to('vendor/LICENSE-three.txt'));
+await build({entryPoints:[fileURLToPath(from('js/mock-worker-entry.js'))],outfile:fileURLToPath(to('vendor/mock-worker.js')),bundle:true,format:'esm',platform:'browser',target:'es2022'});
+await cp(from('node_modules/msw/lib/mockServiceWorker.js'),to('mockServiceWorker.js'));
 await cp(from('TaiLieu/03_DuLieu/db.json'), to('data/db.json'));
 for (const filename of filenames) {
   const html = await readFile(to(filename), 'utf8');
