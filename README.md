@@ -1,5 +1,7 @@
 # PhysicsSim · CSE122
 
+Mở trực tiếp bản nộp tại https://noname000-zero.github.io/cse122-physicssim/. ZIP chỉ là bản dự phòng. [Mock API MSW và cách demo](docs/mock-api.md).
+
 Nguyên mẫu v0.7 với Physics Studio — Viện khám phá vật lý, phục vụ rà soát bài tập lớn. Các màn giữ trạng thái **CHƯA DUYỆT**. [Bản công khai và dữ liệu demo](docs/publication.md) · [Hồ sơ dự án](docs/README.md) · [Khai báo AI](docs/ai-usage-report.md)
 
 ## Mốc chốt chức năng 22/12/2026
