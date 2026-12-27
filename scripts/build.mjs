@@ -25,6 +25,13 @@ await cp(from('node_modules/three/examples/jsm/controls/OrbitControls.js'),to('v
 await cp(from('node_modules/three/LICENSE'),to('vendor/LICENSE-three.txt'));
 await build({entryPoints:[fileURLToPath(from('js/mock-worker-entry.js'))],outfile:fileURLToPath(to('vendor/mock-worker.js')),bundle:true,format:'esm',platform:'browser',target:'es2022'});
 await cp(from('node_modules/msw/lib/mockServiceWorker.js'),to('mockServiceWorker.js'));
+const workerBundle = to('vendor/mock-worker.js');
+const bundledWorker = await readFile(workerBundle,'utf8');
+// MSW 2.12.7 updates an already-active registration without catching rejection.
+// An update failure does not invalidate that worker. Retain it and report the failure.
+assert.ok(bundledWorker.includes('existingRegistration.update();'),'Review MSW update recovery after dependency changes');
+await writeFile(workerBundle,bundledWorker.replace('existingRegistration.update();',
+  'await existingRegistration.update().catch(error => console.warn("[MSW] Worker update failed; retaining the registered worker.", error));'));
 await cp(from('TaiLieu/03_DuLieu/db.json'), to('data/db.json'));
 for (const filename of filenames) {
   const html = await readFile(to(filename), 'utf8');
