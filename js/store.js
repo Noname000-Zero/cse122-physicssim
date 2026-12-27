@@ -28,7 +28,7 @@ export function validateDb(db) {
   }
   return db;
 }
-export function createStore({ storage, loadSeed, wait, mode = () => 'normal', lock = fn => fn() }) {
+export function createStore({ storage, loadSeed, wait, mode = () => 'normal', lock = fn => fn(), remote }) {
   let seedPromise;
   function seed() {
     seedPromise ??= Promise.resolve().then(loadSeed).then(validateDb).catch(error => {
@@ -37,7 +37,8 @@ export function createStore({ storage, loadSeed, wait, mode = () => 'normal', lo
     });
     return seedPromise;
   }
-  async function snapshot() {
+  async function snapshot(selected = 'normal') {
+    if(remote)return validateDb(await remote.read(selected));
     await seed();
     try {
       const raw = storage.getItem(STORE_KEY);
@@ -49,10 +50,11 @@ export function createStore({ storage, loadSeed, wait, mode = () => 'normal', lo
   async function latency() {
     const selected = mode();
     await wait(selected === 'slow' ? 1700 : 220);
-    if (selected === 'error') throw new AppError('NETWORK_MOCK', 'Đang mô phỏng lỗi. Chọn Bình thường rồi thử lại.');
+    if (!remote && selected === 'error') throw new AppError('NETWORK_MOCK', 'Đang mô phỏng lỗi. Chọn Bình thường rồi thử lại.');
     return selected;
   }
-  function persist(db) {
+  async function persist(db) {
+    if(remote){await remote.write(validateDb(db));return;}
     try { storage.setItem(STORE_KEY, JSON.stringify(validateDb(db))); }
     catch { throw new AppError('STORAGE_ERROR', 'Không ghi được kho demo. Kiểm tra quyền hoặc dung lượng trình duyệt.'); }
   }
@@ -60,21 +62,21 @@ export function createStore({ storage, loadSeed, wait, mode = () => 'normal', lo
     snapshot,
     async read(select, { empty } = {}) {
       const selected = await latency();
-      const db = await snapshot();
+      const db = await snapshot(mode());
       return selected === 'empty' && empty !== undefined ? structuredClone(empty) : select(db);
     },
     async write(update) {
       if (await latency() === 'empty') throw new AppError('CONFLICT', 'Chế độ Rỗng chỉ dùng để thử màn đọc. Chọn Bình thường để ghi.');
       return lock(async () => {
-        const db = await snapshot();
+        const db = await snapshot(mode());
         const result = update(db);
-        persist(db);
+        await persist(db);
         return result;
       });
     },
     async reset(confirmed) {
       if (confirmed !== true) return false;
-      return lock(async () => { persist(await seed()); return true; });
+      return lock(async () => { await persist(await seed()); return true; });
     }
   };
 }

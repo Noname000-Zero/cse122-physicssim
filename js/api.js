@@ -1,3 +1,4 @@
+import { mockRequest } from './mock-http.js';
 import { authoringService, enforcePresetBounds, lessonPreset } from './authoring-model.js';
 import { campusService } from './campus-service.js';
 import { labRooms, roomFrame, roomInputs } from './rooms.js';
@@ -10,8 +11,8 @@ export const roleNames = {guest:'Khách', student:'Sinh viên', teacher:'Giảng
 export const projectilePreset = 'sim-projectile';
 export const isReviewableLesson = lesson => lesson.status === 'published';
 
-export function createApi({ storage, session, loadSeed, wait, lock }) {
-  const store = createStore({ storage, loadSeed, wait, lock, mode: () => getMode() });
+export function createApi({ storage, session, loadSeed, wait, lock, remote }) {
+  const store = createStore({ storage, loadSeed, wait, lock, remote, mode: () => getMode() });
   function getMode() { return session.getItem(MODE_KEY) || 'normal'; }
   function account(db) {
     return db.users.find(row => row.id === session.getItem(SESSION_KEY) && row.status === 'active') ??
@@ -211,6 +212,7 @@ export function createApi({ storage, session, loadSeed, wait, lock }) {
 
 export const api = typeof window === 'undefined' ? undefined : createApi({
   storage: window.localStorage, session: window.sessionStorage,
+  remote:{read:mode=>mockRequest('workspace',{headers:{'X-Mock-Mode':mode}}),write:db=>mockRequest('workspace',{method:'PUT',body:JSON.stringify(db)})},
   loadSeed: async () => {
     const response = await fetch(new URL('../data/db.json',import.meta.url));
     if (!response.ok) throw new AppError('STORAGE_ERROR','Không tải được dữ liệu mẫu.');
