@@ -37,6 +37,7 @@ try{
  assert.equal(result.missing.status,404);assert.equal(result.bad.status,422);assert.equal(result.invalid.status,400);
  assert.equal(result.failure.status,503);assert.deepEqual(result.empty.body,[]);assert.equal(result.saved.status,200);
  assert.equal(result.scope,origin);
+ await p.addInitScript(()=>{ServiceWorkerRegistration.prototype.update=function(){return Promise.reject(new Error('Simulated worker update failure'));};});
  await p.reload();
  await p.waitForFunction(async()=>{const m=await import('./js/mock-http.js');return (await m.mockRequest('workspace')).notifications.some(x=>x.id==='http-test');});
  await p.evaluate(async db=>{const m=await import('./js/mock-http.js');await m.mockRequest('workspace',{method:'PUT',body:JSON.stringify(db)});},result.before);
